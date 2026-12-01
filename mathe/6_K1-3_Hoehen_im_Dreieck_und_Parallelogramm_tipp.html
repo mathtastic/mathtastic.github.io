@@ -236,8 +236,10 @@ document.addEventListener('DOMContentLoaded', function () {
  .flm-knopf:active:not(:disabled){transform:scale(.97);}
  @keyframes flm-rein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
  @keyframes flm-puls{0%{transform:scale(.35);opacity:.95;}100%{transform:scale(1.7);opacity:0;}}
- @media (prefers-reduced-motion:reduce){.flm *{transition:none!important;animation:none!important;}
-   .flm-js .flm .flm-zeig circle.zwei{display:none;}}
+ /* „Bewegung reduzieren“ (Basti 2026-12-01): Die Bewegung ist der Inhalt und läuft nur, wenn das Kind tippt —
+    sie bleibt. Ruhig werden nur Schmuck (Zeiger pulsiert nicht, Satz blendet nicht ein) und „Abspielen“ entfällt. */
+ @media (prefers-reduced-motion:reduce){.flm-js .flm .flm-zeig circle,.flm-js .flm-txt.jetzt{animation:none!important;}
+   .flm-js .flm .flm-zeig circle.zwei{display:none;} .flm-js .flm-play{display:none;}}
 </style>
 <script>
 document.documentElement.classList.add('flm-js');
@@ -259,6 +261,29 @@ document.addEventListener('DOMContentLoaded', function () {
         JSON.parse(e.getAttribute('data-lage')).forEach(function (w) { if (w[0] <= n) { t = w; } });
         e.style.transform = 'translate(' + t[1] + 'px,' + t[2] + 'px) rotate(' + (t[3] || 0) +
           'deg) scale(' + (t.length > 4 ? t[4] : 1) + ')'; });
+      a.querySelectorAll('[data-w]').forEach(function (e) {
+        var w = e._w || (e._w = JSON.parse(e.getAttribute('data-w'))), ziel = 0, von;
+        w.s.forEach(function (p) { if (p[0] <= n) { ziel = p[1]; } });
+        function setz(pos) {
+          var i = Math.min(w.f.length - 2, Math.floor(pos)), r = pos - i, x = w.f[i], y = w.f[i + 1];
+          var z = x.map(function (v, k) { return Math.round((v + (y[k] - v) * r) * 100) / 100; });
+          var k = 0;
+          e.setAttribute(w.a, w.m ? w.m.replace(/#/g, function () { return z[k++]; }) : z.join(' '));
+          e._pos = pos; }
+        if (e._an) {
+          var p0 = e._an.effect.getComputedTiming().progress;
+          setz(e._von + (e._nach - e._von) * (p0 === null ? 1 : p0)); e._an.cancel(); e._an = null; }
+        von = e._pos === undefined ? ziel : e._pos;
+        if (von === ziel || a.classList.contains('still') || !e.animate) { setz(ziel); return; }
+        var an = e._an = e.animate([{outlineOffset: '0px'}, {outlineOffset: '0px'}],
+          {duration: w.d, delay: w.v, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both'});
+        e._von = von; e._nach = ziel;
+        (function bild() {
+          if (e._an !== an) { return; }
+          var p = an.effect.getComputedTiming().progress;
+          setz(von + (ziel - von) * (p === null ? 1 : p));
+          if (an.playState === 'finished') { e._an = null; an.cancel(); } else { requestAnimationFrame(bild); }
+        })(); });
       a.querySelectorAll('.flm-txt').forEach(function (e) {
         e.classList.toggle('jetzt', +e.getAttribute('data-n') === n); });
       seg.forEach(function (e, i) { e.classList.toggle('voll', i < n); });
@@ -274,6 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
       a.querySelectorAll('[data-lage],.flm-z').forEach(function (e) {
         var c = getComputedStyle(e);
         lang = Math.max(lang, (parseFloat(c.transitionDelay) + parseFloat(c.transitionDuration)) * 1000 || 0); });
+      a.querySelectorAll('[data-w]').forEach(function (e) { if (e._an) { lang = Math.max(lang, e._w.v + e._w.d); } });
       return Math.max(ms, lang + 1500); }
     function halt(text) {
       clearTimeout(z); z = null; a.classList.remove('laeuft');
