@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lerntheke · Rationale Zahlen · Klasse 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{max-width:100%;overflow-x:hidden;}
+body{background:#FDFBF6;color:#1a1a1a;font-family:Nunito,system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;padding:0 0 40px;}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px;}
+header{background:#FDF6E4;border-bottom:2.5px solid #E3CC93;padding:18px 16px 16px;
+  margin-bottom:18px;}
+header .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+header img{width:64px;flex:0 0 64px;}
+h1{font-family:Lora,Georgia,serif;font-size:25px;line-height:1.1;}
+.klasse{display:inline-block;background:#9C6308;color:#fff;font-weight:800;
+  font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;
+  border-radius:20px;margin-bottom:5px;}
+h2{font-family:Caveat,cursive;font-size:27px;margin:22px 0 10px;line-height:1.05;}
+p.lead{font-size:15px;line-height:1.55;color:#4A545E;margin-bottom:14px;}
+
+/* ── Werkbank ──────────────────────────────────────────────────────────── */
+.bank{background:#fff;border:2px solid #E3CC93;border-radius:14px;
+  padding:14px 14px 12px;margin-bottom:16px;}
+.bank-t{font-size:13.5px;font-weight:800;color:#9C6308;text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:4px;}
+.bank-s{font-size:13.5px;line-height:1.5;color:#4A545E;margin-bottom:12px;}
+.sr{margin-bottom:13px;}
+.sr-k{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.sr-n{font-family:Nunito,sans-serif;font-size:12px;font-weight:800;color:#6b6459;
+  flex:none;}
+.nsel{display:flex;gap:5px;flex-wrap:wrap;}
+.nsel button{border:1.6px solid #E3CC93;background:#FDFBF6;border-radius:9px;
+  min-width:38px;min-height:38px;font-family:Nunito,sans-serif;font-size:14px;
+  font-weight:800;color:#1a1a1a;cursor:pointer;}
+.nsel button.on{background:#1C5F96;border-color:#1C5F96;color:#fff;}
+.streifen{display:flex;width:100%;height:52px;border:2px solid currentColor;
+  border-radius:6px;overflow:hidden;cursor:pointer;background:#fff;}
+.streifen .t{flex:1 1 0;min-width:0;border-right:1px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cambria Math',Cambria,serif;font-size:12px;
+  color:currentColor;user-select:none;}
+.streifen .t:last-child{border-right:none;}
+.streifen .t.f{background:currentColor;}
+.streifen .t.f span{opacity:0;}
+.sr-w{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:7px;flex-wrap:wrap;}
+.sr-b{font-size:15px;}
+.sr-akt{display:flex;gap:6px;flex-wrap:wrap;}
+.sr-akt button{border:1.5px solid #E3CC93;background:#FDFBF6;border-radius:9px;
+  padding:7px 11px;font-family:Nunito,sans-serif;font-size:12.5px;
+  font-weight:700;color:#1a1a1a;cursor:pointer;min-height:38px;}
+.sr-akt button:active{transform:translateY(1px);}
+.sr-m{font-family:Lora,Georgia,serif;font-size:13px;line-height:1.45;
+  margin-top:5px;min-height:19px;}
+.sr-m.ok{color:#1A7A50;font-weight:600;}
+.sr-m.no{color:#B23A3A;font-weight:600;}
+.leer{border:1.5px solid #E3CC93;background:#FDFBF6;border-radius:9px;
+  padding:7px 13px;font-family:Nunito,sans-serif;font-size:13px;font-weight:700;
+  color:#6b6459;cursor:pointer;min-height:38px;}
+.urteil{margin-top:4px;background:#FDF6E4;border:1.5px solid #E3CC93;
+  border-radius:11px;padding:11px 13px;font-family:Lora,Georgia,serif;
+  font-size:15px;line-height:1.5;text-align:center;}
+
+/* ── Bruchdarstellung + Brucheingabe ───────────────────────────────────── */
+.b{display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;font-family:'Cambria Math',Cambria,serif;
+  line-height:1.05;margin:0 3px;}
+.b .z{border-bottom:1.5px solid currentColor;padding:0 4px;}
+.b .n{padding:0 4px;}
+.bf{display:inline-flex;flex-direction:column;align-items:stretch;
+  width:96px;flex:none;}
+.bf input[type=text]{text-align:center;min-height:44px;font-size:18px;}
+.bfs{height:2.5px;background:#1a1a1a;border-radius:2px;margin:5px 0;}
+.eing .bf + .pr{margin-top:0;}
+
+/* ── Stufen, Karten, Rückmeldung (wie in den Lerntheken) ───────────────── */
+.stufen{display:flex;gap:8px;margin-bottom:6px;}
+.stufe{flex:1 1 0;min-width:0;border:2px solid #E3CC93;background:#fff;
+  border-radius:14px;padding:12px 6px;text-align:center;font-weight:800;
+  font-size:14px;color:#1a1a1a;cursor:pointer;min-height:56px;
+  font-family:Nunito,sans-serif;}
+.stufe small{display:block;font-weight:600;font-size:11px;color:#6b6459;
+  margin-top:2px;}
+.stufe.on{background:#9C6308;border-color:#9C6308;color:#fff;}
+.stufe.on small{color:rgba(255,255,255,.85);}
+
+.karte{background:#fff;border:1.5px solid #E3CC93;border-radius:14px;
+  padding:14px 14px 12px;margin-bottom:12px;overflow-wrap:break-word;}
+.nr{display:inline-block;background:#FDF6E4;border:1.4px solid #E3CC93;
+  border-radius:50%;width:26px;height:26px;line-height:23px;text-align:center;
+  font-weight:800;font-size:13px;margin-right:8px;}
+.frage{font-size:16px;line-height:1.5;margin-bottom:4px;}
+.term{font-family:'Cambria Math',Cambria,Georgia,serif;font-size:21px;
+  margin:8px 0 10px;letter-spacing:.4px;overflow-wrap:break-word;}
+.eing{display:flex;flex-direction:column;gap:9px;align-items:center;}
+input[type=text]{width:100%;min-width:0;font-size:19px;padding:12px;
+  border-radius:11px;border:2px solid #E3CC93;background:#FDFBF6;
+  font-family:'Cambria Math',Cambria,serif;min-height:50px;}
+input[type=text]:focus{outline:none;border-color:#9C6308;
+  box-shadow:0 0 0 3px rgba(156,99,8,.16);}
+button.pr{background:#9C6308;color:#fff;border:none;border-radius:11px;
+  padding:0 20px;font-size:15.5px;font-weight:800;font-family:Nunito,sans-serif;
+  min-height:50px;cursor:pointer;width:100%;}
+button.pr:active{transform:translateY(1px);}
+.wahl{display:flex;flex-direction:column;gap:8px;}
+.wahl button{text-align:left;background:#FDFBF6;border:2px solid #E3CC93;
+  border-radius:11px;padding:13px 14px;font-size:16px;
+  font-family:'Cambria Math',Cambria,serif;min-height:50px;cursor:pointer;
+  color:#1a1a1a;}
+.wahl button:active{transform:translateY(1px);}
+.rueck{font-size:14.5px;line-height:1.5;margin-top:10px;font-weight:700;
+  min-height:22px;}
+.ok{color:#1A7A50;}.no{color:#B23A3A;}
+.tipp{background:#FDF6E4;border-left:4px solid #9C6308;border-radius:0 9px 9px 0;
+  padding:9px 12px;font-size:14px;line-height:1.5;margin-top:9px;
+  font-weight:400;color:#4A545E;}
+.gel{border-color:#1A7A50;background:#F3FBF7;}
+
+.code{background:#FDF6E4;border:2px solid #E3CC93;border-radius:14px;padding:16px;
+  text-align:center;margin:18px 0 8px;}
+.code .slots{display:flex;gap:7px;justify-content:center;margin:10px 0 4px;
+  flex-wrap:wrap;}
+.code .slots span{width:40px;height:48px;line-height:45px;border-radius:10px;
+  background:#fff;border:2px dashed #E3CC93;font-family:Lora,serif;font-size:23px;
+  font-weight:700;color:#6b6459;}
+.code .slots span.f{border-style:solid;border-color:#1A7A50;background:#EAF7F0;
+  color:#1A7A50;}
+.fertig{font-size:17px;font-weight:800;color:#1A7A50;margin-top:8px;}
+.neu{display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;margin-top:14px;background:#fff;border:2px solid #E3CC93;
+  border-radius:12px;padding:13px;font-size:15px;font-weight:800;color:#1a1a1a;
+  font-family:Nunito,sans-serif;min-height:50px;cursor:pointer;}
+
+footer{margin-top:26px;border-top:1.5px solid #E3CC93;padding-top:14px;
+  font-size:13px;color:#6b6459;line-height:1.55;}
+footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;
+  font-size:15px;}
+.confetti{position:fixed;top:-14px;font-size:20px;animation:fall linear forwards;
+  z-index:9;}
+@keyframes fall{to{transform:translateY(108vh) rotate(560deg);opacity:.9;}}
+@keyframes pop{0%{transform:scale(.4);opacity:0;}65%{transform:scale(1.12);}
+  100%{transform:scale(1);opacity:1;}}
+.pop{animation:pop .45s ease;}
+
+.term{text-align:center;font-size:22px;}
+.stufe.on{background:#A86A34;border-color:#A86A34;}
+#s_ueben.on{background:#7C8792;border-color:#7C8792;}
+#s_fordern.on{background:#B08D1E;border-color:#B08D1E;}
+.stufe{color:#333;}
+.stufe .zeichen{display:flex;justify-content:center;height:22px;align-items:center;
+                margin-bottom:3px;}
+#s_entdecken .zeichen{color:#A86A34;}
+#s_ueben .zeichen{color:#7C8792;}
+#s_fordern .zeichen{color:#B08D1E;}
+#s_entdecken.on .zeichen,#s_ueben.on .zeichen,#s_fordern.on .zeichen{color:#fff;}   /* ID-Regeln oben schlagen sonst .stufe.on */
+.nw{white-space:nowrap;}
+.wahl button{font-family:'Cambria Math',Cambria,serif;font-size:19px;text-align:center;}
+/* Zahlenmauer: gegebene Steine creme wie auf Blatt 58 und 63, gesuchter Stein gestrichelt. */
+.mauer{display:inline-flex;flex-direction:column;align-items:center;margin-top:4px;}
+.mauer .reihe{display:flex;margin-top:-1.5px;}
+.mauer .st{box-sizing:border-box;width:66px;height:38px;line-height:35px;margin-left:-1.5px;
+           border:1.5px solid #444;background:#fff;font-size:17px;text-align:center;}
+.mauer .st.u{background:#FAEBC8;font-weight:700;}
+.mauer .st.f{border:1.8px dashed #B08D1E;}
+@media (max-width:430px){
+  header{padding:14px 14px 12px;}
+  header .in{flex-wrap:wrap;gap:10px;}
+  header img{width:48px;flex:0 0 48px;}
+  h1{font-size:21px;flex:1 1 0;min-width:0;}
+  header .sub{flex:1 0 100%;}
+  .term{font-size:19px;}
+  .mauer .st{width:58px;font-size:15.5px;}
+  .code .slots{gap:5px;}
+  .code .slots span{width:34px;height:44px;line-height:41px;}
+}
+</style></head>
+<body>
+<header><div class="in">
+<img src="data:image/png;base64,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" alt="">
+<h1>Lerntheke &mdash; Rationale Zahlen</h1>
+<div class="sub">Klasse 6 &middot; Vorzeichen, Rechenregeln, Koordinatensystem</div>
+</div></header>
+<main class="wrap">
+
+<p class="lead">Drei Stufen, drei L&ouml;sungsw&ouml;rter. Fang bei <b>Bronze</b> an oder spring
+gleich zu <b>Gold</b>, wenn du dich sicher f&uuml;hlst. Jede richtige L&ouml;sung deckt einen
+Buchstaben auf.</p>
+
+<div class="stufen">
+  <div class="stufe on" id="s_entdecken" onclick="setzeStufe('entdecken')">
+    <span class="zeichen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34.20 9.00" width="34.2" height="9.0" style="display:block;flex:none;" aria-hidden="true"><rect x="0.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="11.60" y="0.6" width="11.00" height="7.80" fill="none" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="22.60" y="0.6" width="11.00" height="7.80" fill="none" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/></svg></span>Bronze<small>Grundaufgaben</small></div>
+  <div class="stufe" id="s_ueben" onclick="setzeStufe('ueben')">
+    <span class="zeichen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34.20 9.00" width="34.2" height="9.0" style="display:block;flex:none;" aria-hidden="true"><rect x="0.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="11.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="22.60" y="0.6" width="11.00" height="7.80" fill="none" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/></svg></span>Silber<small>zwei Schritte</small></div>
+  <div class="stufe" id="s_fordern" onclick="setzeStufe('fordern')">
+    <span class="zeichen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34.20 9.00" width="34.2" height="9.0" style="display:block;flex:none;" aria-hidden="true"><rect x="0.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="11.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/><rect x="22.60" y="0.6" width="11.00" height="7.80" fill="currentColor" fill-opacity="0.85" stroke="currentColor" stroke-width="1"/></svg></span>Gold<small>knifflig</small></div>
+</div>
+
+
+<div class="code">
+  <div style="font-weight:800;font-size:14px;color:#6b6459;letter-spacing:.4px;">
+    DEIN L&Ouml;SUNGSWORT</div>
+  <div class="slots" id="slots"></div>
+  <div id="fertig"></div>
+</div>
+
+<div id="aufgaben"></div>
+
+<button class="neu" onclick="baue()">Neue Aufgaben w&uuml;rfeln</button>
+<p class="lead" style="margin-top:12px;font-size:13.5px;">
+  Die Zahlen sind jedes Mal neu. Du kannst so oft &uuml;ben, wie du magst. Tippe Kommazahlen
+  mit Komma. Ein Minus setzt du mit der Taste +/&minus;. Rechne im Heft mit.</p>
+
+<footer>
+  <div class="marke">mathtastic</div>
+  Rationale Zahlen &middot; Klasse 6
+</footer>
+</main>
+</body>
+<script>
+function r(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+/* Zahl mit typografischem Minus ausgeben — JS liefert sonst den ASCII-Bindestrich,
+   und in einer Auswahl staenden dann "-7" und "−15" nebeneinander. */
+function m(x){return (''+x).replace('-','−');}
+/* Grosse Zahlen mit Tausender-Leerzeichen — genau wie auf dem Poster
+   ("3 407 250", nie mit Punkt). */
+function zt(x){return (''+x).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function mix(a){for(var i=a.length-1;i>0;i--){var j=r(0,i);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function B(z,n){return '<span class="b"><span class="z">'+z+'</span>'+
+                       '<span class="n">'+n+'</span></span>';}
+/* Dezimalzahl mit Komma und echtem Minus; toFixed(6) entfernt Gleitkomma-Reste. */
+function Dn(x){var s=(+x.toFixed(6)).toString().replace('.',',');return s.replace('-','−');}
+/* negative Zahl hinter einem Rechenzeichen in Klammern */
+function K(x){return x<0?'('+Dn(x)+')':Dn(x);}
+function eq(v,x){return Math.abs(v-x)<1e-6;}
+function pick(a){return a[r(0,a.length-1)];}
+function sg(){return r(0,1)?-1:1;}
+function P(n,x,y){return n+'('+Dn(x)+'&thinsp;|&thinsp;'+Dn(y)+')';}
+function MAUER(a,b,c){
+  function st(t,k){return '<span class="st'+(k?' '+k:'')+'">'+t+'</span>';}
+  return '<div class="mauer"><div class="reihe">'+st('?','f')+'</div>'+
+         '<div class="reihe">'+st('')+st('')+'</div>'+
+         '<div class="reihe">'+st(Dn(a),'u')+st(Dn(b),'u')+st(Dn(c),'u')+'</div></div>';}
+
+/* ---------- BRONZE (entdecken) — Wort GERADE ---------- */
+var ENTDECKEN=[
+ /* 57 ordnen: die längere Zahl ist nicht die kleinere (F9), die größere Ziffer auch nicht (F11) */
+ function(){var a=r(2,8),d=r(1,9),e=r(1,9);
+  var k=Dn(-(a*10+d)/100),o=[Dn(-a/10),k,Dn(-(a*10-e)/100)];
+  return {f:'Welche Zahl ist die <b>kleinste</b>?',t:'',typ:'wahl',opt:mix(o.slice()),richtig:k,l:k,
+          tipp:'Bei negativen Zahlen ist die Zahl mit dem größeren Betrag die kleinere. Vergleiche '+
+               'die Beträge Stelle für Stelle von links.'};},
+ /* 57 runden: Betrag runden, das Vorzeichen bleibt */
+ function(){var h=r(101,999);if(h%10===0){h+=3;}var t=Math.floor((h+5)/10),x=-h/100,e=-t/10;
+  return {f:'Runde auf Zehntel.',t:Dn(x),typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+          tipp:'Schau auf die Hundertstelziffer. Ist sie 5 oder größer, rundest du den Betrag auf. '+
+               'Das Vorzeichen bleibt davor.'};},
+ /* 58 addieren und subtrahieren */
+ function(){var art=r(0,1),a,b,x,t,tp;
+  if(art){a=-(r(1,7)+r(1,9)/10);b=r(2,9);x=a+b;t=Dn(a)+' + '+b;
+    tp='Die Zahlen haben verschiedene Vorzeichen. Ziehe den kleineren Betrag vom größeren ab. '+
+       'Das Ergebnis bekommt das Vorzeichen der Zahl mit dem größeren Betrag.';}
+  else{a=r(11,59)/10;b=-r(11,59)/10;x=a-b;t=Dn(a)+' &minus; '+K(b);
+    tp='Eine negative Zahl subtrahieren heißt, ihre Gegenzahl addieren, also '+Dn(a)+' + '+Dn(-b)+'.';}
+  return {f:'Berechne.',t:t,typ:'ein',l:Dn(x),pruef:function(v){return eq(v,x);},tipp:tp};},
+ /* 59 multiplizieren und dividieren, mindestens eine Zahl negativ */
+ function(){var art=r(0,1),d=r(2,9),q=r(2,9),s1=sg(),s2=sg(),t,e;
+  if(s1>0&&s2>0){s1=-1;}
+  if(art){t=Dn(s1*q/10)+' &middot; '+K(s2*d);e=s1*s2*q*d/10;}
+  else{t=Dn(s1*d*q/10)+' : '+K(s2*d);e=s1*s2*q/10;}
+  return {f:'Berechne.',t:t,typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+          tipp:'Bestimme zuerst das Vorzeichen. Gleiche Vorzeichen ergeben Plus, verschiedene '+
+               'Vorzeichen ergeben Minus. Rechne dann mit den Beträgen.'};},
+ /* 60 Rechenregeln: Punkt vor Strich */
+ function(){var a=r(5,60)/10,b=r(2,6),c=pick([0.5,1.5,2,2.5,3,4]),e=a+b*(-c);
+  return {f:'Berechne.',t:Dn(a)+' + '+b+' &middot; '+K(-c),typ:'ein',l:Dn(e),
+          pruef:function(v){return eq(v,e);},
+          tipp:'Punkt vor Strich gilt auch mit negativen Zahlen. Rechne zuerst '+b+' &middot; '+K(-c)+
+               ' und addiere dann '+Dn(a)+'.'};},
+ /* 61/62 Änderung oder Verschiebung */
+ function(){if(r(0,1)){var alt=-r(1,15)/10,neu=r(1,25)/10,d=neu-alt;
+    return {f:'Der Pegelstand steigt von '+Dn(alt)+'&nbsp;m auf '+Dn(neu)+'&nbsp;m. <b>Um wie viel '+
+              'Meter ist er gestiegen?</b>',t:'',typ:'ein',l:Dn(d),pruef:function(v){return eq(v,d);},
+            tipp:'Die Änderung ist neuer Wert minus alter Wert, also '+Dn(neu)+' &minus; '+K(alt)+'.'};}
+  var x=pick([-3.5,-2.5,-1.5,-0.5,-4,-2]),y=r(-3,3),k=r(2,6),re=r(0,1),nx=re?x+k:x-k;
+  return {f:'Der Punkt '+P('P',x,y)+' wird um '+k+' nach '+(re?'rechts':'links')+' verschoben. '+
+            '<b>Welche x-Koordinate hat der neue Punkt?</b>',t:'',typ:'ein',l:Dn(nx),
+          pruef:function(v){return eq(v,nx);},
+          tipp:'Beim Verschieben nach rechts oder links ändert sich nur die x-Koordinate. Nach rechts '+
+               'addierst du, nach links subtrahierst du.'};}
+];
+
+/* ---------- SILBER (ueben) — Wort REGELN ---------- */
+var UEBEN=[
+ /* 60 Klammer zuerst */
+ function(){var inn=-pick([0.5,1,2,2.5,4,5]),q=sg()*r(2,9),c=inn*q;
+  var a=-r(1,Math.max(1,Math.round(-inn*10)-1))/10,b=+(a-inn).toFixed(6);
+  return {f:'Berechne.',t:Dn(c)+' : ('+Dn(a)+' &minus; '+Dn(b)+')',typ:'ein',l:Dn(q),
+          pruef:function(v){return eq(v,q);},
+          tipp:'Rechne zuerst die Klammer aus. Dividiere dann '+Dn(c)+' durch das Ergebnis der '+
+               'Klammer.'};},
+ /* 59 Bruch und Dezimalzahl gemischt */
+ function(){var p=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5]]),z=p[0],n=p[1],t,e,tp;
+  /* Ergebnis ein Vielfaches von n/10: dann hat die Dezimalzahl in der Aufgabe nur eine Stelle
+     nach dem Komma und bleibt im Kopf rechenbar. */
+  if(r(0,1)){e=sg()*r(1,8)*n/10;var d=-e*z/n;
+    t=Dn(d)+' : ('+'&minus;'+B(z,n)+')';
+    tp='Durch einen Bruch dividierst du, indem du mit seinem Kehrwert multiplizierst. Bestimme '+
+       'zuerst das Vorzeichen.';}
+  else{var dd=sg()*r(1,9)*n/10;e=-dd*z/n;
+    t=Dn(dd)+' &middot; ('+'&minus;'+B(z,n)+')';
+    tp='Schreibe '+B(z,n)+' als Dezimalzahl und bestimme zuerst das Vorzeichen.';}
+  return {f:'Berechne. Gib das Ergebnis als Dezimalzahl an.',t:t,typ:'ein',l:Dn(e),
+          pruef:function(v){return eq(v,e);},tipp:tp};},
+ /* 58 Zahlenmauer mit Summen */
+ function(){var u=[0,0,0];for(var i=0;i<3;i++){while(u[i]===0){u[i]=r(-16,16)/4;}}
+  var e=u[0]+2*u[1]+u[2];
+  return {f:'Jeder Stein ist die Summe der beiden Steine darunter. <b>Welche Zahl steht im '+
+            'obersten Stein?</b>',t:MAUER(u[0],u[1],u[2]),typ:'ein',l:Dn(e),
+          pruef:function(v){return eq(v,e);},
+          tipp:'Fülle zuerst die mittlere Reihe aus. Achte bei jeder Summe auf die Vorzeichen.'};},
+ /* 61 Höhenänderung */
+ function(){var h=r(3,12),ab=h+r(1,8)+pick([0,0.5]),auf=r(1,6)+pick([0,0.5]),e=h-ab+auf;
+  return {f:'Ein Achterbahnwagen startet in '+h+'&nbsp;m Höhe. Er fährt '+Dn(ab)+'&nbsp;m hinab und '+
+            'danach '+Dn(auf)+'&nbsp;m hinauf. <b>In welcher Höhe ist er jetzt?</b> Eine Höhe unter '+
+            'dem Boden ist negativ.',t:'',typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+          tipp:'Beginne bei der Starthöhe. Subtrahiere, was der Wagen hinabfährt, und addiere, was er '+
+               'hinauffährt.'};},
+ /* 62 Abstand zweier Punkte auf einer Parallelen zu einer Achse */
+ function(){var u=-pick([0.5,1,1.5,2,2.5,3,3.5,4.5]),o=pick([0.5,1,2,2.5,3,4,5.5]),w=r(-3,3),
+              e=o-u,quer=r(0,1);
+  var t=quer?P('A',u,w)+'&ensp;und&ensp;'+P('B',o,w):P('A',w,u)+'&ensp;und&ensp;'+P('B',w,o);
+  return {f:'<b>Wie weit liegen die Punkte auseinander?</b> Gib die Entfernung in Einheiten an.',
+          t:t,typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+          tipp:'Beide Punkte haben dieselbe '+(quer?'y':'x')+'-Koordinate. Ziehe die kleinere '+
+               (quer?'x':'y')+'-Koordinate von der größeren ab.'};},
+ /* 57 Betrag, Produkt, runden */
+ function(){var a=r(11,49);if(a%10===0){a+=1;}var c=r(2,9),p=a*c,e=-Math.floor((p+5)/10)/10;
+  return {f:'Berechne und runde auf Zehntel.',t:'|'+Dn(-a/10)+'| &middot; '+K(-c/10),typ:'ein',
+          l:Dn(e),pruef:function(v){return eq(v,e);},
+          tipp:'Der Betrag ist nie negativ. Multipliziere, runde dann den Betrag des Ergebnisses und '+
+               'setze das Vorzeichen davor.'};}
+];
+
+/* ---------- GOLD (fordern) — Wort TUNNEL ---------- */
+var BEH=[
+ ['Der Betrag einer Zahl ist nie negativ.','richtig',
+  'Denk an positive Zahlen, negative Zahlen und die Null.'],
+ ['Der Betrag einer Zahl ist immer positiv.','falsch',
+  'Denk an die Null.'],
+ ['Die Gegenzahl einer Zahl ist immer negativ.','falsch',
+  'Bestimme die Gegenzahl von &minus;3.'],
+ ['Subtrahiert man eine negative Zahl, wird das Ergebnis größer.','richtig',
+  'Probiere es an einem Beispiel aus, z. B. <span class="nw">2 &minus; (&minus;3)</span>.'],
+ ['Dividiert man durch eine negative Zahl, wird das Ergebnis immer kleiner.','falsch',
+  'Probiere es mit einer negativen Zahl aus, z. B. <span class="nw">&minus;6 : (&minus;2)</span>.'],
+ ['Das Produkt aus vier negativen Zahlen ist positiv.','richtig',
+  'Fasse immer zwei negative Faktoren zusammen. Welches Vorzeichen hat ihr Produkt?'],
+ ['Zwischen <span class="nw">&minus;0,3</span> und <span class="nw">&minus;0,2</span> liegt keine andere Zahl.','falsch',
+  'Denk an Hundertstel.'],
+ ['<span class="nw">&minus;0,25</span> ist kleiner als <span class="nw">&minus;0,3</span>.','falsch',
+  'Schreibe beide Zahlen mit zwei Stellen nach dem Komma und vergleiche die Beträge.'],
+ ['Bei <span class="nw">8 &minus; 2 &middot; (&minus;3)</span> rechnest du zuerst <span class="nw">8 &minus; 2</span>.','falsch',
+  'Welche Regel gilt, wenn Punkt- und Strichrechnung vorkommen?']
+];
+var FORDERN=[
+ /* Automat rückwärts */
+ function(){var m=pick([-2,-3,-4,2,3]),s=pick([-2.5,-1.5,-1,1,1.5,2,3.5]),x=r(-8,8)/2;
+  if(x===0){x=1.5;}var out=x*m+s;
+  return {f:'Ein Zahlenautomat multipliziert mit '+K(m)+' und '+(s<0?'subtrahiert dann '+Dn(-s):
+            'addiert dann '+Dn(s))+'. Heraus kommt '+Dn(out)+'. <b>Welche Zahl wurde eingegeben?</b>',
+          t:'',typ:'ein',l:Dn(x),pruef:function(v){return eq(v,x);},
+          tipp:'Rechne rückwärts und mache den letzten Schritt zuerst rückgängig. Aus „plus“ wird '+
+               '„minus“, aus „mal“ wird „durch“.'};},
+ /* Miras Behauptung: mal eine negative Zahl macht nicht immer kleiner */
+ function(){var x=pick([-4,-3,-2.5,-1.5,-0.5,0.5,1.5,2,3]),m=pick([-0.5,-2,-3,-1.5]),e=x*m;
+  var g=e>x?'größer':'kleiner';
+  return {f:'Ist das Ergebnis <b>größer</b> oder <b>kleiner</b> als '+Dn(x)+'? Entscheide, ohne zu '+
+            'rechnen.',t:Dn(x)+' &middot; '+K(m),typ:'wahl',opt:['größer','kleiner'],richtig:g,l:g,
+          tipp:'Bestimme zuerst das Vorzeichen des Ergebnisses. Eine positive Zahl ist größer als jede '+
+               'negative Zahl.'};},
+ /* Vorzeichen eines langen Produkts */
+ function(){var k=r(4,5),n=r(1,k),zz=[];
+  for(var i=0;i<k;i++){var w=r(2,19)/10;zz.push(i<n?-w:w);}
+  mix(zz);var t=Dn(zz[0]);for(var j=1;j<k;j++){t+=' &middot; '+K(zz[j]);}
+  var g=(n%2===0)?'positiv':'negativ';
+  return {f:'Ist das Produkt <b>positiv</b> oder <b>negativ</b>? Rechne nicht.',t:t,typ:'wahl',
+          opt:['positiv','negativ'],richtig:g,l:g,
+          tipp:'Zähle die negativen Faktoren. Je zwei negative Faktoren ergeben ein positives Produkt.'};},
+ /* Behauptung prüfen */
+ function(){var b=pick(BEH);
+  return {f:'&bdquo;'+b[0]+'&ldquo; <b>Ist die Behauptung richtig oder falsch?</b>',t:'',typ:'wahl',
+          opt:['richtig','falsch'],richtig:b[1],l:b[1],tipp:b[2]};},
+ /* Umkehraufgabe: Welche Zahl fehlt? */
+ function(){if(r(0,1)){var f2=pick([-0.5,-0.2,-4,-5,-2.5]),x=r(-9,9);if(x===0){x=3;}var p=x*f2;
+    return {f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; &middot; '+K(f2)+' = '+Dn(p),typ:'ein',l:Dn(x),
+            pruef:function(v){return eq(v,x);},
+            tipp:'Rechne rückwärts. Dividiere '+Dn(p)+' durch '+K(f2)+' und bestimme zuerst das '+
+                 'Vorzeichen.'};}
+  var d=pick([-4,-5,-8,-2]),q=sg()*r(2,9)/10,y=q*d;
+  return {f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; : '+K(d)+' = '+Dn(q),typ:'ein',l:Dn(y),
+          pruef:function(v){return eq(v,y);},
+          tipp:'Rechne rückwärts. Multipliziere '+Dn(q)+' mit '+K(d)+' und bestimme zuerst das '+
+               'Vorzeichen.'};},
+ /* 62 Startpunkt aus Bewegungen, rückwärts */
+ function(){var xs=r(-8,8)/2,ys=r(-6,6)/2,dx=sg()*r(1,5),dy=sg()*r(1,5),xe=xs+dx,ye=ys+dy;
+  return {f:'Eine Drohne fliegt '+Math.abs(dx)+' Einheiten nach '+(dx>0?'rechts':'links')+' und dann '+
+            Math.abs(dy)+' Einheiten nach '+(dy>0?'oben':'unten')+'. Sie landet in '+P('L',xe,ye)+
+            '. <b>Welche x-Koordinate hat ihr Startpunkt?</b>',t:'',typ:'ein',l:Dn(xs),
+          pruef:function(v){return eq(v,xs);},
+          tipp:'Rechne rückwärts. Ist die Drohne nach rechts geflogen, subtrahierst du. Ist sie nach '+
+               'links geflogen, addierst du. Die Bewegung nach oben oder unten ändert die '+
+               'x-Koordinate nicht.'};}
+];
+
+var STUFEN_LISTE=['entdecken','ueben','fordern'];
+var WORT={entdecken:'GERADE',ueben:'REGELN',fordern:'TUNNEL'};
+var MINUS=true;
+
+var stufe='ueben', aufg=[], gel=[], vers=[], gefeiert=false;
+
+/* Die Stufenliste ist datengetrieben, damit eine Theke auch drei Stufen haben
+   kann: Die Bruch-Werkstatt stellt ENTDECKEN vor Ueben und Fordern
+   (Ergaenzung_Brueche §8). Ohne eigene Liste bleibt es bei den zwei Stufen der
+   Merkposter — deshalb der typeof-Test statt einer Pflichtvariablen. */
+var STUFEN=(typeof STUFEN_LISTE!=='undefined')?STUFEN_LISTE:['ueben','fordern'];
+
+function quelleFuer(s){
+  if(s==='ueben')return UEBEN;
+  if(s==='fordern')return FORDERN;
+  return ENTDECKEN;
+}
+
+function baue(){
+  aufg=quelleFuer(stufe).map(function(g){return g();});
+  gel=aufg.map(function(){return false;});
+  vers=aufg.map(function(){return 0;});
+  gefeiert=false;
+  render();
+}
+
+function render(){
+  var h='';
+  aufg.forEach(function(a,i){
+    h+='<div class="karte'+(gel[i]?' gel':'')+'" id="k'+i+'">';
+    h+='<div class="frage"><span class="nr">'+(i+1)+'</span>'+a.f+'</div>';
+    if(a.zeilen){
+      h+='<table class="zeilen">';
+      a.zeilen.forEach(function(z,k){
+        h+='<tr><td class="zn">'+(k+1)+'</td><td class="zt">'+z+'</td></tr>';});
+      h+='</table>';
+    }
+    if(a.t){h+='<div class="term">'+a.t+'</div>';}
+    if(a.typ==='bruch'){
+      /* Zwei Felder uebereinander mit Bruchstrich dazwischen — ein einzelnes
+         Feld mit "3/4" waere schneller gebaut, wuerde aber die Schreibweise
+         verlernen lassen, die auf dem Blatt steht. */
+      h+='<div class="eing"><span class="bf">'+
+         '<input type="text" inputmode="numeric" id="z'+i+'"'+
+         (gel[i]?' disabled':'')+'>'+
+         '<span class="bfs"></span>'+
+         '<input type="text" inputmode="numeric" id="n'+i+'"'+
+         (gel[i]?' disabled':'')+'></span>'+
+         '<button class="pr" onclick="checkB('+i+')">Prüfen</button></div>';
+      if(a.bed){h+='<div class="tipp" style="margin-top:8px;">Hier gibt es '+
+        '<b>mehrere richtige Antworten</b> — such dir eine aus.</div>';}
+    }else if(a.typ==='ein'){
+      /* iPhone (Basti 2026-10-18, Klasse 7): Das Tastenfeld zu inputmode="numeric" hat
+         weder Minus noch Komma, das zu "decimal" immerhin das Komma. Deshalb "decimal"
+         fuer alle — und wo die Theke negative Zahlen kennt (MINUS), eine eigene Taste +/−
+         vor dem Feld. Auf jeder Karte, nicht nur bei negativen Ergebnissen: sonst
+         verriete die Taste das Vorzeichen. */
+      var feld='<input type="text" inputmode="decimal" autocomplete="off" id="i'+i+'"'+
+               (gel[i]?' disabled':'')+'>';
+      if(MINUS){
+        feld='<div style="display:flex;align-items:center;justify-content:center;gap:8px;">'+
+             '<button type="button" id="v'+i+'" onclick="vz('+i+')" aria-label="Minus davor setzen '+
+             'oder wegnehmen"'+(gel[i]?' disabled':'')+' style="min-width:52px;height:44px;'+
+             'border:1.5px solid #cfc6b3;border-radius:10px;background:#fff;font:800 18px '+
+             'Nunito,sans-serif;color:#1C5F96;cursor:pointer;">+/−</button>'+feld+'</div>';
+      }
+      h+='<div class="eing">'+feld+'<button class="pr" onclick="check('+i+')">Prüfen</button></div>';
+      if(a.bed){h+='<div class="tipp" style="margin-top:8px;">Hier gibt es '+
+        '<b>mehrere richtige Antworten</b> — such dir eine aus.</div>';}
+    }else{
+      h+='<div class="wahl">';
+      a.opt.forEach(function(o){h+='<button onclick="checkW('+i+',this)">'+o+'</button>';});
+      h+='</div>';
+    }
+    h+='<div class="rueck" id="r'+i+'">'+(gel[i]?'<span class="ok">✓ Richtig!</span>':'')+'</div>';
+    h+='</div>';
+  });
+  document.getElementById('aufgaben').innerHTML=h;
+  slots();
+}
+
+function slots(){
+  var w=WORT[stufe],h='';
+  for(var i=0;i<w.length;i++){h+='<span class="'+(gel[i]?'f':'')+'">'+(gel[i]?w.charAt(i):'?')+'</span>';}
+  document.getElementById('slots').innerHTML=h;
+  var alle=gel.length>0&&gel.every(function(x){return x;});
+  document.getElementById('fertig').innerHTML=alle
+    ? '<div class="fertig pop">🎉 Geschafft — du hast das Wort <b>'+w+
+      '</b> geknackt!<br><span style="font-weight:600;font-size:14.5px;">'+
+      'Zeig es deiner Lehrkraft und hol dir dein Abzeichen.</span></div>':'';
+  if(alle&&!gefeiert){gefeiert=true;konfetti();}
+}
+
+function loese(i,ok){
+  var rk=document.getElementById('r'+i);
+  if(ok){
+    gel[i]=true;
+    document.getElementById('k'+i).className='karte gel';
+    var inp=document.getElementById('i'+i); if(inp)inp.disabled=true;
+    var ivz=document.getElementById('v'+i); if(ivz)ivz.disabled=true;
+    var iz=document.getElementById('z'+i); if(iz)iz.disabled=true;
+    var inn=document.getElementById('n'+i); if(inn)inn.disabled=true;
+    rk.innerHTML='<span class="ok">✓ Richtig!</span>';
+    slots();
+  }else{
+    vers[i]++;
+    rk.innerHTML='<span class="no">Noch nicht — probier es nochmal.</span>'+
+      (vers[i]>=2?'<div class="tipp"><b>Tipp:</b> '+aufg[i].tipp+'</div>':'');
+  }
+}
+
+/* Taste +/− : setzt ein Minus vor die Eingabe oder nimmt es wieder weg. */
+function vz(i){
+  var el=document.getElementById('i'+i); if(!el||el.disabled)return;
+  var s=(el.value||'').replace(/^\s+/,'');
+  el.value=/^[-−–—]/.test(s)?s.replace(/^[-−–—]\s*/,''):'−'+s;
+  el.focus();
+}
+
+function check(i){
+  var el=document.getElementById('i'+i);
+  /* Ganze Zahlen: Ergebnisse sind oft negativ. Schueler tippen den ASCII-
+     Bindestrich, kopieren aber manchmal das typografische Minus (U+2212) vom
+     Poster ab — beides muss parseFloat verstehen. */
+  /* Leerzeichen (auch geschuetzte) entfernen: wer "3 407 250" abtippt, soll
+     nicht scheitern. */
+  var roh=(el.value||'').replace(/[−–—]/g,'-')
+                        .replace(/[\s ]/g,'').replace(',','.').trim();
+  var rk=document.getElementById('r'+i);
+  if(roh===''){rk.innerHTML='<span class="no">Trag zuerst eine Zahl ein.</span>';return;}
+  var v=parseFloat(roh);
+  if(isNaN(v)){rk.innerHTML='<span class="no">Das ist keine Zahl.</span>';return;}
+  loese(i,aufg[i].pruef(v));
+}
+
+/* Bruchpruefung: `pruef` bekommt Zaehler UND Nenner, nicht den Quotienten.
+   Nur so kann eine Aufgabe zwischen "gleich gross" (6/8 zu 3/4 zaehlt) und
+   "genau dieser Bruch" unterscheiden. */
+function checkB(i){
+  var ez=document.getElementById('z'+i), en=document.getElementById('n'+i);
+  var rk=document.getElementById('r'+i);
+  var z=parseInt((ez.value||'').replace(/[\s ]/g,''),10);
+  var n=parseInt((en.value||'').replace(/[\s ]/g,''),10);
+  if(isNaN(z)||isNaN(n)){
+    rk.innerHTML='<span class="no">Trag oben den Zähler und unten den Nenner ein.</span>';
+    return;}
+  if(n===0){
+    rk.innerHTML='<span class="no">Der Nenner darf nicht 0 sein — in null Teile '+
+                 'lässt sich nichts zerlegen.</span>';
+    return;}
+  if(z<0||n<0){
+    rk.innerHTML='<span class="no">Nimm hier positive Zahlen.</span>';
+    return;}
+  loese(i,aufg[i].pruef(z,n));
+}
+
+function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+
+function setzeStufe(s){
+  stufe=s;
+  STUFEN.forEach(function(n){
+    var el=document.getElementById('s_'+n);
+    if(el)el.className='stufe'+(n===s?' on':'');
+  });
+  baue();
+}
+
+function konfetti(){
+  var sym=['🎉','⭐','🐧','✨'];
+  for(var i=0;i<50;i++){
+    var c=document.createElement('div');c.className='confetti';
+    c.textContent=sym[i%4];c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    c.style.fontSize=(14+Math.random()*16)+'px';
+    document.body.appendChild(c);
+    setTimeout(function(x){return function(){x.remove();};}(c),4300);
+  }
+}
+setzeStufe(STUFEN[0]);
+
+baue();
+</script>
+</html>
