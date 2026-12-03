@@ -172,8 +172,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function pruefe() {
       var w = ein.value;
       if (norm(w) === '') { return; }
-      var ok = d.r.some(function (r) { return gleich(w, r); }), text = ok ? d.ja : d.sonst;
-      if (!ok) { d.f.forEach(function (f) { if (gleich(w, f[0])) { text = f[1]; } }); }
+      var ok = d.r.some(function (r) { return gleich(w, r); }), text = ok ? d.ja : d.sonst, typisch = false;
+      if (!ok) { d.f.forEach(function (f) { if (gleich(w, f[0])) { text = f[1]; typisch = true; } }); }
+      if (!ok && !typisch && d.t) {
+        var x = Number(norm(w)), y = Number(norm(d.r[0]));
+        if (!isNaN(x) && !isNaN(y) && Math.abs(x - y) <= d.t + 1e-9) { ok = true; text = d.ja + '<br>' + d.g; }
+      }
       aus.className = 'ps-aus ' + (ok ? 'ja' : 'nein');
       aus.innerHTML = text;
     }
