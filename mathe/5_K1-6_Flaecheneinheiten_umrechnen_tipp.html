@@ -189,13 +189,35 @@
 <script>
 document.documentElement.classList.add('ps-js');
 document.addEventListener('DOMContentLoaded', function () {
-  function norm(t) { return String(t).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(/,/g, '.').toLowerCase(); }
+  // Gemischte Zahl „1 2/3“ wird „1_2/3“, nicht „12/3“ (Basti 2026-12-10, „3 ja“)
+  function norm(t) { return String(t).replace(/\u2212/g, '-').replace(/(\d)\s+(?=\d+\s*\/)/g, '$1_')
+    .replace(/\s+/g, '').replace(/,/g, '.').toLowerCase(); }
   function gleich(a, b) {
     a = norm(a); b = norm(b);
     if (a === b) { return true; }
     var x = Number(a), y = Number(b);
     return a !== '' && b !== '' && !isNaN(x) && !isNaN(y) && Math.abs(x - y) < 1e-9;
   }
+  function ggt(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+  function bruch(t) {               // ganze Zahl, Bruch oder gemischte Zahl → Wert und Schreibweise, sonst null
+    var s = norm(t), v = 1, m;
+    if (s.charAt(0) === '-') { v = -1; s = s.slice(1); }
+    if ((m = s.match(/^(\d+)$/))) { return {z: v * m[1], n: 1, form: 'ganz'}; }
+    if ((m = s.match(/^(\d+)\/(\d+)$/)) && +m[2]) { return {z: v * m[1], n: +m[2], form: 'bruch'}; }
+    if ((m = s.match(/^(\d+)_(\d+)\/(\d+)$/)) && +m[3]) {
+      return {z: v * (m[1] * m[3] + +m[2]), n: +m[3], form: +m[1] ? 'gemischt' : 'bruch', r: +m[2]}; }
+    return null;
+  }
+  function wertgleich(a, b) { return a.z * b.n === b.z * a.n; }
+  function schreibweise(a, soll) {  // 'ok' · 'kuerz' (nicht gekürzt) · 'gem' (unecht, gesucht ist eine gemischte Zahl)
+    var z = Math.abs(a.z);
+    if (a.form === 'ganz') { return 'ok'; }
+    if (a.form === 'gemischt') { return (a.r > 0 && a.r < a.n && ggt(a.r, a.n) === 1) ? 'ok' : 'kuerz'; }
+    if (z % a.n === 0 || ggt(z, a.n) > 1) { return 'kuerz'; }
+    return (z > a.n && soll.form === 'gemischt') ? 'gem' : 'ok';
+  }
+  var WERT_KUERZ = 'Der Wert stimmt, aber das Ergebnis ist noch nicht gekürzt. Kürze es noch, dann passt es.';
+  var WERT_GEM = 'Der Wert stimmt. Schreibe das Ergebnis noch als gemischte Zahl, dann passt es.';
   document.querySelectorAll('.ps').forEach(function (p) {
     var d = JSON.parse(p.getAttribute('data-ps')), ein = p.querySelector('input');
     var aus = p.querySelector('.ps-aus'), vz = p.querySelector('.ps-vz');
@@ -204,6 +226,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (norm(w) === '') { return; }
       var ok = d.r.some(function (r) { return gleich(w, r); }), text = ok ? d.ja : d.sonst, typisch = false;
       if (!ok) { d.f.forEach(function (f) { if (gleich(w, f[0])) { text = f[1]; typisch = true; } }); }
+      var a = (!ok && !typisch) ? bruch(w) : null, soll = a ? bruch(d.r[0]) : null;
+      if (a && soll && wertgleich(a, soll)) {   // gleicher Wert, andere Schreibweise
+        var sw = schreibweise(a, soll);
+        ok = sw === 'ok'; typisch = true; text = ok ? d.ja : (sw === 'gem' ? WERT_GEM : WERT_KUERZ);
+      } else if (a) {                           // gleicher Wert wie eine typische falsche Antwort
+        d.f.forEach(function (f) { var b = bruch(f[0]); if (!typisch && b && wertgleich(a, b)) { text = f[1]; typisch = true; } });
+      }
       if (!ok && !typisch && d.t) {
         var x = Number(norm(w)), y = Number(norm(d.r[0]));
         if (!isNaN(x) && !isNaN(y) && Math.abs(x - y) <= d.t + 1e-9) { ok = true; text = d.ja + '<br>' + d.g; }
