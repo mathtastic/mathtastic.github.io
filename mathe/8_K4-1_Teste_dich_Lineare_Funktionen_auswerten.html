@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Selbsttest auswerten</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+ body{margin:0 auto;padding:18px 16px 40px;background:#FAF7F1;font-family:Nunito,sans-serif;
+   color:#1a1a1a;max-width:660px;}
+ .kopf{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+ .kopf .hero{width:82px;flex:none;}
+ h1{font-family:Lora,serif;font-size:22px;color:#33506E;margin:0 0 2px;line-height:1.2;}
+ .sub{font-size:12.5px;color:#6b6459;}
+ .bl{background:#fff;border:1.3px solid #E3CC93;
+   border-radius:10px;padding:12px 15px 14px;margin-bottom:13px;}
+ .bl-t{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:800;
+   color:#33506E;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;
+   line-height:1.25;}
+ .bl-i{width:44px;height:44px;flex:none;object-fit:contain;}
+ .r{font-family:Lora,serif;font-size:15px;line-height:1.65;}
+ .rechnung{font-family:'Cambria Math',serif;font-size:18px;text-align:center;
+   background:#FDF6E4;border:1.3px solid #E3CC93;border-radius:8px;padding:11px;
+   margin:10px 0 2px;}
+ .b{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+   font-family:'Cambria Math',serif;line-height:1.05;margin:0 2px;}
+ .b .z{border-bottom:1.3px solid currentColor;padding:0 3px;}
+ .b .n{padding:0 3px;}
+ .warum{display:flex;gap:9px;margin-top:9px;padding:9px 12px;background:#F2F0EC;
+   border-radius:5px;font-family:Lora,serif;
+   font-size:13.5px;line-height:1.55;color:#4a453d;}
+ .warum::before{content:'?';flex:none;width:19px;height:19px;border-radius:50%;
+   background:#33506E;color:#fff;font-family:Nunito,sans-serif;font-weight:800;
+   font-size:12px;line-height:19px;text-align:center;}
+ .chip{display:inline-block;background:#FDF6E4;border:1.3px solid #E3CC93;
+   border-radius:16px;padding:4px 13px;margin:0 5px 7px 0;font-family:Lora,serif;
+   font-size:15px;}
+ .fuss{margin-top:18px;background:#FFFDE6;border:1.4px solid #E8D84A;border-radius:9px;
+   padding:13px 15px;font-family:Lora,serif;font-size:15px;line-height:1.6;}
+ .bl{scroll-margin-top:14px;}
+ .bl:target{box-shadow:0 0 0 3px #33506E40;}
+ .hinweis-top{font-family:Lora,serif;font-size:14.5px;line-height:1.55;color:#4a453d;
+   margin:-4px 0 16px;}
+ .erg{font-family:'Cambria Math',serif;font-size:18px;line-height:1.8;background:#F4FBF7;
+   border:1.4px solid #1A7A50;border-radius:8px;padding:9px 14px;overflow-x:auto;}
+ .erg table{border-collapse:collapse;}
+ .erg td{border:1px solid #9CCBB0;padding:3px 10px;text-align:center;white-space:nowrap;}
+ .erg td.k{font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:#0D5C35;
+   background:#E8F5EE;}
+ details.weg{margin-top:10px;}
+ details.weg summary{cursor:pointer;display:inline-block;list-style:none;padding:6px 14px;
+   border:1.3px solid #E3CC93;border-radius:16px;background:#fff;font-weight:800;
+   font-size:13px;color:#33506E;}
+ details.weg summary::-webkit-details-marker{display:none;}
+ details.weg summary::before{content:'\25B8\00A0';}
+ details.weg[open] summary::before{content:'\25BE\00A0';}
+ .bl-t{text-transform:none;letter-spacing:0;font-size:15px;}
+ .bl .r+.r,.bl .warum+.r,.bl .ani+.r{margin-top:10px;}
+</style>
+<style>
+ .cu-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #EFE6D2;}
+ .cu-zeile:last-child{border-bottom:none;}
+ .cu-l{flex:1 1 230px;font-family:Lora,serif;font-size:15px;line-height:1.5;}
+ .cu-p{font-size:11.5px;color:#6b6459;font-weight:700;white-space:nowrap;}
+ .cu-e{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
+ .cu-e input{width:4.6em;font:18px 'Cambria Math',serif;padding:6px 8px;border:1.4px solid #E3CC93;border-radius:8px;
+   background:#fff;text-align:center;}
+ .cu-e input:focus{outline:2px solid #33506E;border-color:#33506E;}
+ .cu-eh{font-family:'Cambria Math',serif;font-size:18px;}
+ .cu-br{display:inline-flex;flex-direction:column;align-items:center;gap:3px;}
+ .cu-e .cu-br input,.cu-e .cu-bg input{width:3.2em;padding:4px 6px;font-size:17px;}
+ .cu-bs{display:block;width:100%;height:2px;background:#1a1a1a;border-radius:1px;}
+ .cu-ew{flex-wrap:wrap;}  /* Auswahlknöpfe brechen um, sonst laufen sechs Knöpfe über den Kartenrand (UF5 2b, 2026-12-09) */
+ .cu-w{border:1.3px solid #E3CC93;background:#fff;border-radius:18px;padding:7px 13px;font:700 14px Nunito,sans-serif;
+   color:#1a1a1a;cursor:pointer;}
+ .cu-w.an{background:#33506E;border-color:#33506E;color:#fff;}
+ .cu-m{width:22px;text-align:center;font-weight:800;font-size:17px;}
+ .cu-zeile.gut .cu-m{color:#1A7A50;} .cu-zeile.nein .cu-m{color:#C2571A;}
+ .cu-knopf{display:block;width:100%;margin:18px 0 6px;padding:13px;border:none;border-radius:12px;background:#33506E;
+   color:#fff;font:800 17px Nunito,sans-serif;cursor:pointer;}
+ .cu-neu{display:block;margin:10px auto 0;border:1.3px solid #E3CC93;background:#fff;border-radius:18px;padding:7px 15px;
+   font:700 13px Nunito,sans-serif;color:#33506E;cursor:pointer;}
+ #cu-ergebnis{display:none;margin-top:14px;}
+ .cu-gesamt{text-align:center;font-family:Lora,serif;font-size:30px;font-weight:700;color:#33506E;margin:4px 0 2px;}
+ .cu-gesamt-u{text-align:center;font-size:12.5px;color:#6b6459;margin-bottom:12px;}
+ .cu-t{display:flex;gap:11px;align-items:flex-start;border-radius:10px;padding:10px 12px;margin:9px 0;border:1.4px solid;}
+ .cu-dot{flex:none;width:18px;height:18px;border-radius:50%;margin-top:3px;}
+ .cu-tt{font-weight:800;font-size:14.5px;} .cu-ts{font-family:Lora,serif;font-size:14.5px;line-height:1.5;margin-top:2px;}
+ .cu-ts a{font-weight:700;}
+ .cu-ohne{font-family:Lora,serif;font-size:13.5px;color:#4a453d;margin-top:8px;}
+ .cu-js .cu-ohne{display:none;}
+</style>
+<script type="application/json" id="cu-daten">{"themen": [{"id": "t1", "nr": "1", "titel": "Funktionen und Steigung", "aufgaben": [{"id": "1a", "label": "a) Nicht zu einer Funktion gehört Graph", "punkte": 1, "typ": "wahl", "optionen": ["A", "B", "C"], "r": "B", "t": 0}, {"id": "1b1", "label": "b) Steigung von g", "punkte": 1, "typ": "zahl", "r": [0.8], "minus": true, "t": 0}, {"id": "1b2", "label": "b) Steigung von h", "punkte": 1, "typ": "zahl", "r": [-0.25], "minus": true, "t": 0}, {"id": "1c", "label": "c) Steigung m", "punkte": 1, "typ": "zahl", "r": [-0.75], "minus": true, "t": 0}], "gruen": ["Alles richtig. In der Lerntheke kannst du gleich mit Gold anfangen.", [["Tipps zu Gold", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#gold"]]], "gelb": ["Fast alles richtig. Übe in der Lerntheke Silber, Aufgabe 1.", [["Tipps zu Silber, Aufgabe 1", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s1"]]], "rot": ["Übe in der Lerntheke zuerst Bronze, Aufgabe 1, dann Silber, Aufgabe 1.", [["Tipps zu Bronze, Aufgabe 1", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#b1"], ["Tipps zu Silber, Aufgabe 1", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s1"]]]}, {"id": "t2", "nr": "2", "titel": "Geraden zeichnen und ablesen", "aufgaben": [{"id": "2a", "label": "a) x‑Wert von P", "punkte": 1, "typ": "zahl", "r": [3], "minus": true, "t": 0}, {"id": "2b1", "label": "b) m von h", "punkte": 1, "typ": "zahl", "r": [2.5], "minus": true, "t": 0}, {"id": "2b2", "label": "b) t von h", "punkte": 1, "typ": "zahl", "r": [-2], "minus": true, "t": 0}, {"id": "2c", "label": "c) Die Behauptung …", "punkte": 1, "typ": "wahl", "optionen": ["stimmt", "stimmt nicht"], "r": "stimmt nicht", "t": 0}], "gruen": ["Alles richtig. In der Lerntheke kannst du gleich mit Gold anfangen.", [["Tipps zu Gold", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#gold"]]], "gelb": ["Fast alles richtig. Übe in der Lerntheke Silber, Aufgabe 2.", [["Tipps zu Silber, Aufgabe 2", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s2"]]], "rot": ["Übe in der Lerntheke zuerst Bronze, Aufgabe 2, dann Silber, Aufgabe 2.", [["Tipps zu Bronze, Aufgabe 2", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#b2"], ["Tipps zu Silber, Aufgabe 2", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s2"]]]}, {"id": "t3", "nr": "3", "titel": "Punktprobe und Nullstelle", "aufgaben": [{"id": "3a", "label": "a) Liegt Q auf g?", "punkte": 1, "typ": "wahl", "optionen": ["ja", "nein"], "r": "nein", "t": 0}, {"id": "3b", "label": "b) Nullstelle x", "punkte": 1, "typ": "zahl", "r": [4], "minus": true, "t": 0}, {"id": "3c1", "label": "c) Aussage 1", "punkte": 1, "typ": "wahl", "optionen": ["richtig", "falsch"], "r": "falsch", "t": 0}, {"id": "3c2", "label": "c) Aussage 2", "punkte": 1, "typ": "wahl", "optionen": ["richtig", "falsch"], "r": "richtig", "t": 0}], "gruen": ["Alles richtig. In der Lerntheke kannst du gleich mit Gold anfangen.", [["Tipps zu Gold", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#gold"]]], "gelb": ["Fast alles richtig. Übe in der Lerntheke Silber, Aufgabe 3.", [["Tipps zu Silber, Aufgabe 3", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s3"]]], "rot": ["Übe in der Lerntheke zuerst Bronze, Aufgabe 3, dann Silber, Aufgabe 3.", [["Tipps zu Bronze, Aufgabe 3", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#b3"], ["Tipps zu Silber, Aufgabe 3", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s3"]]]}, {"id": "t4", "nr": "4", "titel": "Geradengleichungen bestimmen", "aufgaben": [{"id": "4a", "label": "a) t von g", "punkte": 1, "typ": "zahl", "r": [-5], "minus": true, "t": 0}, {"id": "4b1", "label": "b) m von h", "punkte": 1, "typ": "zahl", "r": [-4], "minus": true, "t": 0}, {"id": "4b2", "label": "b) t von h", "punkte": 1, "typ": "zahl", "r": [3], "minus": true, "t": 0}, {"id": "4c", "label": "c) Gleichung", "punkte": 1, "typ": "wahl", "optionen": ["x = −3", "y = −3", "y = −3x"], "r": "x = −3", "t": 0}], "gruen": ["Alles richtig. In der Lerntheke kannst du gleich mit Gold anfangen.", [["Tipps zu Gold", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#gold"]]], "gelb": ["Fast alles richtig. Übe in der Lerntheke Silber, Aufgabe 4.", [["Tipps zu Silber, Aufgabe 4", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s4"]]], "rot": ["Übe in der Lerntheke zuerst Bronze, Aufgabe 4, dann Silber, Aufgabe 4.", [["Tipps zu Bronze, Aufgabe 4", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#b4"], ["Tipps zu Silber, Aufgabe 4", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s4"]]]}, {"id": "t5", "nr": "5", "titel": "Parallele und orthogonale Geraden", "aufgaben": [{"id": "5a1", "label": "a) m von p", "punkte": 1, "typ": "zahl", "r": [0.4], "minus": true, "t": 0}, {"id": "5a2", "label": "a) t von p", "punkte": 1, "typ": "zahl", "r": [4], "minus": true, "t": 0}, {"id": "5b1", "label": "b) m von s", "punkte": 1, "typ": "zahl", "r": [-2.5], "minus": true, "t": 0}, {"id": "5b2", "label": "b) t von s", "punkte": 1, "typ": "zahl", "r": [2], "minus": true, "t": 0}], "gruen": ["Alles richtig. In der Lerntheke kannst du gleich mit Gold anfangen.", [["Tipps zu Gold", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#gold"]]], "gelb": ["Fast alles richtig. Übe in der Lerntheke Silber, Aufgabe 5.", [["Tipps zu Silber, Aufgabe 5", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s5"]]], "rot": ["Übe in der Lerntheke zuerst Bronze, Aufgabe 5, dann Silber, Aufgabe 5.", [["Tipps zu Bronze, Aufgabe 5", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#b5"], ["Tipps zu Silber, Aufgabe 5", "https://mathtastic.github.io/mathe/8_K4-2_Lerntheke_Lineare_Funktionen_tipp.html#s5"]]]}], "ampel": {"gruen": ["#1A7A50", "#F4FBF7", "sicher"], "gelb": ["#B08D1E", "#FCF6E3", "noch üben"], "rot": ["#C2571A", "#FDF3EC", "zurück"]}}</script>
+<script>
+document.documentElement.classList.add('cu-js');
+(function () {
+  var D = null;
+  function norm(t) {
+    return String(t).replace(/\s+/g, '').replace(/\u2212/g, '-').replace(/,/g, '.')
+      .replace(/(°|cm|mm|m|grad)$/i, '');
+  }
+  function zahl(t) {
+    var n = norm(t);
+    if (n === '' || !/^-?\d*\.?\d+$/.test(n)) { return null; }
+    return Number(n);
+  }
+  function feld(id) { var e = document.getElementById('cu_' + id); return e ? e.value : ''; }
+  function richtig(a) {
+    if (a.typ === 'zahl') {
+      var x = zahl(feld(a.id));
+      if (x === null) { return false; }
+      return a.r.some(function (r) { return Math.abs(x - r) <= (a.t || 0) + 1e-9; });
+    }
+    if (a.typ === 'koord' || a.typ === 'gerade') {
+      var px = zahl(feld(a.id + '_x')), py = zahl(feld(a.id + '_y'));
+      if (px === null || py === null) { return false; }
+      if (a.typ === 'koord') { return Math.abs(px - a.r[0]) < 1e-9 && Math.abs(py - a.r[1]) < 1e-9; }
+      if (Math.abs(a.a * px + a.b * py - a.c) > 1e-9) { return false; }
+      return !a.ausser.some(function (q) { return Math.abs(px - q[0]) < 1e-9 && Math.abs(py - q[1]) < 1e-9; });
+    }
+    if (a.typ === 'bruch') {
+      var ist = (a.ganz ? ['_g', '_z', '_n'] : ['_z', '_n']).map(function (s) { return zahl(feld(a.id + s)); });
+      if (ist.some(function (v) { return v === null || v !== Math.round(v); }) || ist[ist.length - 1] === 0) { return false; }
+      if (a.r.some(function (r) { return r.length === ist.length && r.every(function (v, i) { return v === ist[i]; }); })) { return true; }
+      var wert = function (x) { return x.length === 3 ? x[0] + x[1] / x[2] : x[0] / x[1]; };
+      return !!a.wert && Math.abs(wert(ist) - wert(a.r[0])) < 1e-9;
+    }
+    var z = document.getElementById('z_' + a.id);
+    return z.getAttribute('data-wahl') === a.r;
+  }
+  function ampel(p, mx) { return p >= mx ? 'gruen' : (4 * p >= 3 * mx ? 'gelb' : 'rot'); }
+  function auswerten() {
+    var gesamt = 0, maximum = 0, aus = [], html = '';
+    D.themen.forEach(function (t) {
+      var p = 0, mx = 0;
+      t.aufgaben.forEach(function (a) {
+        var ok = richtig(a), z = document.getElementById('z_' + a.id);
+        z.classList.remove('gut', 'nein'); z.classList.add(ok ? 'gut' : 'nein');
+        z.querySelector('.cu-m').textContent = ok ? '\u2713' : '\u2717';
+        if (ok) { p += a.punkte; }
+        mx += a.punkte;
+      });
+      var f = ampel(p, mx), stufe = t[f], farbe = D.ampel[f];
+      gesamt += p; maximum += mx;
+      aus.push({id: t.id, punkte: p, max: mx, ampel: f});
+      var links = stufe[1].map(function (l) { return '<a href="' + l[1] + '" style="color:' + farbe[0] + ';">' + l[0] + '</a>'; }).join(' · ');
+      html += '<div class="cu-t" data-thema="' + t.id + '" data-ampel="' + f + '" style="background:' + farbe[1] +
+        ';border-color:' + farbe[0] + ';"><span class="cu-dot" style="background:' + farbe[0] + ';"></span><div>' +
+        '<div class="cu-tt">' + t.nr + '&ensp;' + t.titel + '&ensp;<span style="color:' + farbe[0] + ';">' + p +
+        ' von ' + mx + ' Punkten · ' + farbe[2] + '</span></div><div class="cu-ts">' + stufe[0] +
+        (links ? '<br>' + links : '') + '</div></div></div>';
+    });
+    var e = document.getElementById('cu-ergebnis');
+    e.innerHTML = '<div class="cu-gesamt"><span id="cu-summe">' + gesamt + '</span> von ' + maximum + ' Punkten</div>' +
+      '<div class="cu-gesamt-u">Zeig das Ergebnis deinem Banknachbarn. Es wird nirgends gespeichert.</div>' + html +
+      '<button type="button" class="cu-neu" id="cu-neu">Alles löschen und neu eingeben</button>';
+    e.style.display = 'block';
+    document.getElementById('cu-neu').addEventListener('click', neu);
+    return {gesamt: gesamt, maximum: maximum, themen: aus};
+  }
+  function neu() {
+    document.querySelectorAll('.cu-e input').forEach(function (i) { i.value = ''; });
+    document.querySelectorAll('.cu-zeile').forEach(function (z) {
+      z.classList.remove('gut', 'nein'); z.removeAttribute('data-wahl');
+      z.querySelector('.cu-m').textContent = '';
+      z.querySelectorAll('.cu-w').forEach(function (k) { k.classList.remove('an'); });
+    });
+    var e = document.getElementById('cu-ergebnis'); e.style.display = 'none'; e.innerHTML = '';
+    window.scrollTo(0, 0);
+  }
+  function waehle(id, w) {
+    var z = document.getElementById('z_' + id);
+    z.setAttribute('data-wahl', w);
+    z.querySelectorAll('.cu-w').forEach(function (k) { k.classList.toggle('an', k.getAttribute('data-w') === w); });
+  }
+  window.cuAuswerten = auswerten; window.cuNeu = neu; window.cuWaehle = waehle; window.cuRichtig = richtig;
+  document.addEventListener('DOMContentLoaded', function () {
+    D = JSON.parse(document.getElementById('cu-daten').textContent);
+    window.cuDaten = D;
+    document.querySelectorAll('.cu-w').forEach(function (k) {
+      k.addEventListener('click', function () { waehle(k.getAttribute('data-id'), k.getAttribute('data-w')); });
+    });
+    document.getElementById('cu-los').addEventListener('click', function () {
+      auswerten(); document.getElementById('cu-ergebnis').scrollIntoView({behavior: 'smooth'});
+    });
+  });
+})();
+</script>
+
+<style>
+  body { position:relative; }
+  body::before {
+    content:''; position:fixed; top:0; left:0; right:0; height:8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8'%3E%3Cpath d='M1.5 7L13 1M3.5 6H11V2' fill='none' stroke='%2333506E' stroke-width='.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 18px 8px repeat-x;
+    opacity:.6; z-index:99;
+  }
+  h1, h2 { color:#33506E; }
+  .nw { white-space:nowrap; }
+  .rech { max-width:100%; }
+</style>
+</head>
+<body>
+<div class="kopf"><img class="hero" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAYAAACAvzbMAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAtK0lEQVR4nO2deZxU1Zn3EzPJm5nMTP6YmTfvJO/kddSwhEZ29xWMS0zccMMFjWjc4xIVd6PR0ahRoxJFVFSCuLKIiAuIOwjK3jRNL9VV1TS0NFSzdmOi5z2nsE3R3bfquVW36px76/v7fL6fTrBu9VP33jrfPs/dvvENQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIISQc6dOnz3d++tOfDtM/L9Y/x2pm6P+9RP9co/lS/28FAFAoejzZqH9Wad7R/3ti7969b9Qcp/lP2+Mg8RG98Q7U3K6Zpzfm57Z3LAAob/RYVK95UnOS/v//bHuMJJ1SUVHRW2+cP2ritncWAIAsbNG8pGcmR+uhaxfbY2dZRwvjSM1s2lEAEEISeuy6qmfPnv9ieywtq+iVfpRe+Qsc2AEAAApCj2fr9M+bfvjDH/6T7bE10vnpjrxle4MDAASNHttW9+7d+1Tb42wU8y29cq/rs6N/WOiG+qsmqd9vuf75CQBAIeixZJH+Wad/busTjEhm9urVa1fbg24k0qNHj930Cv04z42xxWwMzfX6f/+yZ8+e/63f8lu2PxMhJJrRA/+/6bHmAD2TuFCPO88UcGJPq172NNufJ9Qx51HrFbkhjxU/Vv88Yo899vhftj8DIaS8o8ejPnosu+arroff2ciju+6663dtf4bQRa+8a/2cXaVfu1TzK1Y2IcTVaJHso8erSXqs2u5jbJtrZja2aw9N9Ap7yMfKrdQcY7tmQgiRpqKiYvevWlxfCMe55T169PiR7bqdj15RTwhX6CbNBXqRb9qumRBC8okey/qbGYZwzIsjkSzRK+gR4Yqctvvuu/9v2/USQkgA+Wbv3r0vk5zFpV9ToyXy77YLdi56xdwpkMfn+nWX2q6VEEKCTq9evfrq8W2l5HjvHnvs8a+263UmeoWcLlhpLfrnAaWuTSn1LdXW9P/aWhuHbU8lT2hrTZ7X1pq4sL01eQ0AgG9SiSvNOPL5psaz2jcmj9Q/91Vqw/fNeGNua2IuPRD8Mf3KN7iX1tfWbcvV+9NTvJ8UuxYti122b17TR2/U3+gNPbktlajSP7/QKACAopJKtOox58PNn9WPOfLwn70jkMhtxR4TnY65TiPXudGm51fMe+praXzzr5tW79+eSj6kN94a6zsRAJQ9eixSN99wTdbLGPTY+Df989BijY3OJ9fpuvq/N5rT3Yrxu82UURv/ar2hqm3vLAAAnTESufD8UTnPzOpTjs8Y6dWr16CvDOq1Yto0ewX9e5X67J/bUo2/N9NF2zsIAEA2Nq+rV6eePDyXRP4c9Djper7ZJ/ft2M8K+pdqo/9K02J7pwAAkNJYt0QddOAB2QTyhfmDPOjx0tn07t17ZA6jPhPk72vf2NijLZV8x/aOAACQD+/PflX17ds32x/c7wU5Zrqcf9AfNpFFHk277bbb94P6Ze0bk5e0pxLttncAAIBC+N1No7O2ss45+8zzgho3nY2efYzK0boaHsTvUSr2Xb3SX7C90QEAgiC1pkYdNmyo59h54vDj/rY9lTguiPHT2egPuiLL7OOtIH6H2tL8g7ZU8mPbGxwAIEimvPBM1lnIx++//sX2jYmbghhHnYueffwsx7GPgs+6akut2bU9lVxpe0MDAATNtg1xdewxv/AcQy+75IKvXtt4bxBjtlPRH/DlLPJ4tdD3b29t3k3PPOK2NzIAQLF4dcqzngLp37+/ak6s+Oq1iUeDGLediDkwriXR7vXBzeykkPdXW5M/akvFa21vXACAYmJmIUccfpinRJ59euzXr21rTdwZ1BhuNVoeZ2SZfVQX8t5KJf9Rr6hFtjcsAEApGDvmPk+BjDxjxE6vbWtNnh/UOG4tOdpX1xXy3nolPWF7gxYDc9bFZ19PRwEAdrC6fqnndSEVFRVqbbzy769PJbZ/vjG5d1BjuY3soj/YhiwC2SPfN96+MXmG7Y1ZDF6Y+IQaNHBgev1cfMG5al2yynpNAOAOZ505wnMWMn3yxJ1ea44NK7U+nM8Q0YIYkOXsq8X5vq/a1vh/21oTG2xvyKDp7iDZ2SNPT99czXZtAOAGj2VpY91687XdLJMYH+S4XrJku3jQ3JE33/fVU7M3bG/EoFnTsFwdsP9+3a6riU89ar0+AHCD5Qvf9xTIKScP73aZUF5oqCXxRJazr07J5z3bN60+xvYGLAaXX3qh504xZMhgFVv5qfUaAcA+piOxzz57dztWDBo0MH0n326WaVBKfSfoMb6o0QJ5z2tQzOd5H+Yxs1G8WDDb+d20sgCgM+ecfYbnWFG9dG73y6WSlxdjnC9azIOhPNpXbfm8n3mesO0NFzTZWle0sgCgO8yxDq9x4q0ZL3W7jB4/15vnIgU9zhctXg+O0v++0u97mdlHFK82z9a6opUFAN0x/rGHPMeJSRPGZVu2oEsnSpYePXr8e5YD6LP8vl8Uj314ta4OPeRgNfqqy2llAUC3zJg6yVMgDz/wB8/lvjoW8g/FGPMDjRZIrywC8f3gqPZUcqbtjRYk2VpX5oIgA60sAOiOOW9O9Rwf7rnz1qzLhuKMLP1B9s8iEF/P8lVtTT/WH/wL2xstSPy0rmhlAUAmc9+d6Tk+3HLj6KzL6lnItGKN+4ElSIG0pxJX2t5gQSI56yoXtLIAypesArnhmuzLpxLtSq39XrHG/kASqEBaE2/b3mBBka11ZW5d0vnfThp+vPrlL46ilQUAX1OQQAybEscWa+wPJEEJxNzHRQvkc9sbLCi8Wlc3jL5STRj/SJd/P33EyeqTj2Z1ewM1WlkA5UnBAmlNjivm+F9wghJI+8bEEbY3VlB4ta6GDT1ErV9d7SkQs+y9d91GKwsA0gQgkJpijv8FJyiB6MHxDtsbKwiyta7MGRXmNdkEsumzOlpZAJAmAIEotXXdfxbTAQUlMIFsiE+1vbGCIFvrquM12QRioJUFAIYgBNK+MXlkMR1QUAKcgVTa3liFkqt11fG6XAIx0MoCgIAEclkxHVBQghCIUmoXPShusb2xCkHSuupAIhBaWQAQiEBSyYeL7YG8E4hAtjT/wPaGKhRJ66oDiUAMtLIAypsgBNLWmny52B7IO0EIpL21eTfbG6oQpK2rDqQCMdDKAihfApqBvF5sD+SdIATy+cbkXrY3VL74aV114EcgtLIAypdAZiCpxPvF9kDeCUIgf920en/bGypf/LSuOvAjEAOtLIDyBIEIElaB+G1ddeBXIAZaWQDlBwIRJIwCyad11UE+AqGVBVB+IBBBwiiQfFpXHeQjEAOtLIDyAoEIEjaBNCdW5NW66iBfgRi8Wllj/nS39fUCAMGCQAQJm0A+nDMjr9ZVB4UIxKuVdcVvLrK+XgAgWBCIIGETiJllmOeZZ37Wm66/Wrx8IQIxmFZWv379dlreHNC3vV4AIFgQiCBhE4jhvVmvqFG/GqmGHnqwenLsg2rbhrh42UIFYli64F114vDj0g+ievC+O62vDwAIHgQiSBgFUghBCAQAog8CEQSBIBAA6AoCEQSBIBAA6AoCEQSBIBAA6AoCESQqAtnUklDJRIOqqY+p+liDam6Kd3ubEVcFIq3fVaif+qNWPwIRJAoCWd8cV5XVMbW8EzV1MbV1w847oYsC8VO/i1A/9UexfgQiSNgFsmV9QlWu6rrzdRCPN+z0etcE4rd+16B+6o9q/QhEkLALZO3quOfO18G2jL9iXBOI3/pdg/qpP6r1IxBBwi6QRKIh5w64cZ27AvFbv2tQP/VHtX4EIkjYBdLUmPsvmK0Oz0D81u8a1E/9Ua0fgQgSdoGYszey7Xx1MbePgfit3zWon/qjWj8CESTsAjGs8eijVtXE1OYW98/C8lO/i1A/9UexfgQiSBQEYmhZG1e19Tt2vBWrYioRb0if4dH5dS4KxE/9rkL91B+1+hGIIFERiBRXBQIAboFABEEgCATAFcxD2yZNGJd+SNvPDhuqHnnwXrV5Xb2VWhCIIAgEgQC4QN2KBenn7HT+fh591BFq6/rSH0xHIIIgEAQCYJuZrzyv9t57L88Be9G8tz2XNRcatq6Lq8+aYqoxUa9isbo0hV6AiEAEQSAIBMAWpmV1+603eA7UHYx75IEuy5rrQxZXVqunXl2oHnppQRfGTftUzZ5XqRLxurxqQyCCIBAEAmADr5ZVZyoqKtTCubO/Xs6IY9HyajXeQxzd8cxrC32LBIEIgkAQCECpydWyyuSG0Vd+vVxTY31aBlJxZPLI5E9UTW2tuEYEIggCQSAApULasurgsksuUOtXV6eXXbpilfrzZP/iyOThlxeoZVWrRLUiEEEQCAIBKAXSlpWhf//+6unHx6SXMxcUvv7h8oLE0ZnlAokgEEEQCAIBKDZ+Wlbm+o+OYx6FtKyyMf7VT3PepBGBCIJAEAhAscinZdWyemV62SBaVtkwZ3Blqx2BCIJAEAhAMXCpZdUdT81YmPVaEQQiCAJBIABB41rLyvNYyErvYyEIRBAEgkAAgsLlllV3zF1U5flZEIggCASBAASB6y2r7nhvwQrPz4NABEEgCASgUMLSsurMrLnLPT8TAhEEgSAQgHwJW8uqMzM/WOb52RCIIAgEgQDkQxhbVl1mIPOYgSAQHyAQgMIJa8uqM3X13vfGQiCCIBAEAiAl7C2rTB5/5VMzwHt+VgQiCAJBIAASotCyyuTtjyuzfl4EIggCQSAAuYhKy6qDhzXm6YXZPjMCEQSBIBAAL6LUsspk4fLs98EyIBBBEAgCAeiOqLWsOsh28WAmCEQQBIJAADoTtZZVB699sCzrgfNMEIggCASBAHQQ1ZaVwcyKcj0DJBMEIggCQSAAhqi2rIzUjNz8rg8EIggCQSAAUW1ZmdpMjfmsEwQiCAJBIFC+RL1ltXl9PO91g0AEQSAIBMoTWlbZQSCCIBAEAuUHLavcIBBBEAgCgfKBlpUcBCIIAkEgUB7QsvIHAhEEgSAQiD60rPyDQARBIAgEogstq/xBIIIgEAQC0YSWVWEgEEEQCAKB6EHLqnAQiCAIBIFAdKBlFRwIRBAEgkAgGtCyChYEIkhUBLKpJaGSiQZVUx9T9bEG1dwU7/a2za4KRFq/q1C/XaZPeU7ttRctqyBBIIJEQSDrm+Oqsjqmlneipi7W5fbNLgrET/0uQv32MC2rW26+PpItq8lvL1Wt60rXsuoMAhEk7AIx0+/KVV2//B3E4w07vd41gfit3zWo3x6mZTX8hOi1rMa8vEC9Na/K+vpHIIKEXSBrV8c9v/wdbMv4K9I1gfit3zWo3w5RPcvqiekL1bwlNU6sfwQiSNgFkkg05BwANq5zVyB+63cN6i8tfs+yGnXur1VTQ1V6WddbVi/OWqqWVNU7s/4RiCBhF0hTY+6/ILc6PAPxW79rUH/p8HOWVb9+/dS99z/01QAcD03LyqX1j0AECbtAzNkz2b78dTG3j4H4rd81qL80+GlZHXLoUDVtxpvp+hevqHW6ZfX0a11bVq6sfwQiSNgFYljj0ceuqompzS3un4Xlp34Xof7ikU/Lav6iynT9sz+ucrpl1XFhoKvrH4EIEgWBGFrWxlVt/Y4db8WqmErEG9Jnm3R+nYsC8VO/q1B/8Pi7MLCf+tODO1pWy1bWq6lzlloXhBfdXRjo4vpHIIJERSBSXBUIQCZRPcvK5oWBfkEggiAQBALuwL2s3AGBCIJAEAi4AfeycgsEIggCQSBgH1pW7oFABEEgCATsQcvKXRCIIAgEgYAdaFm5DQIRBIEgECg9tKzcB4EIgkAQCARHa3Oten/2q2rShHHq2afHqpnTnlPJmsVf/3daVuEBgQiCQBAIFE6iZlF6UBk0aGCX/auiokKNPGOEmvriBFpWIQKBCIJAEAgUxoypk9SQIYPFswpaVuEAgQiCQBAI5M/k559Sffv2DUwetKzcAYEIgkAQCOTHyiUfqQED+gciDlpW7oFABEEgCATy48LzR9GyijAIRBAEgkDAP+YaDlpW0QaBCIJAEAj4Z+JTjxYsj8N/Niz9XrSs3ASBCIJAEAj457abrytYIPvvty8tK4dBIIIgEAQC/rn6yksLFsjAgQNpWTkMAhEEgSAQ8M+dv7+pYIEM3ns/65KgZeUNAhEEgSAQ8I+f25F4ccQxJ1uXBS0rbxCIIAgEgYAcv/eyysb5V99pXRi0rLxBIIIgEAQCMvzcfj0Xg4bsrf448T3r0qBl5Q0CEQSBIBDIjZ/br0v4zS0PWRcHLavsIBBBEAgCAW+CbFl1cOaF11oXBy2r3CAQQRAIAoHuCbJlZejXf4C6YPTd1sVBy0oGAhEEgSAQ6IrfJwbOf/8N9dyEcelrO7p7zQlnnK/uGv+WdXnQspKDQARBIAgE/k6hTww8cOgR3b7ud2MmW5cHLSt/IBBBEAgCgR34aVl53X79wEPdEwgtq/xAIIIgEAQC/ltWXrdfL1Qg46Z8TMvKERCIIAgEgZQzhbasOt/LqhCBvPnWh6p23hxaVo6AQARBIAikXAmiZdWZfATyyMvz1bIP31Vty2ap2MeFC4SWVTAgEEEQCAIpR4JqWRUqkInT56k1n7ydlkcQAqFlFRwIRBAEgkDKiaBbVoUIxLSsNi+Z9bU8ChUILatgQSCCIBAEUi4Uo2WVj0AyW1adyUcgtKyKAwIRBIEgkHKgWC0rvwLp3LIqVCC0rIoHAhEEgSCQKFPslpUfgXTXsipEILSsigsCEQSBIJCoUoqWlVQgM55/Nqs4/AiEllVpQCCCIBAEEkVK1bKSCmTZjGcCEQgtq9KBQARBIAgkSpS6ZVVKgdCyKi0IRBAEgkCigo2WVSkEQsvKDghEkKgIZFNLQiUTDaqmPqbqYw2quSluNl6X17kqEGn9rmK7flstq84cMvTwQAUibVnZXv9h33+6A4EIEgWBrG+Oq8rqmFreiZq6mNq6Yeed0EWB+KnfRWzWb7tllYk5y+qYIw8LTCDSlhX7T3FAIIKEXSCm/VC5quvO10E83rDT610TiN/6XcNm/S60rAyZFwYGIRA/LSv2n+KBQAQJu0DWro577nwdbMv4K8Y1gfit3zVs1e9Ky6rzhYGFCiT5yTu+zrJi/ykeCESQsAskkWjIuQNuXOeuQPzW7xqlrt+1llXnCwMLFci26g+cXv9h33/8gEAECbtAmhpz/wWz1eEZiN/6XaOU9bvYsupMoQJpq/7Q2fUf9v3HLwhEkLALxJy9kW3nq4u5fQzEb/2uUar6XW1Z2RYI+0/xQCCChF0ghjUefdSqmpja3OL+WVh+6neRYtbvesvKtkDYf4oHAhEkCgIxtKyNq9r6HTveilUxlYg3pFsXnV/nokD81O8qxag/DC0rFwTC/lMcEIggURGIFFcFAjsTlpaVKwKB4EEggiAQBOISYWtZIZDogkAEQSAIxBXC2LJCINEFgQiCQBCIC4S1ZYVAogsCEQSBIBCbhL1lhUCiCwIRBIEgEFtEoWWFQKILAhEEgSAQG0SlZYVAogsCEQSBIJBSErWWFQKJLghEEASCQEpFFFtWCCS6IBBBEAgCKQVRbVkhkOiCQARBIAikmES9ZYVAogsCEQSBIJBiUQ4tKwQSXRCIIAgEgRSDcmlZIZDogkAEQSAIJEjKrWWFQKILAhEEgSCQoCjHlhUCiS4IRBAEgkCCoFxbVggkuiAQQRAIAimEcm9ZIZDogkAEQSAIJF9oWSGQKINABEEgCCQfaFkhkKiDQARBIAjED7SsEEi5gEAEQSAIRAotKwRSTiAQQRAIApFAywqBlBsIRBAEgkCyQcsKgZQrCEQQBIJAvKBlhUDKGQQiCAJBIN1BywqBlDsIRBAEgkAyoWWFQGAHCEQQBIJAOqBlhUDg7yAQQRAIAjHQskIgsDMIRBAEUt4CoWWFQKB7EIggCKR8BULLCoGANwhEEARSngKhZYVAIDsIRBAEUl4CoWWFQEAGAhEEgZSPQGhZIRCQg0AEQSDlIRBaVggE/IFABEEg0RYILSsEAvmBQARBINEVCC0rBAL5g0AEQSDRFAgtKwQChYFABEEg0RIILSsEAsGAQARBINERCC0r+yCQ6IBABImKQDa1JFQy0aBq6mOqPtagmpviZuN1eZ2rApHW7wUtKzewJZBC9x/buFg/AhEkCgJZ3xxXldUxtbwTNXUxtXXDzjuhiwLxU39naFm5hQ2BFLL/uICr9SMQQcIuENN+qVzVdefrIB5v2On1rgnEb/2Z0LJyj1ILpJD9xwVcrh+BCBJ2gaxdHffc+TrYlvFXjGsC8Vt/B7Ss3KTUAsl3/3EFl+tHIIKEXSCJREPOHXDjOncF4rd+WlZuU2qB+N1/XMPl+hGIIGEXSFNj7r9gtjo8A/FTPy0r9ym1QPzu/67hcv0IRJCwC8ScvZFt56uLuX0MRFo/LatwUGqB+N3/XcPl+hGIIGEXiGGNRx+1qiamNre4fxZWtvrXN9XSsgoRNs7C8rP/u4ir9SMQQaIgEEPL2riqrd+x461YFVOJeEO6ddP5dS4KxKv+Vcvm07IKGbauA5Hu/67iYv0IRJCoCESKqwLpDC2rcMKV6NEBgQiCQEorkNbmWvXerFfUpAnj0jOGV6c8q5I1i7/+75xlFW4QSHRAIIIgkNIIpKF6YXqnGzRoYJffX1FRoUaeMUJNeeEZWlYhB4FEBwQiCAIpvkBmTJ2khgwZLJ5V0LIKLwgkOiAQQRBIcQUy5fmnAxMHLSv3QSDRAYEIgkCKJ5AViz5QAwb0D0QctKzCAQKJDghEEARSPIGcf+7ZtKzKDAQSHRCIIAikOAKprZwfiDwOP2yYGn31ZerG665Sl152uTrprIvUiSODYdS5F6jrLz1X3QiBse9eQxBIREAggiCQ4ghk4lOPBiIQiAYIJHwgEEEQSHEEctvN11kftMAdEEj4QCCCIJDiCGT0VZdZH7TAHWpnP49AQgYCEQSBFEcgd/7+JuuDFrjByJOOlR+IRyDOgEAEQSDFEYif25FAdDly2MFq7kuPIZAQgkAEQSDBCsTvvayyceypo9SF196TN7feeqeacN9tauIDYINZEx5UW5e86e9UYATiDAhEEAQSnED8PDEwF4P32lfdP+lDLgwsNxCIMyAQQRBIMALxc/t1CZff+mcuDCxHEIgzIBBBEEhhAgmyZdXByIuu415W5QoCcQYEIggCyV8gQbasDP0HDFIXXns3LatyBoE4AwIRBIHkJxC/Twyc//4b6rkJ49RJJw5PP/8j87/vs//B6rTzrlJ3jX+LllW5g0CcAYEIgkD8CSSIJwY+8NxH6o7HZqS555k53H4dEIiDIBBBEIhcIH5aVtx+HRBIuEEggiAQmUD8tqyKdfv1h16ar+bM/kAtev/dQKic+75qrf5YtdUvABdILLH+HYEdIBBBEEh2gQTRsgpOHsFiZkWb18etbxMAF0EggiAQb4G40rIKGiM1Izfb2wLAZRCIIAike4G407IKFlObqdH2dgBwHQQiCALZWSC0rADAgEAEQSB/FwgtKwDoAIEIgkB2CISWFQBkgkAEQSB91CEHH0jLCgB2AoEIgkBk0LICKC8QiCAIhJYVAHQFgQhSbgIZP+5hX/KgZQVQniAQQcpJIOYsq2FDD6FlBQA5QSCClItAOMsKAPyAQASJukC4MBAA8gGBCBJlgXBhIADkCwIRJKoC8dOyGqDlQcsKADJBIIJETSB+W1aGU08enl6WlhVAcViXrFKbW2LW6/ADAhEkSgLx07LK5LRTT6JlBVAkJj//lNpnn73TbeIzTjtFLZ4/x3pNEhCIIFERyPQpz6m99pK1rDpz+NHHW5dE2FtWm1oSKploUDX1MVUfa1DNTXHz5bFeF/Xbras5saLL923PPfuq+++5XW1e9/f92sX6EYggYReIaVndcvP1YlmccPwxXf5t2FHHWRdFd0x+e6lqXed+y2p9c1xVVsfU8k7U1MXU1g32BzHqt1fbh3NmeH4Xjz3mF+nZiKv1IxBBwiwQ07IafoK/s6y6u5WJawIZ8/IC9da8qvSXKB5vsL6es2HOWKtc1fXL3wH1l3f961dXq0MPOdjze2lmIzf/7ja1ePkq5+pHIIKEVSD5Xhg49tGutzJxSSBPTF+o5i2p2elLtM3hv4LXro57Dl7UT/2GOW9MUUOGDM76HT3q50er6TNnOVU/AhEkbALxe5bVqHN/rZoaqtLLmgPRF137B2cF8uKspWpJVX2XL9DGde4OYIlEQ84BjPqp33QLzjrztKzf1b59+6qbbuk6G7FVPwIRJEwC8XOWVb9+/dS99z/01Q4Y//osqwtGuyeQzJZVd9juY2ejqTH3X8DUT/0Gc1DctJD9zkZs1Y9ABAmLQPy0rA45dKiaNuPN9M63eEXtThcGuiaQp1/r2rLKpC7mdg/enD2TbfCifurvjJ/ZyMpVNdbqRCCCuC6QfFpW8xdVpr88sz+u6nJhoEsC6bgwcI1HH7uqJqY2t7jx12M2qJ/6/SKdjRzzy6OtXTeCQARxWSD+7mXVT/3pwR0tq2Ur69XUOUu7HbRdEEh3Fwa2rI2r2vodX/wVq2IqEW9In2FjextIoX7qzwfJbKS760ZKAQIRxFWBFOv267YFEpYLAwFKhXQ20nHdSKnqQiCCuCaQYt9+3aZAuJcVgDeuzUYQiCAuCaQUt1+3IRDuZQUgw6XZCAIRxBWBlOqJgaUWCC0rAP+4MBtBIILYFkipnxhYSoHQsgLIH9uzEQQiSL4C2bYhrpYueFctmvd23rwx/UX1i58fKRKHuTDwD3fckl5uwUez1bhnX1E3P/iib04//5ou733QsKPyei8vfvfQi2rq9JkFrRsA2MGrU55VQw/1vp9WsWYjCESQfATy/F8eV4cNGyqeNQAAlIIRp5yoNjbXIRBJ+lgQyIamVWrw4EHWdxQAgO4wnQoEIkgfCwKZPXOy9R0EAMCL315+MQKRpI8FgZge48EHHWB9JwEA6I7xjz2EQCTpY+kYiFmxo84+0/qOAgCQyU3XXx3Yo3ARiCDFPI23FBcG+iWI03i5MBCgdLz9+pScZ2EddOAB6vXpLwT6exGIIMUSSKkuDCy1QLgwEKA0rGtcqa4ffWXO8eO3V1yimhMrAv/9CESQYgjkf267UTzlLPTCwFIKhAsDAUqDrVlHJghEkKAFMn3yRKdaVkEIhJYVQGmwPevIBIEIEqRAWptr1bChhzjVsipUILSsAEqDC7OOTBCIIEEKxNzXauCAAU61rAoRCC0rgOLj0qwjEwQiSNAtLK87aNpqWeUjEFpWAKXBtVlHJghEkKAF8trU57qcfZXZsjLyeO7NxVbkIREILSuA4uPqrCMTBCJIMc7Caqxbom6+4Wr1+99dr9589UWVWluT/vdtqYSa9k73zyp3QSC0rACKj8uzjkwQiCClfB7IrLl22la5BHKYFggtK4DiEoZZRyYIRJBSCeTTZSuty8NLICeffKL1nRUgyoRl1pEJAhGkFAIx96Z5ekbpTtX1K5DTR5xsfWcFiCoTnvxzaGYdmSAQQUohkHhDnXVxIBCA0tNQvTDr84Ncm3VkgkAEKYVAZs2zf+yjgytuvAeBAJSITz6aFapZRyYIRJBiC2TbhoR6bNon1sVhMGdZPfVE1+k0AgEoDqk1Napfv36hmXVkgkAEKbZANrXErYsj88LACeMfQSAAJWTpgnfTj3U4afjx6o5bb3R61pEJAhGk2AIxB9BtyqPzhYEIBAAkIBBBSnEM5JHJdlpY3V0YiEAAQAICEaQUAnn8lU+ttaw6g0AAQAICEaQUAvnLzEXWWladQSAAIAGBCFIKgSxaXm2tZdUZBAIAEhCIIKUQyNYNCfXE9OK1sfzcfh2BAIAEBCJIqe6FtWBpce6F5ff26wgEACQgEEFKJRDzHJCgD6bnc/t1BAIAEhCIIKW8nfuaxpga/2rhEinkiYEIBAAkIBBBSikQw4bmBvXsG/mflVXoEwMRCABIQCCClFogBnN7kylzlvgSx7hpn6q5i6oKfmIgAgEACQhEEBsC6SCZqFdzPq5My8FLHKblZR5GZY6hBPE7EQgASEAggtgUSAfmWemramvVx4ur1MJl1WpZ1SpVXVOjYrG69N18Je+xqSWhhdSgaupjqj7WoJqb4un7cHV+nasCkdbvKtRP/VGrH4EI4oJACmV9c1xVVsfU8k7U1MXS16BkvtZFgfip30Won/qjWD8CESTsAjGtrcpVXXe+DuLxhp1e75pA/NbvGtRP/VGtH4EIEnaBrF0d99z5Oshsg7kmEL/1uwb1U39U60cggoRdIIlEQ84dcOM6dwXit37XoH7qj2r9CESQsAukqTH3XzBbHZ6B+K3fNaif+qNaPwIRJOwCMWdvZNv56mJuHwPxW79rUD/1R7V+BCJI2AViWOPRR62qianNLe6fheWnfhehfuqPYv0IRJAoCMTQsjauaut37HgrVsVUIt7Q7cWHLgrET/2uQv3UH7X6EYggURGIFFcFAgBuEXmB9O7dex8E4g8EAgASsgnktpuvE72H6wL5SRaBPCd5DwSCQACgK7NnTvYUyD133ip6D6cFsttuu30/i0Dek7wHAkEgANCVqS9O8BTI2DH3id7DaYGYaFFs9/iQtZLlEQgCAYCujHvkAU+BvDDxCdF7OC8Q/WHqPGYgf9P/eZdcyyMQBAIAXblh9JWeAnlv1iui93BeIFoUs7w+ZK9evfrmWh6BIBAA6MqIU070FEhs5Sei93BeIPrDPJzlOMg5uZZHIAgEAHZmS0uDGjRwYLfj6n777qO2rpddIe+8QHr37n1KFoGMz7V8uQlk+uSJXdbTueeMtF4XALjDvPde95x9jDxjhPh9nBdIr169emQRSCzX8uUmkM3r6tXBBx2w03qa/vJE63UBgDvcf8/t3qfw3iU7hdfgvEBM9IdKen3Ynj17Ds62bLkJxGAuEBp19plq2NBD1KMP/zE9XbVdEwC4w/HH/tJTIG+/PkX8PqEQiGlVeX1YzX3Zli1HgQAAeLFyyUee8hgwoL9Kra0Rv1coBNK7d++js7Sx1gwaNOjbXst+vqlxX9sbDADAFf5wxy2eArn4wvN8vVcoBKI/2Hc0qSwSOc1r2faNyZ/Y3mAAAC7Q2lyr9t9vX0+BzJg6yed7Jt4qpQvyjpbE2CwC+dRrObU18UPbGw0AwAWeevxhT3nss8/eacH4eb+2DfGppfRA3tEfsH+W4yBGIsd0t5xS6tvakp/b3nAAADYxcjjk4IM8x9Bbbhydx/smHiu1C/KO/pDvZBFIpX7Jt7pbTn/QGtsbDwDAJo+Nuc9THgZzcN33+6YSV5dYA/kn28H0ryTy2+6Wa08lX7O98QAAbBFftVDtvdcQz7HzwvNH5fW+21PJE0rtgYJijndkkcjWnj17/nfnZfQ0637bGxAAwBbnn/crT3lUVFSoxfPn5Pneid1teCDv6A98aI5ZiDmtbKe79G5vbTzJ9gYEALDBpGcey9q6+u0Vl+T1vm2pxBpLGigsWhKTs60QzR8yX6+2NP9Af+AvbW9IAIBSsmTBO2rggAGeY+WgQQNVbOWneb13W2vieVsOKCh6yvVfpl2VZRbypbkJY+Yy+sN+antjAgCUisa6JenbGWX7Y1v65MHu2L6xcaQtBxQcLYlLcrSytpl2V8fr21LJ22xvUACAUmBuR3LsL4/OKo+TTzxefNv2bvhCbV7zHzYdUHC0JF7L0cpq1TORfcxrt29p7Gd7owIAFJsNTavUmaefmlUeQ4YMVtVL5+b9O0JxC5Nc0Svi/2jW5pDIVi2aI83r9YdeYHvjAgAUi7XxSjX8+GOyysMw+fmnCvo9eizN+TC/UETLYW/N9hztrL/pmchFbankubY3MABAMaha8pE64vDDcsrjzttvLuj3tLUmNii1/l9tj/2BRa+UEUYSuVbcnnvuOVFP71ptb2gAgCCZ9tIEtdcQ7wsFO7jkovMKOe6xg1TyAdtjfuDRAjnfnH2VawXuv9++LR+985r1DQ4AUChrGparq664NKc4DOYhc+aJpQX9zlSiXW1N/sj2eF+U6JV0sUQimi+vH32lWl2/1PoOAADgFzOLeP4vj6sDD9hfJI/TR5zs60FRXrS1JrI+wC/00SvrbM1fJSt18OBB6WcDNydWWN8hAABysW1DXM2c9lzOU3QzMfe52thcV/DvbkslNqlNjf9me4wvevQs5CjNZukKHjRwYPpWxss+fc/6DgIA0Jl1ySr19ONj1M+POkIsDsN111yhtrQUeMyjg1TjFbbH9pKlV69ePcwt3v2sbMPwE45VY/50d/oWALZ3GgAoX9bElqkXn31SXXbJBelnlfsZx/r376+emzAusFraUsl3lFK75B55I5Rdd931u3plPiY8LtL1gPv++6WfEXz/PXeo6ZMnqkXz3lZ1KxaozxIrVGpN4f1EAChfNrfE0mNJomaRWrHoAzXnjSnqybEPpmcNvzj6KN/jVQdm2aUL3g2szrZUYnNbas2utsdza9GzkcO1RGL5bhAAANfZc8++6r67b/f9WNpcbG9NnGp7DLeePffc83t6Jd+lRdJme0MDAATJWWeepqoWfxj8TCmVfND22O1U9Mr+sZbIo7muXgcAcJ1TTx6u3nrt5aK02NpSiWlld9xDmp49e/5QS+RuTYvtnQAAQErfvn3VBb8+R70/e3rRjs9oebynVPIfbY/TzsccaDfPDjEPqaqoqMh5OxQAABuYmyQ+8uC96YPuRT3An0q8gTzyiJ6V/MuF551z5Q3X/naL5I6WAADF4uCDD1SXXXqBmvDkn1Vt5fziSqNj5rEhPlUp9W3bY3Goo7at/i89hVtqLt6Z/8GbatKEcelTec3tT8zD6X911ulpThp+fPq6EQAAv5x15oj0OGLuUWXuZ2XukvvE2D+p2TMnq4bqhaaNVBJpfMWX5qF7tsfeyESptd/TG/CpEm5AAICSo8e5lvZNiWNtj7mRzPZU8gS9glfb3sgAAEGTbllF9e66rsQ8PKW9tXGMXuFf2N7gAACF0pZKNm5PJY6zPbaWVbZvSe7Znkq+ZnvjAwDkQ1trIqV/Xmda9LbH07LN561Ng/SGeN48XMX2DgEAkIu2VKJB/7wmUo+iDXvU5jX/0b4x+Ru9cT7SG+dL2zsJAMDXpBKtemx6un1j4gil1Ddtj5ckS1Rb04+3b2wcqTfYM22pZNz6zgMA5UUq0d7WmpxrTsdtb139My2N79geF0meUarpnz5vTQw2Z3HpvwAu1mK5XW/ku9pbE49oxgIA5Mn9O8aS5HVaFqPaWhuH6n/b3faYRwghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEBK9/H+GNPc2CWTcVQAAAABJRU5ErkJggg==" alt=""><div><h1>Selbsttest auswerten</h1><div class="sub">Lineare Funktionen &middot; Blatt 31</div></div></div>
+<div class="hinweis-top">Tippe ein, was auf deinem Blatt steht. Schreibe Steigungen als Dezimalzahl und tippe ein Minus mit. Dann tippst du auf „Auswerten“. Nichts wird gespeichert.</div>
+<div class="bl" id="t1"><div class="bl-t"><span>1&ensp;Funktionen und Steigung&ensp;<span style="font-weight:700;color:#6b6459;">(4 Punkte)</span></span></div><div class="cu-zeile" id="z_1a"><span class="cu-m"></span><span class="cu-l">a) Nicht zu einer Funktion gehört Graph <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="1a" data-w="A">A</button><button type="button" class="cu-w" data-id="1a" data-w="B">B</button><button type="button" class="cu-w" data-id="1a" data-w="C">C</button></span></div><div class="cu-zeile" id="z_1b1"><span class="cu-m"></span><span class="cu-l">b) Steigung von g <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_1b1" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_1b2"><span class="cu-m"></span><span class="cu-l">b) Steigung von h <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_1b2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_1c"><span class="cu-m"></span><span class="cu-l">c) Steigung m <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_1c" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div></div><div class="bl" id="t2"><div class="bl-t"><span>2&ensp;Geraden zeichnen und ablesen&ensp;<span style="font-weight:700;color:#6b6459;">(4 Punkte)</span></span></div><div class="cu-zeile" id="z_2a"><span class="cu-m"></span><span class="cu-l">a) x‑Wert von P <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_2a" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_2b1"><span class="cu-m"></span><span class="cu-l">b) m von h <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_2b1" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_2b2"><span class="cu-m"></span><span class="cu-l">b) t von h <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_2b2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_2c"><span class="cu-m"></span><span class="cu-l">c) Die Behauptung … <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="2c" data-w="stimmt">stimmt</button><button type="button" class="cu-w" data-id="2c" data-w="stimmt nicht">stimmt nicht</button></span></div></div><div class="bl" id="t3"><div class="bl-t"><span>3&ensp;Punktprobe und Nullstelle&ensp;<span style="font-weight:700;color:#6b6459;">(4 Punkte)</span></span></div><div class="cu-zeile" id="z_3a"><span class="cu-m"></span><span class="cu-l">a) Liegt Q auf g? <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="3a" data-w="ja">ja</button><button type="button" class="cu-w" data-id="3a" data-w="nein">nein</button></span></div><div class="cu-zeile" id="z_3b"><span class="cu-m"></span><span class="cu-l">b) Nullstelle x <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_3b" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_3c1"><span class="cu-m"></span><span class="cu-l">c) Aussage 1 <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="3c1" data-w="richtig">richtig</button><button type="button" class="cu-w" data-id="3c1" data-w="falsch">falsch</button></span></div><div class="cu-zeile" id="z_3c2"><span class="cu-m"></span><span class="cu-l">c) Aussage 2 <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="3c2" data-w="richtig">richtig</button><button type="button" class="cu-w" data-id="3c2" data-w="falsch">falsch</button></span></div></div><div class="bl" id="t4"><div class="bl-t"><span>4&ensp;Geradengleichungen bestimmen&ensp;<span style="font-weight:700;color:#6b6459;">(4 Punkte)</span></span></div><div class="cu-zeile" id="z_4a"><span class="cu-m"></span><span class="cu-l">a) t von g <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_4a" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_4b1"><span class="cu-m"></span><span class="cu-l">b) m von h <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_4b1" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_4b2"><span class="cu-m"></span><span class="cu-l">b) t von h <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_4b2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_4c"><span class="cu-m"></span><span class="cu-l">c) Gleichung <span class="cu-p">· 1 P.</span></span><span class="cu-e cu-ew"><button type="button" class="cu-w" data-id="4c" data-w="x = −3">x = −3</button><button type="button" class="cu-w" data-id="4c" data-w="y = −3">y = −3</button><button type="button" class="cu-w" data-id="4c" data-w="y = −3x">y = −3x</button></span></div></div><div class="bl" id="t5"><div class="bl-t"><span>5&ensp;Parallele und orthogonale Geraden&ensp;<span style="font-weight:700;color:#6b6459;">(4 Punkte)</span></span></div><div class="cu-zeile" id="z_5a1"><span class="cu-m"></span><span class="cu-l">a) m von p <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_5a1" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_5a2"><span class="cu-m"></span><span class="cu-l">a) t von p <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_5a2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_5b1"><span class="cu-m"></span><span class="cu-l">b) m von s <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_5b1" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div><div class="cu-zeile" id="z_5b2"><span class="cu-m"></span><span class="cu-l">b) t von s <span class="cu-p">· 1 P.</span></span><span class="cu-e"><input id="cu_5b2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div></div><div class="bl"><div class="bl-t"><span>Fertig?</span></div><button type="button" class="cu-knopf" id="cu-los">Auswerten</button><div class="cu-ohne">Ohne JavaScript zählt diese Seite nicht. Werte mit der Tabelle auf dem Lösungsblatt aus.</div><div id="cu-ergebnis" aria-live="polite"></div></div>
+
+</body>
+</html>
