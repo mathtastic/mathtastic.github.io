@@ -141,6 +141,12 @@
  body.kartei .fuss{background:none;border:0;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:24px;
    line-height:1.25;padding:6px 10px;}
  @media (prefers-reduced-motion:reduce){body.kartei details.da.dx[open] .da-in{animation:none;}}
+ .be{display:inline-flex;align-items:center;gap:7px;}
+ .be-br{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px;}
+ .be-s{display:block;height:2px;border-radius:1px;background:#3d3830;}
+ .be-vz{font:22px 'Cambria Math',serif;min-width:.7em;text-align:center;}
+ .ps .be input,.sl-zeile .be input,.be input{width:3.4em;box-sizing:border-box;font:18px 'Cambria Math',serif;
+   padding:6px 4px;border:1.4px solid #E3CC93;border-radius:8px;background:#fff;text-align:center;}
  .ps{margin-top:10px;}
  .ps-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;}
  .ps input{width:6.2em;font:18px 'Cambria Math',serif;padding:7px 9px;border:1.4px solid #E3CC93;
@@ -403,6 +409,27 @@ document.addEventListener('DOMContentLoaded', function () {
 </style><script>
 document.documentElement.classList.add('ps-js');
 document.addEventListener('DOMContentLoaded', function () {
+  function beText(el) {
+    function w(k) { var f = el.querySelector('.be-' + k); return f ? f.value.replace(/\u2212/g, '-').replace(/[\s\u00a0]+/g, '') : ''; }
+    var g = w('g'), z = w('z'), n = w('n'), v = el.getAttribute('data-vz') === '-' ? '-' : '';
+    if (!g && !z && !n) { return ''; }
+    if (!z !== !n) { return null; }
+    if (g.charAt(0) === '-') { v = v ? '' : '-'; g = g.slice(1); }
+    if (!z) { return v + g; }
+    if (!g && z.charAt(0) === '-') { v = v ? '' : '-'; z = z.slice(1); }
+    return v + (g && g !== '0' ? g + '_' : '') + z + '/' + n;
+  }
+  function beTasten(el, pruefe) {              // Enter: ein Feld weiter, im letzten Feld prüfen
+    var f = [].slice.call(el.querySelectorAll('input'));
+    f.forEach(function (x, i) { x.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') { return; }
+      if (i + 1 < f.length && !f[i + 1].value) { f[i + 1].focus(); } else { pruefe(); } }); });
+  }
+  function beVorzeichen(el) {
+    var minus = el.getAttribute('data-vz') !== '-';
+    el.setAttribute('data-vz', minus ? '-' : ''); el.querySelector('.be-vz').textContent = minus ? '\u2212' : '';
+  }
+  var BE_FEHLT = 'Trage oben den Z\u00e4hler und unten den Nenner ein.';
   // Gemischte Zahl „1 2/3“ wird „1_2/3“, nicht „12/3“ (Basti 2026-12-10, „3 ja“)
   function norm(t) { return String(t).replace(/\u2212/g, '-').replace(/(\d)\s+(?=\d+\s*\/)/g, '$1_')
     .replace(/\s+/g, '').replace(/,/g, '.').toLowerCase(); }
@@ -433,13 +460,17 @@ document.addEventListener('DOMContentLoaded', function () {
   var WERT_KUERZ = 'Der Wert stimmt, aber das Ergebnis ist noch nicht gekürzt. Kürze es noch, dann passt es.';
   var WERT_GEM = 'Der Wert stimmt. Schreibe das Ergebnis noch als gemischte Zahl, dann passt es.';
   document.querySelectorAll('.ps').forEach(function (p) {
-    var d = JSON.parse(p.getAttribute('data-ps')), ein = p.querySelector('input');
+    var d = JSON.parse(p.getAttribute('data-ps')), ein = p.querySelector('input'), be = p.querySelector('.be');
     var aus = p.querySelector('.ps-aus'), vz = p.querySelector('.ps-vz');
     function pruefe() {
-      var w = ein.value;
+      var w = be ? beText(be) : ein.value;
+      if (w === null) { aus.className = 'ps-aus nein'; aus.innerHTML = BE_FEHLT; return; }
       if (norm(w) === '') { return; }
-      var ok = d.r.some(function (r) { return gleich(w, r); }), text = ok ? d.ja : d.sonst, typisch = false;
-      if (!ok) { d.f.forEach(function (f) { if (gleich(w, f[0])) { text = f[1]; typisch = true; } }); }
+      // Steht 1,3 unter den Fehlern und 1,30 ist richtig, zählt die genaue Schreibweise (2026-12-15, Runden)
+      var form = d.f.some(function (f) { return d.r.some(function (r) { return gleich(f[0], r) && norm(f[0]) !== norm(r); }); });
+      function trifft(b) { return form && d.r.some(function (r) { return gleich(b, r); }) ? norm(w) === norm(b) : gleich(w, b); }
+      var ok = d.r.some(trifft), text = ok ? d.ja : d.sonst, typisch = false;
+      if (!ok) { d.f.forEach(function (f) { if (trifft(f[0])) { text = f[1]; typisch = true; } }); }
       var a = (!ok && !typisch) ? bruch(w) : null, soll = a ? bruch(d.r[0]) : null;
       if (a && soll && wertgleich(a, soll)) {   // gleicher Wert, andere Schreibweise
         var sw = schreibweise(a, soll);
@@ -455,8 +486,10 @@ document.addEventListener('DOMContentLoaded', function () {
       aus.innerHTML = text;
     }
     p.querySelector('.ps-ok').addEventListener('click', pruefe);
-    ein.addEventListener('keydown', function (e) { if (e.key === 'Enter') { pruefe(); } });
+    if (be) { beTasten(be, pruefe); }
+    else { ein.addEventListener('keydown', function (e) { if (e.key === 'Enter') { pruefe(); } }); }
     if (vz) { vz.addEventListener('click', function () {
+      if (be) { beVorzeichen(be); return; }
       var w = ein.value.replace(/\u2212/g, '-');
       ein.value = w.charAt(0) === '-' ? w.slice(1) : '-' + w; ein.focus(); }); }
   });
