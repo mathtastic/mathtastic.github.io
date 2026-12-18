@@ -119,7 +119,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, was du &uuml;ber Br&uuml;che wei&szlig;t. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, was du &uuml;ber Br&uuml;che wei&szlig;t. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -142,9 +142,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Br&uuml;che &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; vom Bruchteil bis zum Vergleichen &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Br&uuml;che &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom Bruchteil bis zum Vergleichen gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -197,11 +197,11 @@ var UEBEN=[
   return {f:'<b>Erweitere</b> auf den Nenner '+(n*k)+'.',
           t:B(z,n)+'  =  ?',typ:'bruch',
           pruef:function(a,b){return b===n*k && a===z*k;},
-          tipp:'Der Nenner wird mit '+k+' malgenommen ('+n+' · '+k+' = '+(n*k)+'). '+
+          tipp:'Der Nenner wird mit '+k+' multipliziert ('+n+' · '+k+' = '+(n*k)+'). '+
                'Den Zähler nimmst du mit derselben Zahl mal.'};},
  function(){var paare=[[2,3],[3,4],[2,5],[3,5],[5,6],[3,8],[4,9],[5,7]];
   var p=paare[r(0,paare.length-1)], k=r(3,8), z=p[0]*k, n=p[1]*k;
-  return {f:'<b>Kürze vollständig</b> — so lange, bis es nicht mehr geht.',
+  return {f:'<b>Kürze vollständig</b>, also so lange, bis es nicht mehr geht.',
           t:B(z,n)+'  =  ?',typ:'bruch',
           pruef:function(a,b){return a*n===z*b && ggt(a,b)===1;},
           tipp:'Suche eine Zahl, durch die Zähler UND Nenner teilbar sind. '+
@@ -233,8 +233,8 @@ var FORDERN=[
   return {f:'<b>Umkehraufgabe.</b> Welche Zahl gehört in das Kästchen?',
           t:B('□',n*k)+'  =  '+B(z,n),typ:'ein',
           pruef:function(v){return v===z*k;},
-          tipp:'Von '+n+' auf '+(n*k)+' wurde mit '+k+' erweitert — '+
-               'also auch der Zähler.'};},
+          tipp:'Von '+n+' auf '+(n*k)+' wurde mit '+k+' erweitert. '+
+               'Erweitere auch den Zähler mit '+k+'.'};},
  function(){return {f:'<b>Viele Lösungen sind richtig.</b> Nenne einen Bruch, der '+
             'zwischen '+B(1,2)+' und '+B(3,4)+' liegt.',
           typ:'bruch',bed:true,
@@ -259,7 +259,7 @@ var FORDERN=[
   return {f:'Zwei Pizzen, jede in '+n+' gleiche Stücke geschnitten. Du isst '+k+
             ' Stücke der <b>ersten</b> Pizza. Welcher Bruch <b>einer</b> Pizza ist das?',
           typ:'wahl',opt:op,richtig:''+k+n,
-          tipp:'Das Ganze ist EINE Pizza mit '+n+' Stücken — die zweite Pizza zählt '+
+          tipp:'Das Ganze ist EINE Pizza mit '+n+' Stücken. Die zweite Pizza zählt '+
                'hier nicht mit.'};},
  function(){var pool=[[3,4],[5,8],[2,3],[7,12],[4,5],[5,6],[3,5],[7,10]];
   var w=mix(pool.slice()).slice(0,3);

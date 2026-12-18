@@ -119,7 +119,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du mit Br&uuml;chen rechnen kannst. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du mit Br&uuml;chen rechnen kannst. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -138,13 +138,13 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 <div id="aufgaben"></div>
 
 <button class="neu" onclick="baue()"><img src="data:image/png;base64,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" alt="">Neue Aufgaben w&uuml;rfeln</button>
-<p class="lead" style="margin-top:12px;font-size:13.5px;">Br&uuml;che tr&auml;gst du in zwei Felder ein: oben den Z&auml;hler, unten den Nenner. Bei einer gemischten Zahl kommt die ganze Zahl ins Feld links. Jede wertgleiche Schreibweise z&auml;hlt &mdash; nur wo das K&uuml;rzen verlangt ist, muss der Bruch gek&uuml;rzt sein. Die Zahlen sind jedes Mal neu.</p>
+<p class="lead" style="margin-top:12px;font-size:13.5px;">Br&uuml;che tr&auml;gst du in zwei Felder ein: oben den Z&auml;hler, unten den Nenner. Bei einer gemischten Zahl kommt die ganze Zahl ins Feld links. Jede wertgleiche Schreibweise z&auml;hlt. Nur wo das K&uuml;rzen verlangt ist, muss der Bruch gek&uuml;rzt sein. Die Zahlen sind jedes Mal neu.</p>
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Rechnen mit Br&uuml;chen &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; von Plus und Minus bis zum Kehrwert &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Rechnen mit Br&uuml;chen &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom Addieren bis zum Kehrwert gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -170,14 +170,14 @@ var UEBEN=[
   do{n=r(5,12);a=r(1,n-2);b=r(1,n-a-1);}
   while(ggt(a,n)>1||ggt(b,n)>1||(!plus&&ggt(a+b,n)>1));
   var t=plus?B(a,n)+' + '+B(b,n):B(a+b,n)+' &minus; '+B(b,n), e=plus?a+b:a;
-  return {f:'Gleiche Nenner &mdash; <b>der Nenner bleibt</b>.',t:t,typ:'bruch',
+  return {f:'Gleiche Nenner: <b>Der Nenner bleibt</b>.',t:t,typ:'bruch',
           pruef:function(z,m){return m>0 && z*n===e*m;},
           tipp:'Rechne nur mit den Z&auml;hlern. Der Nenner bleibt '+n+'.'};},
  function(){var P=[[2,3],[3,4],[2,5],[3,5],[4,6],[4,5],[6,8],[3,8]], p=P[r(0,P.length-1)];
   var b=p[0],d=p[1],a=r(1,b-1),c=r(1,d-1);
   while(ggt(a,b)>1){a=r(1,b-1);} while(ggt(c,d)>1){c=r(1,d-1);}
   var Z=a*d+c*b, N=b*d;
-  return {f:'Verschiedene Nenner &mdash; erst <b>gleichnamig</b> machen.',
+  return {f:'Verschiedene Nenner: Mache die Br&uuml;che erst <b>gleichnamig</b>.',
           t:B(a,b)+' + '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m;},
           tipp:'Such einen gemeinsamen Nenner: eine Zahl, in der '+b+' und '+d+
@@ -196,21 +196,21 @@ var UEBEN=[
   return {f:'<b>Bruch mal Bruch.</b> K&uuml;rze das Ergebnis vollst&auml;ndig.',
           t:B(a,b)+' &middot; '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m && ggt(z,m)===1;},
-          tipp:'Z&auml;hler mal Z&auml;hler, Nenner mal Nenner &mdash; am besten '+
+          tipp:'Z&auml;hler mal Z&auml;hler, Nenner mal Nenner, am besten '+
                'vorher k&uuml;rzen, oben gegen unten.'};},
  function(){var a,b,c,d;
   do{a=r(1,6);b=r(2,7);c=r(1,6);d=r(2,7);}
   while(a>=b||c>=d||ggt(a,b)>1||ggt(c,d)>1||a*d===b*c);
   var Z=a*d,N=b*c;
-  return {f:'Durch einen Bruch teilen &mdash; <b>mal dem Kehrwert</b>.',
+  return {f:'Durch einen Bruch dividieren: <b>mal den Kehrwert</b>.',
           t:B(a,b)+' : '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m;},
-          tipp:'Der Kehrwert von '+B(c,d)+' ist '+B(d,c)+'. Dann malnehmen.'};},
+          tipp:'Der Kehrwert von '+B(c,d)+' ist '+B(d,c)+'. Dann multiplizieren.'};},
  function(){var n=r(3,9),a=r(1,n-1),k=r(2,5); while(ggt(a,n)>1){a=r(1,n-1);}
   return {f:'Ein Bruch mal eine <b>ganze Zahl</b>.',
           t:B(a,n)+' &middot; '+k,typ:'bruch',
           pruef:function(z,m){return m>0 && z*n===a*k*m;},
-          tipp:'Nur der Z&auml;hler wird malgenommen, der Nenner bleibt '+n+'.'};}
+          tipp:'Nur der Z&auml;hler wird multipliziert, der Nenner bleibt '+n+'.'};}
 ];
 
 /* ---------- Stufe 2 · TAUSCH ---------- */
@@ -226,7 +226,7 @@ var FORDERN=[
                '. Mach die beiden Br&uuml;che zuerst gleichnamig.'};},
  function(){var P=[[3,4],[2,3],[5,6],[4,5]], p=P[r(0,P.length-1)];
   return {f:'<b>Viele L&ouml;sungen sind richtig.</b> Nenne einen Bruch, mit dem '+
-            'malgenommen '+B(p[0],p[1])+' <b>kleiner</b> wird.',
+            'du '+B(p[0],p[1])+' multiplizieren kannst, sodass das Ergebnis <b>kleiner</b> als '+B(p[0],p[1])+' ist.',
           typ:'bruch',bed:true,
           pruef:function(z,m){return m>0 && z>=0 && z<m;},
           tipp:'Mal einem Bruch kleiner als 1 wird es kleiner.'};},

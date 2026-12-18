@@ -119,7 +119,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du mit Dezimalzahlen und Vorzeichen sicher rechnest. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du mit Dezimalzahlen und Vorzeichen sicher rechnest. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -142,9 +142,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Rechnen mit Dezimalzahlen und rationalen Zahlen &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; vom Komma unter Komma bis zu den Rechengesetzen &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Rechnen mit Dezimalzahlen und rationalen Zahlen &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom Komma unter Komma bis zu den Rechengesetzen gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -179,7 +179,7 @@ var UEBEN=[
   return {f:'Rechne. Denk an <b>Komma unter Komma</b>.',t:t,typ:'ein',
           pruef:function(v){return nah(v,e);},
           tipp:'Schreib die Zahlen untereinander, Komma unter Komma. Fehlende Stellen '+
-               'f&uuml;llst du mit Nullen auf'+(art===1?' &mdash; '+a+' = '+a+',00':'')+'.'};},
+               'f&uuml;llst du mit Nullen auf'+(art===1?': '+a+' = '+a+',00':'')+'.'};},
  function(){var mal=r(0,1)===1,X=mal?[3.14,0.5,2.7,0.08,12.5,6.03,0.375,0.045]:
                                      [45,4.5,314,27,12.5,6.3,250,8],x=X[r(0,X.length-1)];
   var p=r(1,3),f=Math.pow(10,p),e=parseFloat((mal?x*f:x/f).toFixed(8));
@@ -208,7 +208,7 @@ var UEBEN=[
   return {f:'Dividiere durch eine <b>Dezimalzahl</b>.',t:DK(a)+' : '+DK(b)+' =',typ:'ein',
           pruef:function(v){return nah(v,q);},
           tipp:'Nimm beide Zahlen mal '+f+': '+DK(a*f)+' : '+DK(b*f)+'. Der Quotient '+
-               'bleibt gleich &mdash; wie beim Erweitern.'};},
+               'bleibt gleich, wie beim Erweitern.'};},
  function(){var a=r(-60,60)/10,b=r(1,60)/10,art=r(0,2),t,e,tp;
   while(a===0){a=r(-60,60)/10;}
   if(art===0){t=DK(a)+' &minus; '+K(-b);e=a+b;
@@ -247,10 +247,10 @@ var FORDERN=[
           t:'&#9633; &middot; '+DK(Bz/10)+' = '+DK(P/100),typ:'ein',
           pruef:function(v){return nah(v,X/10);},
           tipp:'Ohne Komma: &#9633; &middot; '+Bz+' = '+P+'. Das Ergebnis hat 2 Stellen nach '+
-               'dem Komma, '+DK(Bz/10)+' hat 1 &mdash; also hat &#9633; auch 1.'};},
+               'dem Komma, '+DK(Bz/10)+' hat 1, also hat &#9633; auch 1.'};},
  function(){var n=r(2,9);
   return {f:'<b>Viele L&ouml;sungen sind richtig.</b> Nenne eine positive Zahl, durch die '+
-            'geteilt '+n+' <b>gr&ouml;&szlig;er</b> wird.',typ:'ein',bed:true,
+            'du '+n+' dividieren kannst, sodass das Ergebnis <b>gr&ouml;&szlig;er</b> als '+n+' ist.',typ:'ein',bed:true,
           pruef:function(v){return v>0 && v<1;},
           tipp:'Probier '+n+' : 2 und '+n+' : 0,5. Wann wird das Ergebnis gr&ouml;&szlig;er?'};},
  function(){var art=r(0,2),zl,ok,tp,t;
@@ -280,7 +280,7 @@ var FORDERN=[
        ' &middot; '+DK(b);ri='Distributivgesetz';}
   return {f:'Welches <b>Rechengesetz</b> wurde hier benutzt?',t:t,typ:'wahl',
           opt:['Kommutativgesetz','Assoziativgesetz','Distributivgesetz'],richtig:ri,
-          tipp:'Vertauschen &middot; Klammern versetzen &middot; ausmultiplizieren &mdash; '+
+          tipp:'Vertauschen &middot; Klammern versetzen &middot; ausmultiplizieren: '+
                'in dieser Reihenfolge hei&szlig;en die drei Gesetze Kommutativ-, Assoziativ- '+
                'und Distributivgesetz.'};},
  function(){var C=[0.2,0.4,0.5,0.6,0.8,1.5,2.5],c=C[r(0,C.length-1)],q=r(4,20),

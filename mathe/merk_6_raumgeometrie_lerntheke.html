@@ -116,7 +116,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Volumen sicher berechnest und Raumeinheiten umrechnest. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Volumen sicher berechnest und Raumeinheiten umrechnest. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -139,9 +139,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Raumgeometrie &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; vom W&uuml;rfelz&auml;hlen bis zum Volumen zusammengesetzter K&ouml;rper &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Raumgeometrie &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom W&uuml;rfelz&auml;hlen bis zum Volumen zusammengesetzter K&ouml;rper gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -194,7 +194,7 @@ var UEBEN=[
   else if(art===1){var y=r(11,99)*100;w=y/1000;f='Rechne um: '+E(y,'cm&sup3;')+' = ? dm&sup3;';
     tp='Von cm&sup3; zu dm&sup3; ist es die n&auml;chstgr&ouml;&szlig;ere Einheit: geteilt durch 1000.';}
   else{var p=r(1,5),q=r(1,9);w=p*1000+q;f='Rechne um: '+E(p,'m&sup3;')+' '+E(q,'dm&sup3;')+' = ? dm&sup3;';
-    tp=E(p,'m&sup3;')+' sind '+E(p*1000,'dm&sup3;')+'. Die '+q+' geh&ouml;rt in die Einerstelle der dm&sup3; &mdash; '+
+    tp=E(p,'m&sup3;')+' sind '+E(p*1000,'dm&sup3;')+'. Die '+q+' geh&ouml;rt in die Einerstelle der dm&sup3;, '+
        'dazwischen stehen Nullen.';}
   return {f:f,typ:'ein',pruef:function(v){return nah(v,w);},tipp:tp};},
  function(){var art=r(0,1);
