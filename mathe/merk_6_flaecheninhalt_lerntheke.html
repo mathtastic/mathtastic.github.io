@@ -119,7 +119,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Fl&auml;cheninhalte sicher berechnest. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Fl&auml;cheninhalte sicher berechnest. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -142,9 +142,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Fl&auml;cheninhalt ebener Figuren</b>. Die ganze Unterrichtsreihe &mdash; vom Umlegen des Parallelogramms bis zur Oberfl&auml;che des Quaders &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Fl&auml;cheninhalt ebener Figuren</b>. Die ganze Unterrichtsreihe vom Umlegen des Parallelogramms bis zur Oberfl&auml;che des Quaders gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -192,7 +192,7 @@ var UEBEN=[
   return {f:'Berechne den Fl&auml;cheninhalt dieses <b>Parallelogramms</b> in cm&sup2;.',
           t:KARO(Math.ceil((ox+G+S+10)/10),Math.ceil((oy+H+20)/10),s,300),typ:'ein',
           pruef:function(v){return nah(v,g*hc);},
-          tipp:'A = g &middot; h. Die schr&auml;ge Seite (2,5 cm) brauchst du nicht &mdash; die '+
+          tipp:'A = g &middot; h. Die schr&auml;ge Seite (2,5 cm) brauchst du nicht. Die '+
                'H&ouml;he steht senkrecht auf g.'};},
  function(){var g=r(4,8),hc=r(2,4),p=r(1,g-3);
   var ox=10,oy=10,G=g*20,H=hc*20,P=p*20;
@@ -253,7 +253,7 @@ var FORDERN=[
   if(art===0){a=r(6,9);c=r(2,a-2);h=r(2,5);ok=1;
     zl=['A = a + c &middot; h : 2','A = '+a+' + '+c+' &middot; '+h+' : 2',
         'A = '+a+' + '+KZ(c*h/2),'A = '+KZ(a+c*h/2)+' cm&sup2;'];
-    tp='Was rechnet man beim Trapez zuerst &mdash; a + c oder c &middot; h?';}
+    tp='Was rechnet man beim Trapez zuerst, a + c oder c &middot; h?';}
   else if(art===1){a=r(6,9);c=r(2,a-2);h=r(2,5);ok=3;
     zl=['A = (a + c) &middot; h : 2','A = ('+a+' + '+c+') &middot; '+h+' : 2',
         'A = '+(a+c)+' &middot; '+h,'A = '+((a+c)*h)+' cm&sup2;'];
@@ -274,7 +274,7 @@ var FORDERN=[
     LN(A[0],A[1],B[0],B[1],GB,2.4)+LN(C[0],C[1],F[0],F[1],HT,1.6,'3.5 2')+RW(F[0],F[1],1,0,0,-1)+
     TX((A[0]+B[0])/2,oy+H+12,'g',GB,9)+TX(C[0]-4,oy+H/2+3,'h',HT,9,'end')+
     TX(C[0]-3,C[1]-1,'C',TI,8,'end');
-  return {f:'Lies g und h am Karo ab &mdash; 2 K&auml;stchen sind 1 cm. Berechne den '+
+  return {f:'Lies g und h am Karo ab. 2 K&auml;stchen sind 1 cm. Berechne den '+
             'Fl&auml;cheninhalt des Dreiecks in cm&sup2;.',
           t:KARO(Math.ceil((ox+G+10)/10),Math.ceil((oy+H+18)/10),s,240),typ:'ein',
           pruef:function(v){return nah(v,g*hc/2);},
@@ -288,12 +288,12 @@ var FORDERN=[
           t:KARO(Math.ceil((ox+W*u+40)/10),Math.ceil((oy+Hh*u+18)/10),s,300),typ:'ein',
           pruef:function(v){return v===W*Hh-w*h;},
           tipp:'Erg&auml;nze sie zu einem Rechteck mit '+W+' cm und '+Hh+' cm. Zieh das '+
-               'fehlende Rechteck ab &mdash; seine Seiten sind Differenzen der Ma&szlig;e.'};},
+               'fehlende Rechteck ab. Seine Seiten sind Differenzen der Ma&szlig;e.'};},
  function(){var a=r(4,9),b=r(3,6),c=r(3,6);
   return {f:'Ein <b>Aquarium ohne Deckel</b> ist '+a+' dm lang, '+b+' dm breit und '+c+
             ' dm hoch. Wie viel dm&sup2; Glas braucht man?',
           typ:'ein',pruef:function(v){return v===a*b+2*a*c+2*b*c;},
-          tipp:'Ohne Deckel sind es f&uuml;nf Fl&auml;chen &mdash; den Boden gibt es nur einmal: '+
+          tipp:'Ohne Deckel sind es f&uuml;nf Fl&auml;chen. Den Boden gibt es nur einmal: '+
                'O = a &middot; b + 2 &middot; a &middot; c + 2 &middot; b &middot; c.'};},
  function(){var kk=r(2,3),W=kk===2?['doppelt so gro&szlig;','viermal so gro&szlig;','achtmal so gro&szlig;']
                                  :['dreimal so gro&szlig;','neunmal so gro&szlig;','27-mal so gro&szlig;'];

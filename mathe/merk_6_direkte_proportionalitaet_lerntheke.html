@@ -119,7 +119,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Proportionalit&auml;t erkennst und sicher mit dem Dreisatz rechnest. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du Proportionalit&auml;t erkennst und sicher mit dem Dreisatz rechnest. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -142,9 +142,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Direkte Proportionalit&auml;t &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; vom F&uuml;llgraphen bis zur Prozentrechnung &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Direkte Proportionalit&auml;t &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom F&uuml;llgraphen bis zur Prozentrechnung gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -195,7 +195,7 @@ var UEBEN=[
           pruef:function(v){return nah(v,k*x2);},
           tipp:'Rechne zuerst den Preis f&uuml;r 1 Heft aus: '+EU(2*k)+' : 2.'};},
  function(){var K=[1.5,2.5,1.2,0.8,3.5,0.6],k=K[r(0,K.length-1)],xs=mix([2,4,5,8,10]).slice(0,3).sort(function(a,b){return a-b;});
-  return {f:'Wie gro&szlig; ist der <b>Proportionalit&auml;tsfaktor</b> &mdash; der Preis f&uuml;r '+
+  return {f:'Wie gro&szlig; ist der <b>Proportionalit&auml;tsfaktor</b>, also der Preis f&uuml;r '+
             '1 St&uuml;ck in &euro;?',t:TAB('Anzahl','Preis in &euro;',xs,PREISE(xs.map(function(x){return k*x;}))),
           typ:'ein',pruef:function(v){return nah(v,k);},
           tipp:'Teile einen Preis durch seine Anzahl, z.&nbsp;B. '+EU(k*xs[0])+' : '+xs[0]+'.'};},
@@ -230,7 +230,7 @@ var FORDERN=[
             'Wanne. Wie viele Liter sind es in '+c+' Minuten?',
           t:B('x',c+' min')+' = '+B(b+' l',a+' min'),typ:'ein',
           pruef:function(v){return nah(v,k*c);},
-          tipp:'&Uuml;ber Kreuz: x &middot; '+a+' = '+b+' &middot; '+c+'. Dann durch '+a+' teilen.'};},
+          tipp:'&Uuml;ber Kreuz: x &middot; '+a+' = '+b+' &middot; '+c+'. Dann durch '+a+' dividieren.'};},
  function(){var d=DINGE[r(0,DINGE.length-1)],K=[0.9,1.2,0.6,1.5],k=K[r(0,K.length-1)],n=r(3,5),mm=r(6,9);
   var art=r(0,1),zl,ok;
   if(art===0){zl=[n+' '+d[0]+' &#8793; '+EU(n*k),'1 '+d[1]+' &#8793; '+EU(n*k*n),mm+' '+d[0]+' &#8793; '+EU(n*k*n*mm)];ok=2;}
@@ -238,8 +238,8 @@ var FORDERN=[
   return {f:'<b>Fehlersuche.</b> '+n+' '+d[0]+' kosten '+EU(n*k)+'. Was kosten '+mm+' '+d[0]+
             '? In welcher Zeile passiert der <b>erste</b> Fehler? Tippe 1, 2 oder 3.',
           typ:'ein',zeilen:zl,pruef:function(v){return v===ok;},
-          tipp:'Auf 1 St&uuml;ck kommst du durch <b>Teilen</b>. Danach wird <b>malgenommen</b> '+
-               '&mdash; links und rechts mit derselben Zahl.'};},
+          tipp:'Auf 1 St&uuml;ck kommst du durch <b>Dividieren</b>. Danach wird <b>multipliziert</b>, '+
+               'links und rechts mit derselben Zahl.'};},
  function(){var a=[2,4,5][r(0,2)],k=[1.5,2,2.5,3][r(0,3)],b=a*k,x0=r(6,12);
   /* Punkt in einer nowrap-Spanne: Nach „|“ bricht Chrome auch vor &nbsp; um (Fund Themenposter 9,
      11-19; Bugfix hier 11-26, Basti „ja“). */
@@ -259,11 +259,11 @@ var FORDERN=[
   return {f:p+'&nbsp;% der Kinder einer Schule fahren mit dem Bus. Das sind '+DK(w)+' Kinder. '+
             'Wie viele Kinder gehen <b>insgesamt</b> in die Schule?',
           typ:'wahl',opt:mix([ri,DK(w*p/100)+' Kinder',TS(w*100)+' Kinder']),richtig:ri,
-          tipp:'Die '+DK(w)+' Kinder sind der Teil, also der Prozentwert. Gesucht ist das Ganze '+
-               '&mdash; es geh&ouml;rt zu 100&nbsp;%.'};},
+          tipp:'Die '+DK(w)+' Kinder sind der Teil, also der Prozentwert. Gesucht ist das Ganze. '+
+               'Es geh&ouml;rt zu 100&nbsp;%.'};},
  function(){var P=[[4,6],[2,3],[4,10],[2,5],[3,6]],q=P[r(0,P.length-1)],n=q[0],p=q[1];
   return {f:'<b>Viele L&ouml;sungen sind richtig.</b> '+n+' Kugeln Eis kosten '+p+'&nbsp;&euro;. '+
-            'Nenne ein <b>anderes</b> Wertepaar dieser direkt proportionalen Zuordnung &mdash; oben '+
+            'Nenne ein <b>anderes</b> Wertepaar dieser direkt proportionalen Zuordnung: oben '+
             'den Preis in &euro;, unten die Anzahl Kugeln.',
           typ:'bruch',bed:true,
           pruef:function(z,mm){return mm>0 && z*n===p*mm && !(z===p&&mm===n);},

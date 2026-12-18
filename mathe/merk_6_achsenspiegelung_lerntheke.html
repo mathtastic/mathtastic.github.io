@@ -121,7 +121,7 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 </div></header>
 <div class="wrap">
 
-<p class="lead">Schon fertig? Dann pr&uuml;f, ob du sicher spiegelst und Symmetrieachsen findest. Jede richtige L&ouml;sung deckt einen Buchstaben auf &mdash; knack das ganze Wort.</p>
+<p class="lead">Schon fertig? Dann pr&uuml;f, ob du sicher spiegelst und Symmetrieachsen findest. Jede richtige L&ouml;sung deckt einen Buchstaben des L&ouml;sungsworts auf.</p>
 
 <div class="stufen">
   <div class="stufe on" id="s_ueben" onclick="setzeStufe('ueben')">Stufe 1
@@ -144,9 +144,9 @@ footer .marke{font-family:Lora,serif;font-weight:700;color:#1a1a1a;font-size:15p
 
 <footer>
   <span class="marke">mathtastic</span><br>
-  Dieses Blatt geh&ouml;rt zum Merkposter <b>Achsenspiegelung und Symmetrie &middot; Klasse 6</b>. Die ganze Unterrichtsreihe &mdash; vom Falt-Experiment bis zu den Konstruktionen mit Zirkel und Lineal &mdash; gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
+  Dieses Blatt geh&ouml;rt zum Merkposter <b>Achsenspiegelung und Symmetrie &middot; Klasse 6</b>. Die ganze Unterrichtsreihe vom Falt-Experiment bis zu den Konstruktionen mit Zirkel und Lineal gibt es als fertige Arbeitsbl&auml;tter im mathtastic-Shop.<br>
   <span style="font-size:12px;">&copy; mathtastic &middot; keine Anmeldung, keine
-  Speicherung &mdash; deine Eingaben bleiben auf deinem Ger&auml;t.</span>
+  Speicherung. Deine Eingaben bleiben auf deinem Ger&auml;t.</span>
 </footer>
 </div>
 <script>
@@ -194,19 +194,19 @@ var UEBEN=[
  function(){var ax=50,d=r(2,3),y=r(2,4)*10,P=[ax-d*10,y],L=['A','B','C'];
   var kand=mix([[[ax+d*10,y],1],[[ax+(d+1)*10,y],0],[[ax+d*10,y+(r(0,1)?10:-10)],0]]);
   var ri='',s=AX(ax,0,ax,60,ax+3,6)+PT(P[0],P[1],'P',TI,-8,-3);
-  kand.forEach(function(q,i){s+=PT(q[0][0],q[0][1],L[i],TERRA,-2,-4.5);if(q[1])ri=L[i];});
+  kand.forEach(function(q,i){s+=PT(q[0][0],q[0][1],L[i],TERRA,3.5,-3);if(q[1])ri=L[i];});
   return {f:'P wird an der Achse a gespiegelt. Welcher Punkt ist der <b>Bildpunkt P'+PR+'</b>?',
-          t:KARO(9,6,s,250),typ:'wahl',opt:L,richtig:ri,
-          tipp:'P'+PR+' liegt auf der Senkrechten zur Achse durch P &mdash; und genauso weit von '+
+          t:KARO(10,6,s,270),typ:'wahl',opt:L,richtig:ri,
+          tipp:'P'+PR+' liegt auf der Senkrechten zur Achse durch P und ist genauso weit von '+
                'der Achse entfernt wie P: '+d+' K&auml;stchen.'};},
  function(){var E=[['die L&auml;nge einer Strecke',1],['die Gr&ouml;&szlig;e eines Winkels',1],
                    ['der Umlaufsinn einer Figur',0],['der Fl&auml;cheninhalt einer Figur',1],
                    ['ob zwei Geraden parallel sind',1],['die Lage eines Punkts auf der Achse',1],
                    ['die Lage eines Punkts neben der Achse',0]], e=E[r(0,E.length-1)];
-  return {f:'Beim Spiegeln: <b>'+e[0]+'</b> &mdash; bleibt das gleich oder &auml;ndert es sich?',typ:'wahl',
+  return {f:'Beim Spiegeln: <b>'+e[0]+'</b>. Bleibt das gleich oder &auml;ndert es sich?',typ:'wahl',
           opt:['bleibt gleich','&auml;ndert sich'],richtig:e[1]?'bleibt gleich':'ändert sich',
           tipp:'Spiegeln ver&auml;ndert keine L&auml;ngen und keine Winkel. Nur der '+
-               'Umlaufsinn kehrt sich um &mdash; und Punkte neben der Achse wandern auf die '+
+               'Umlaufsinn kehrt sich um, und Punkte neben der Achse wandern auf die '+
                'andere Seite.'};},
  function(){var ax=50,d=r(1,4),y=r(2,4)*10,s=AX(ax,0,ax,60,ax+3,6)+PT(ax-d*10,y,'P',TI,-8,-3);
   return {f:'Wie viele K&auml;stchen ist der Bildpunkt P'+PR+' von P entfernt?',
@@ -227,7 +227,7 @@ var UEBEN=[
           tipp:'Achsensymmetrisch hei&szlig;t: Es gibt eine Linie, an der du falten kannst, '+
                'und beide H&auml;lften liegen genau aufeinander.'};},
  function(){var art=r(0,1);
-  return {f:art?'Die Spiegelachse und die Strecke '+PPS+' &mdash; welchen Winkel bilden sie? '+
+  return {f:art?'Welchen Winkel bilden die Spiegelachse und die Strecke '+PPS+'? '+
                 'Gib ihn in Grad an.'
                :'Wie viel Grad misst der Winkel zwischen der Strecke '+PPS+' und der Spiegelachse?',
           typ:'ein',pruef:function(v){return v===90;},
@@ -245,7 +245,7 @@ var FORDERN=[
   bild.forEach(function(p,i){s+=PT(p[0],p[1],N[i]+PR,TERRA,3,i===2?-3:8);});
   return {f:'Ein Bildpunkt ist <b>falsch</b> gespiegelt. Welcher?',t:KARO(13,6,s,290),typ:'wahl',
           opt:['A'+PR,'B'+PR,'C'+PR],richtig:N[f]+PR,
-          tipp:'Z&auml;hl bei jedem Punkt die K&auml;stchen bis zur Achse &mdash; links und '+
+          tipp:'Z&auml;hl bei jedem Punkt die K&auml;stchen bis zur Achse, links und '+
                'rechts. Und pr&uuml;f, ob Punkt und Bildpunkt auf derselben H&ouml;he liegen.'};},
  function(){var S=[['Raute','Drachenviereck','Parallelogramm'],
                    ['Rechteck','gleichschenkliges Trapez','Drachenviereck']], s=S[r(0,1)];
@@ -256,7 +256,7 @@ var FORDERN=[
  function(){var K3=[['die Mittelsenkrechte von AB',
       ['Stich in A ein und schlag mit einem Radius, der gr&ouml;&szlig;er als die halbe '+
        'Strecke AB ist, einen Bogen ober- und unterhalb von AB.',
-       'Stich mit demselben Radius in B ein &mdash; die B&ouml;gen schneiden sich in zwei Punkten.',
+       'Stich mit demselben Radius in B ein. Die B&ouml;gen schneiden sich in zwei Punkten.',
        'Verbinde die beiden Schnittpunkte.']],
      ['das Lot von P auf g',
       ['Stich in P ein und schlag einen Bogen, der g in zwei Punkten X und Y schneidet.',
@@ -268,7 +268,7 @@ var FORDERN=[
        'Schlag gleiche B&ouml;gen um X und Y. Sie schneiden sich in Z.',
        'Verbinde S mit Z.']]], k=K3[r(0,2)];
   var ord=mix([0,1,2]),zweit=r(0,1)===1,ziel=zweit?1:0,pos=ord.indexOf(ziel)+1;
-  return {f:'So konstruiert man '+k[0]+' &mdash; aber die Schritte sind durcheinander. '+
+  return {f:'So konstruiert man '+k[0]+'. Die Schritte sind aber durcheinander. '+
             'Welcher Schritt kommt <b>'+(zweit?'als zweiter':'zuerst')+'</b>? Tippe 1, 2 oder 3.',
           typ:'ein',zeilen:ord.map(function(i){return '<span style="font-family:Nunito,sans-serif;'+
             'font-size:15px;">'+k[1][i]+'</span>';}),
