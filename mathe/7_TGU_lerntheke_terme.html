@@ -251,7 +251,7 @@ var ENTDECKEN=[
   return E('&bdquo;Das '+FACH[a]+' einer Zahl, '+(p?'vermehrt':'vermindert')+' um '+b+', ist '+c+'.&ldquo; Wie heißt die <b>Zahl</b>?','',x,[a*x,p?(c+b)/a:(c-b)/a],
            'Die Gleichung heißt '+a+'x '+(p?'+':'−')+' '+b+' = '+c+'.');},
  function(){var a=r(2,9),g=r(3,12),b=r(1,15),z=pick(['<','≤']),x=z==='<'?g-1:g;
-  return E('Wie heißt die <b>größte natürliche Zahl</b> in der Lösungsmenge?',a+'x + '+b+' '+z+' '+(a*g+b),x,[z==='<'?g:g-1,a*g],'Löse die Ungleichung. Prüfe dann am Zeichen, ob die Grenze dazugehört.');},
+  return E('Wie heißt die <b>größte natürliche Zahl</b> in der Lösungsmenge?',a+'x + '+b+' '+z+' '+(a*g+b),x,[z==='<'?g:g-1,a*g],'Löse die Ungleichung. Prüfe dann am Ungleichheitszeichen, ob die Grenze dazugehört.');},
  function(){var a=r(2,9),g=r(2,9)*pick([1,-1]),z=pick(['<','>']),x=z==='<'?g+1:g-1;
   return E('Wie heißt die <b>'+(z==='<'?'kleinste':'größte')+' ganze Zahl</b> in der Lösungsmenge?','−'+a+'x '+z+' '+Dn(-a*g),x,[g,z==='<'?g-1:g+1,-x],
            'Dividiere durch −'+a+' und drehe das Ungleichheitszeichen um. Die Grenze gehört nicht dazu.');}
@@ -287,10 +287,10 @@ var UEBEN=[
 var AUSSAGEN=[
  ['x² ist nie eine negative Zahl.',true,'Probiere eine negative Zahl und die 0 aus.'],
  ['2x ist immer größer als x.',false,'Probiere x = −1 aus.'],
- ['Multipliziert man beide Seiten einer Ungleichung mit −1, bleibt das Zeichen gleich.',false,'Probiere es mit 2 &lt; 5 aus.'],
+ ['Multipliziert man beide Seiten einer Ungleichung mit −1, bleibt das Ungleichheitszeichen gleich.',false,'Probiere es mit 2 &lt; 5 aus.'],
  ['5 − x und x − 5 sind äquivalent.',false,'Setze x = 0 ein.'],
  ['3x + 4 und 7x sind äquivalent, weil beide Terme für x = 1 den Wert 7 haben.',false,'Setze noch eine andere Zahl ein, zum Beispiel x = 0.'],
- ['Addiert man auf beiden Seiten einer Ungleichung 5, bleibt das Zeichen gleich.',true,'Probiere es mit −2 &lt; 3 aus.'],
+ ['Addiert man auf beiden Seiten einer Ungleichung 5, bleibt das Ungleichheitszeichen gleich.',true,'Probiere es mit −2 &lt; 3 aus.'],
  ['Eine Gleichung kann für G = ℤ eine Lösung haben und für G = ℕ keine.',true,'Löse x + 5 = 2.'],
  ['Für x &gt; 3 ist 3 die kleinste ganze Zahl in der Lösungsmenge.',false,'Setze 3 in x &gt; 3 ein.']];
 var FORDERN=[
@@ -309,7 +309,7 @@ var FORDERN=[
   return E('<b>Wie viele</b> natürliche Zahlen gehören zur Lösungsmenge?',b+' − '+a+'x '+z+' '+(b-a*g),x,[x===g?g-1:g,g+1],'Löse die Ungleichung. Zähle dann die Lösungen auf: 1; 2; 3; …');},
  function(){var v=r(8,20)*10,s=r(6,14),w=r(2,5)*10;while((v-w)%s===0){s=r(6,14);}var e=Math.ceil((v-w)/s);
   return E('In einem Tank sind '+v+' Liter Wasser. Jede Minute laufen '+s+' Liter ab. Nach <b>wie vielen vollen Minuten</b> sind zum ersten Mal weniger als '+w+' Liter im Tank?','',e,[e-1,Math.ceil(v/s)],
-           'Die Ungleichung heißt '+v+' − '+s+'x &lt; '+w+'. Beim Dividieren durch −'+s+' dreht sich das Zeichen um.');},
+           'Die Ungleichung heißt '+v+' − '+s+'x &lt; '+w+'. Beim Dividieren durch −'+s+' dreht sich das Ungleichheitszeichen um.');},
  function(){var s=pick(AUSSAGEN),ri=s[1]?'stimmt':'stimmt nicht';
   return {f:'Stimmt die <b>Aussage</b>?',t:'<span style="font-family:Lora,serif;font-size:17px;">&bdquo;'+s[0]+'&ldquo;</span>',typ:'wahl',opt:['stimmt','stimmt nicht'],richtig:ri,l:ri,tipp:s[2]};}
 ];
