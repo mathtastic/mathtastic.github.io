@@ -1,206 +1,27 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><title>Lösung · Darstellungsformen wechseln</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="mathtastic-altseite" content="1">
+<title>Dieses Blatt wurde überarbeitet · mathtastic</title>
 <style>
-/* ── RESET ─────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* ── BODY ───────────────────────────────────────────────── */
-body { background: #F0EDE8; font-family: 'Nunito', sans-serif; font-size: 14px; color: #1a1a1a; line-height: 1.65; padding: 30px 20px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
-
-/* ── SEITE ───────────────────────────────────────────────── */
-.page { width: 210mm; height: 297mm; overflow: hidden; background: #fff; margin: 0 auto 40px; padding: 10mm 15mm 20mm; box-shadow: 0 4px 24px rgba(0,0,0,.10); display: flex; flex-direction: column; position: relative; }
-/* Bottom-Padding 20mm (statt 10mm) — Drucker-Sicherheits-Rand, Basti 2026-05-26 */
-.page-loe { /* kein border-top mehr — loe-badge oben rechts reicht als Marker */ }
-
-/* ── KOPFZEILE ───────────────────────────────────────────── */
-.loe-badge { position: absolute; top: 10mm; right: 17mm; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: white; padding: 3px 10px 3px 8px; border-radius: 0 4px 4px 0; background: #1A7A50; }
-.sequenz-badge { font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; color: #5A5A5A; text-transform: uppercase; letter-spacing: .10em; text-align: center; margin-bottom: 3px; }
-.pg-title { text-align: center; font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 18px; }
-
-.pg-head-compact { text-align: center; margin-bottom: 14px; font-family: 'Lora', serif; font-size: 17px; font-weight: 600; color: #1a1a1a; }
-.pg-head-compact .phc-badge { font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: .08em; }
-
-.tr-badge { display: inline-flex; align-items: center; gap: 5px; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-bottom: 10px; }
-.tr-badge.ohne { background: #E8F0FA; color: #1C5F96; border: 1px solid #A8C4E0; }
-.tr-badge.mit  { background: #FEF9EE; color: #CF7C09; border: 1px solid #E8C870; }
-
-/* ── SCOTCH-TAPE ─────────────────────────────────────────── */
-.tape-tl, .tape-tr, .tape-bl, .tape-br { position: absolute; width: 36px; height: 20px; background: rgba(235,222,175,0.90); filter: drop-shadow(0px 0px 1px rgba(0,0,0,0.55)); clip-path: polygon(0% 0%,9% 20%,2% 45%,10% 70%,3% 90%,0% 100%,100% 100%,97% 80%,100% 55%,91% 30%,98% 10%,92% 0%); }
-.tape-tl { top: -4px; left: -2px; transform: rotate(-38deg); }
-.tape-tr { top: -4px; right: -2px; transform: rotate(38deg); }
-.tape-bl { bottom: -4px; left: -2px; transform: rotate(38deg); }
-.tape-br { bottom: -4px; right: -2px; transform: rotate(-38deg); }
-/* Kleinere Variante (für kompakte Karten): füge zusätzlich Klasse .tape-mini hinzu */
-.tape-tl.tape-mini, .tape-tr.tape-mini, .tape-bl.tape-mini, .tape-br.tape-mini { width: 26px; height: 14px; }
-
-/* ── BOXEN ───────────────────────────────────────────────── */
-.tape-box { position: relative; background: #FDFAF0; border: 1.5px solid #D0C898; border-radius: 5px; padding: 12px 14px 11px; margin-bottom: 24px; font-family: 'Lora', serif; font-size: 14px; line-height: 1.65; }
-
-.def-tape { position: relative; background: #FDFAF0; border: 1.5px solid #D0C898; border-radius: 5px; padding: 10px 13px; margin-bottom: 15px; }
-.def-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px dashed #D0C898; font-size: 14px; font-family: 'Nunito', sans-serif; }
-.def-row:last-child { border-bottom: none; padding-bottom: 0; }
-.def-left { font-family: 'Caveat', cursive; font-size: 14px; font-weight: 700; color: #1C5F96; line-height: 1.3; }
-
-.merk-box { position: relative; background: #FFFDE6; border: 1.5px solid #E8D84A; border-radius: 5px; padding: 14px 13px 13px; font-family: 'Lora', serif; font-size: 14px; line-height: 2.2; margin-top: 18px; }
-.merk-label { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; font-style: italic; color: #6B5A00; margin-bottom: 4px; text-decoration: underline; text-underline-offset: 3px; }
-
-/* .spick-box (gelber Notizzettel) ENTFERNT 2026-06-22 — abgelöst durch beispiel_box (EDUKI §1.10). */
-
-/* TIPP-BUBBLE (.tipp-box/.tipp-side/.tipp-bubble/.tipp-dots) ENTFERNT 2026-06-22 —
-   blaue Gedankenblase abgelöst. Tipp heute = QR auf gehostete Seite / Caveat-sprechblase.
-   Siehe EDUKI_DESIGN §1.13. Spec-Archiv: system/_archiv/MASTER_DESIGN_§6_Boxen_2026-06-22.md */
-
-.exp-block { background: #FFF5EB; border: 1.5px solid #D4892A; border-left: 4px solid #E8821A; border-radius: 5px; padding: 12px 13px; margin-bottom: 16px; position: relative; }
-.exp-header { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; color: #8B4500; margin-bottom: 6px; }
-.exp-body { font-family: 'Nunito', sans-serif; font-size: 14px; line-height: 1.75; }
-
-.video-box { display: flex; align-items: center; gap: 12px; background: #FAFAFA; border: 1.5px solid #E0DDD5; border-left: 4px solid #E0302A; border-radius: 6px; padding: 11px 14px; margin-bottom: 16px; }
-.video-icon { width: 36px; height: 36px; background: #E0302A; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; color: white; }
-.video-info { flex: 1; }
-.video-info .video-titel { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
-.video-info .video-link { font-family: 'Nunito', sans-serif; font-size: 12px; color: #E0302A; font-weight: 700; }
-.video-info .video-desc { font-family: 'Nunito', sans-serif; font-size: 12px; color: #666; margin-top: 3px; }
-
-/* ── SEC-HDR (NUR Lösungsblatt) ──────────────────────────── */
-.sec-hdr { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; color: #1a1a1a; margin: 10px 0 5px; padding: 3px 0 3px 8px; display: flex; align-items: center; gap: 10px; }
-.sec-hdr::before { content: '\2713'; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2A8B5C 0%, #1A7A50 60%); color: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.25), inset 1px 1px 1.5px rgba(255,255,255,0.30); flex-shrink: 0; }
-
-/* ── AUFGABEN ────────────────────────────────────────────── */
-.auf { margin-bottom: 30px; }  /* Wendy-Abstand minimal reduziert (war 34, davor 28) — Basti 2026-05-27 */
-.auf:last-of-type { margin-bottom: 0; }
-.auf-label { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; margin-bottom: 5px; line-height: 1.65; }
-.auf-body { font-family: 'Nunito', sans-serif; font-size: 14px; line-height: 1.75; }
-.teil { display: flex; gap: 6px; margin-top: 18px; font-size: 14px; align-items: flex-start; }
-/* Wendy-Abstände: Teilaufgaben kompakter (18px), erste nah am Aufg-Titel (10px) — Basti 2026-05-27 */
-.teil:first-of-type { margin-top: 10px; }
-.tn { font-weight: 700; color: #555; min-width: 20px; flex-shrink: 0; }
-.sf { font-style: italic; color: #777; font-size: 12px; }
-
-/* ── SCHREIBLINIEN ───────────────────────────────────────── */
-.ll { display: flex; flex-direction: column; gap: 26px; margin-top: 16px; }
-.ll .l { border-bottom: 1.5px solid #bbb; width: 100%; min-height: 18px; display: block; }
-.ll-compact { gap: 22px; margin-top: 12px; }
-.ln { border-bottom: 1.5px solid #aaa; display: inline-block; min-width: 80px; height: 14px; vertical-align: bottom; margin: 0 2px; }
-.luecke { display: inline-block; border-bottom: 1.5px solid #C8A800; min-width: 70px; height: 16px; vertical-align: bottom; margin: 0 3px; }
-
-/* ── ZEICHENFLÄCHEN ──────────────────────────────────────── */
-/* KÄSTCHEN-NORM: Gitter/Rahmen/Grund kommen AUSSCHLIESSLICH aus dem inline-SVG
-   (draw_box/rechenraster/fuell_karo/kosy_box → templates.py, Norm §3.10: #A8A8A8 / 0,25 mm mm-slice).
-   .draw-box ist nur noch Layout-Wrapper. Kein CSS-Gitter mehr (verschwand im S/W-Druck). */
-.draw-box { margin-top: 14px; }
-.draw-box-baum { background-color: #FAFEFA; background-image: repeating-linear-gradient(to right, #E8F0EC 0, #E8F0EC 0.5px, transparent 0.5px, transparent 10px), repeating-linear-gradient(to bottom, #E8F0EC 0, #E8F0EC 0.5px, transparent 0.5px, transparent 10px), repeating-linear-gradient(to right, transparent 0, transparent calc(33% - 1px), #A8D4C0 calc(33% - 1px), #A8D4C0 calc(33% + 1px), transparent calc(33% + 1px), transparent calc(66% - 1px), #A8D4C0 calc(66% - 1px), #A8D4C0 calc(66% + 1px), transparent calc(66% + 1px), transparent 100%); border: 1px solid #B8D8C8; border-radius: 4px; margin-top: 14px; height: 140px; }
-
-/* ── BRÜCHE ──────────────────────────────────────────────── */
-.b { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; line-height: 1.2; margin: 0 3px; font-size: 0.92em; text-align: center; }
-.b .z { border-bottom: 1.4px solid currentColor; padding: 1px 4px 2px; display: block; white-space: nowrap; width: 100%; box-sizing: border-box; }
-.b .n { padding: 2px 4px 0; display: block; white-space: nowrap; width: 100%; box-sizing: border-box; }
-
-/* ── MATHE-NOTATION (Zeichenkatalog neuer LP · Cambria Math, AUFRECHT) ──
-   .mv = Variable/Name · .mu = Ziffern/Klammern/Operatoren (beide aufrecht)
-   .mov = Strecke (Überstrich) · .mvec = Vektorpfeil · siehe templates.py mv()/koord()/strecke() */
-.nw  { white-space: nowrap; }
-.mv  { font-family: 'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif; font-style: normal; font-size: 1.20em; }
-.mu  { font-family: 'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif; font-style: normal; font-size: 1.20em; }
-.mov { font-family: 'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif; font-style: normal; font-size: 1.20em; display: inline-block; line-height: 1; border-top: 1.3px solid currentColor; padding: 1.5px 1.5px 0; vertical-align: -0.03em; }
-.mvec { position: relative; display: inline-block; font-family: 'Cambria Math','STIX Two Math',Cambria,'Times New Roman',serif; font-style: normal; font-size: 1.20em; }
-.mvec::after { content: '\2192'; position: absolute; left: -0.04em; right: 0; top: -0.32em; font-size: 0.66em; line-height: 1; text-align: center; font-style: normal; }
-
-/* ── TABELLEN ────────────────────────────────────────────── */
-.mt-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0; font-family: 'Nunito', sans-serif; }
-.mt-tbl th { background: #D6E6F2; padding: 5px 7px; border: 1px solid #A8C4DD; font-weight: 700; text-align: center; color: #1C5F96; font-size: 12px; }
-.mt-tbl td { border: 1px solid #D0D8E0; padding: 6px 7px; text-align: center; font-size: 12px; }
-.mt-tbl td.fill { background: #FFFEF8; min-width: 36px; }
-.mt-tbl td.label-cell { text-align: left; font-weight: 600; background: #F8FAFC; font-size: 12px; vertical-align: middle; }
-
-/* ── CHECKBOX ────────────────────────────────────────────── */
-.cb { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #999; border-radius: 2px; vertical-align: middle; margin: 0 2px; }
-
-/* ── VIERFELDERTAFEL ─────────────────────────────────────── */
-.vft { border-collapse: collapse; width: 95%; font-size: 12px; margin: 8px 0; font-family: 'Nunito', sans-serif; }
-.vft th, .vft td { border: 1px solid #bbb; padding: 6px 8px; text-align: center; }
-.vft thead th { background: #F0F4F8; font-weight: 700; font-size: 12px; border-bottom: 2.5px solid #333; }
-.vft .vft-row-hdr { background: #F0F4F8; font-weight: 700; text-align: left; border-right: 2.5px solid #333; }
-.vft .vft-sum-row td { background: #F5F5F5; font-weight: 700; border-top: 2.5px solid #333; }
-.vft .vft-sum-cell { background: #EEEEF0; font-weight: 700; border-left: 2.5px solid #333; }
-.vft .vft-fill { background: #FFFEF8; color: #888; font-size: 14px; }
-
-/* ── LAYOUTS ─────────────────────────────────────────────── */
-.row-split { display: flex; gap: 14px; align-items: flex-start; }
-.row-split .col-main { flex: 1; min-width: 0; }
-.row-split .col-side { flex: 0 0 auto; }
-
-.auf-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; align-items: stretch; }
-.grid-cell { font-size: 12.5px; line-height: 1.65; font-family: 'Nunito', sans-serif; }
-.grid-cell .gc-label { font-weight: 700; font-size: 12.5px; margin-bottom: 4px; }
-
-.data-card { background: #F8FAFC; border: 1px solid #E0E4EA; border-radius: 4px; padding: 8px 10px; font-size: 12.5px; line-height: 1.65; display: flex; flex-direction: column; }
-.data-card .dc-label { font-weight: 700; color: #1C5F96; font-size: 12px; margin-bottom: 3px; font-family: 'Nunito', sans-serif; }
-
-.ico { display: inline-block; vertical-align: middle; margin: 0 3px; flex-shrink: 0; }
-
-/* ── LÖSUNG ──────────────────────────────────────────────── */
-.loe-antwort { position: relative; background: #F4FBF7; border: 1.4px dashed #1A7A50; border-radius: 6px; padding: 9px 13px; margin: 5px 0 12px; font-family: 'Nunito', sans-serif; font-size: 12px; line-height: 1.62; }
-.loe-antwort .sol { font-weight: 700; color: #0D5C35; }
-.loe-antwort .teil { display: flex; gap: 6px; margin-top: 4px; font-size: 12px; align-items: flex-start; }
-.loe-antwort .tn { font-weight: 700; color: #0D5C35; min-width: 20px; flex-shrink: 0; }
-.loe-hinweis { font-family: 'Lora', serif; font-size: 12px; font-style: italic; color: #555; border-left: 3px solid #A8D4B8; padding-left: 8px; margin: 5px 0 0; line-height: 1.55; }
-
-/* ── QR-BOX ──────────────────────────────────────────────── */
-.qr-box { display: flex; align-items: center; gap: 10px; background: #F8FAF8; border: 1px solid #B8D4C0; border-radius: 5px; padding: 8px 12px; margin-top: auto; margin-bottom: 8px; align-self: flex-start; }
-.qr-box-label { font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; color: #1A7A50; }
-
-/* ── SEITENNUMMER ────────────────────────────────────────── */
-.seiten-nr { font-family: 'Nunito', sans-serif; font-size: 10px; color: #bbb; text-align: center; margin-top: auto; padding-top: 8px; }
-
-/* ── DRUCK ────────────────────────────────────────────────── */
-@media print {
-@page { size: A4 portrait; margin: 0; }
-body { background: white !important; padding: 0 !important; margin: 0 !important; }
-.page { box-shadow: none !important; margin: 0 !important; page-break-after: always !important; break-after: page !important; width: 210mm !important; height: 297mm !important; min-height: 0 !important; overflow: hidden !important; padding: 12mm 15mm 20mm !important; }
-* { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-.loe-badge { background: #444 !important; }
-/* (Lösungsblatt-spezifische Überschreibung weggefallen — sec-hdr nutzt jetzt einheitlich das ::before-Häkchen-Sticker-Design) */
-.tape-box, .def-tape, .merk-box { background: #F8F8F5 !important; border-color: #ccc !important; }
-.exp-block { background: #F8F5F0 !important; border-left-color: #888 !important; border-color: #bbb !important; }
-/* .draw-box Print-Gitter entfällt — Kästchen kommen aus dem inline-SVG (Norm §3.10). */
-.draw-box-baum { background-color: #F8FAF8 !important; }
-.data-card { border-color: #ccc !important; background: #F8F8F8 !important; }
-.mt-tbl th { background: #E8E8E8 !important; color: #333 !important; border-color: #bbb !important; }
-
-}
-
-
-/* Typo-Reform 2026-05-20 — Tape-Box auf Sans-Serif */
-.tape-box { font-family: 'Nunito', sans-serif !important; line-height: 1.6 !important; }
-</style></head>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#faf6ef; color:#3a342c; font-family:Nunito, 'Segoe UI', Arial, sans-serif; }
+  .karte { max-width:420px; margin:24px; padding:28px 26px 22px; background:#fff;
+           border:1.5px solid #e7dccb; border-radius:14px; }
+  h1 { font-family:'Source Serif 4', Georgia, serif; font-size:24px; line-height:1.25; margin:0 0 14px; }
+  p { font-size:17px; line-height:1.5; margin:0 0 10px; }
+  .fuss { margin-top:20px; font-size:13px; color:#8a8276; }
+</style>
+</head>
 <body>
-<div class="page page-loe">
-  <div class="loe-badge">&#10004; L&ouml;sungsblatt</div>
-  <img src="data:image/png;base64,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" width="50" alt="" style="position:absolute;top:21mm;right:17mm;display:block;">
-  <div class="sequenz-badge">Klasse 5 &middot; Auswertung von Daten</div>
-  <div class="pg-title" style="padding-right:70px;">Darstellungsformen wechseln &mdash; L&ouml;sung</div>
-  <div class="sec-hdr">Block A &mdash; Haustiere (Text → Tabelle)</div>
-  <div class="loe-antwort">
-    <strong>a)</strong> Hund 9, Katze 7, Kaninchen 3, Fisch 2, keins 5. <strong>b)</strong> 9 + 7 + 3 + 2 + 5 = <strong>26</strong> Schüler.
-  </div>
-  <div class="sec-hdr">Block B &mdash; Säulendiagramm</div>
-  <div class="loe-antwort">
-    5 Säulen (Hund=9, Katze=7, keins=5, Kaninchen=3, Fisch=2), Überschrift, Achsenbeschriftung, y-Achse ab 0. <span style="color:#7a4d00;">Typischer Fehler: &bdquo;keins&ldquo; wird vergessen &mdash; auch &bdquo;kein Haustier&ldquo; ist ein gültiges Merkmal!</span>
-  </div>
-  <div class="sec-hdr">Block C &mdash; Vierfeldertafel</div>
-  <div class="loe-antwort">
-    <table style="border-collapse:collapse;margin:5px 0;"><thead><tr><th style="background:#E3F0E8;border:1px solid #1a1a1a;font-family:Lora,serif;font-size:12px;font-weight:700;padding:3px 10px;"></th><th style="background:#E3F0E8;border:1px solid #1a1a1a;font-family:Lora,serif;font-size:12px;font-weight:700;padding:3px 10px;">Brille ja</th><th style="background:#E3F0E8;border:1px solid #1a1a1a;font-family:Lora,serif;font-size:12px;font-weight:700;padding:3px 10px;">Brille nein</th><th style="background:#E3F0E8;border:1px solid #1a1a1a;font-family:Lora,serif;font-size:12px;font-weight:700;padding:3px 10px;">Gesamt</th></tr></thead><tbody><tr><td style="border:1px solid #1a1a1a;font-weight:700;font-size:12px;padding:3px 10px;text-align:left;">Mädchen</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">5</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">9</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">14</td></tr><tr><td style="border:1px solid #1a1a1a;font-weight:700;font-size:12px;padding:3px 10px;text-align:left;">Jungen</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">3</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">9</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">12</td></tr><tr><td style="border:1px solid #1a1a1a;font-weight:700;font-size:12px;padding:3px 10px;text-align:left;">Gesamt</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">8</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">18</td><td style="border:1px solid #1a1a1a;font-size:12px;text-align:center;padding:3px 10px;">26</td></tr></tbody></table><strong>b)</strong> z.&nbsp;B. &bdquo;Wie viele Jungen tragen keine Brille?&ldquo; → 9. &bdquo;Tragen mehr Mädchen oder Jungen eine Brille?&ldquo; → Mädchen (5 vs. 3).
-  </div>
-  <div class="sec-hdr">Block D &mdash; Diagramm beschreiben</div>
-  <div class="loe-antwort">
-    Individuell. Beispiel: &bdquo;Die Klasse 5c hat 26 Schüler. Die meisten haben einen Hund (9), am zweithäufigsten die Katze (7). 5 haben kein Haustier, nur 2 einen Fisch.&ldquo; Bewertung: Gesamtzahl, häufigstes + seltenstes Merkmal, ≥ 3 Sätze.
-  </div>
-  <div class="sec-hdr">Merksatz</div>
-  <div class="loe-antwort">
-    … als <strong>Tabelle</strong>, als <strong>Diagramm</strong>, als <strong>Vierfeldertafel</strong> oder als <strong>Text</strong> … nennt man <strong>Übersetzen</strong> (Darstellungswechsel).
-  </div>
-  <div class="seiten-nr">5 &middot; L&ouml;sungsblatt &nbsp;&nbsp; &copy; mathtastic</div>
+<div class="karte">
+  <h1>Dieses Blatt wurde überarbeitet.</h1>
+  <p>Die Lösung und die Tipps zu deinem alten Blatt gibt es hier nicht mehr.</p>
+  <p>Frag deine Lehrkraft nach dem neuen Blatt.</p>
+  <div class="fuss">© mathtastic</div>
 </div>
-
-</body></html>
+</body>
+</html>
