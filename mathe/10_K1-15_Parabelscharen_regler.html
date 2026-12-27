@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Interaktiver Graph</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+ body{margin:0 auto;padding:18px 16px 40px;background:#FAF7F1;font-family:Nunito,sans-serif;
+   color:#1a1a1a;max-width:660px;}
+ .kopf{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+ .kopf .hero{width:82px;flex:none;}
+ h1{font-family:Lora,serif;font-size:22px;color:#1F5C66;margin:0 0 2px;line-height:1.2;}
+ .sub{font-size:12.5px;color:#6b6459;}
+ .bl{background:#fff;border:1.3px solid #E3CC93;
+   border-radius:10px;padding:12px 15px 14px;margin-bottom:13px;}
+ .bl-t{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:800;
+   color:#1F5C66;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;
+   line-height:1.25;}
+ .bl-i{width:44px;height:44px;flex:none;object-fit:contain;}
+ .r{font-family:Lora,serif;font-size:15px;line-height:1.65;}
+ .rechnung{font-family:'Cambria Math',serif;font-size:18px;text-align:center;
+   background:#FDF6E4;border:1.3px solid #E3CC93;border-radius:8px;padding:11px;
+   margin:10px 0 2px;}
+ .b{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+   font-family:'Cambria Math',serif;line-height:1.05;margin:0 2px;}
+ .b .z{border-bottom:1.3px solid currentColor;padding:0 3px;}
+ .b .n{padding:0 3px;}
+ .warum{display:flex;gap:9px;margin-top:9px;padding:9px 12px;background:#F2F0EC;
+   border-radius:5px;font-family:Lora,serif;
+   font-size:13.5px;line-height:1.55;color:#4a453d;}
+ .warum::before{content:'?';flex:none;width:19px;height:19px;border-radius:50%;
+   background:#1F5C66;color:#fff;font-family:Nunito,sans-serif;font-weight:800;
+   font-size:12px;line-height:19px;text-align:center;}
+ .chip{display:inline-block;background:#FDF6E4;border:1.3px solid #E3CC93;
+   border-radius:16px;padding:4px 13px;margin:0 5px 7px 0;font-family:Lora,serif;
+   font-size:15px;}
+ .fuss{margin-top:18px;background:#FFFDE6;border:1.4px solid #E8D84A;border-radius:9px;
+   padding:13px 15px;font-family:Lora,serif;font-size:15px;line-height:1.6;}
+ .bl .r+.r,.bl .warum+.r,.bl .ani+.r{margin-top:10px;}
+</style>
+<style>.qfr svg{width:100%;max-width:340px;display:block;margin:6px auto 2px;background:#fff;border:1.5px solid #E5C98A;border-radius:12px}.qfr-z{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font-family:Nunito,sans-serif;font-size:15px;font-weight:700}.qfr-z span{flex:0 0 30px}.qfr-z input{flex:1;min-width:0;height:32px;touch-action:manipulation}.qfr-z b{flex:0 0 44px;text-align:right}.qfr-g{font-family:'Cambria Math',Cambria,serif;font-size:21px;text-align:center;margin:8px 0}.qfr-k{display:flex;gap:8px;margin:4px 0 6px}.qfr-k button{flex:1;min-height:44px;border:1.6px solid #1F5C66;background:#fff;color:#1F5C66;border-radius:22px;font-family:Nunito,sans-serif;font-size:15px;font-weight:700}.qfr-k button.an{background:#1F5C66;color:#fff}.qfr-m{min-height:44px;font-size:14.5px;line-height:1.5;text-align:center}.qfr-m.gut{color:#1A7A50;font-weight:700}</style><script>var QFR={};function qfrZ(v){return (v<0?"\u2212":"")+String(Math.abs(v)).replace(".",",");}function qfrC(s){return s.y+s.a*s.x*s.x;}function qfrT(v,n){return v===0?"":(v>0?" + ":" − ")+(n&&Math.abs(v)===1?"":qfrZ(Math.abs(v)))+n;}function qfrGl(s){if(s.cf)return "y = "+(s.a===1?"":(s.a===-1?"−":qfrZ(s.a)))+"x²"+qfrT(-2*s.a*s.x,"x")+qfrT(qfrC(s),"");var q=s.x===0?"x\u00B2":"(x "+(s.x>0?"\u2212 ":"+ ")+qfrZ(Math.abs(s.x))+")\u00B2";if(s.a===0)return "y = "+qfrZ(s.y);return "y = "+(s.a===1?"":(s.a===-1?"\u2212":qfrZ(s.a)))+q+(s.y===0?"":(s.y>0?" + ":" \u2212 ")+qfrZ(Math.abs(s.y)));}function qfrPfad(s){var d="",i,x,y;for(i=-100;i<=100;i++){x=i/20;y=s.a*(x-s.x)*(x-s.x)+s.y;y=Math.max(-9,Math.min(9,y));d+=(d?"L":"M")+(165+x*30).toFixed(1)+" "+(165-y*30).toFixed(1);}return d;}function qfrNeu(id){var s=QFR[id],g=function(k){return document.getElementById(id+"-"+k);};g("p").setAttribute("d",qfrPfad(s));g("S").setAttribute("cx",165+s.x*30);g("S").setAttribute("cy",165-s.y*30);g("gl").textContent=qfrGl(s);["a","x","y"].forEach(function(k){var e=g("w"+k);if(e)e.textContent=qfrZ(s.cf&&k==="y"?qfrC(s):s[k]);});if(s.cf)g("d").textContent=qfrZ(4*s.a*s.a*s.x*s.x-4*s.a*qfrC(s));if(s.ziele&&s.n!==null){var z=s.ziele[s.n],m=g("m"),ok=s.a===z[0]&&s.x===z[1]&&s.y===z[2];m.className="qfr-m"+(ok?" gut":"");m.textContent=ok?s.lob:"Bewege den Regler, bis deine Parabel auf der grauen liegt.";}}function qfrSetze(id,k,v){QFR[id][k]=parseFloat(v);qfrNeu(id);}function qfrZiel(id,n){var s=QFR[id],e=document.getElementById(id+"-z"),z=s.ziele[n];s.n=n;e.setAttribute("d",qfrPfad({a:z[0],x:z[1],y:z[2]}));e.style.display="";var b=document.querySelectorAll("#"+id+" .qfr-k button");for(var i=0;i<b.length;i++)b[i].className=i===n?"an":"";qfrNeu(id);}</script><script>var QFS={};function qfsW(c,p){var s=0,i;for(i=c.length-1;i>=0;i--)s=s*p+c[i];return s;}function qfsNeu(id){var s=QFS[id],p=s.p,A=qfsW(s.k[0],p),B=qfsW(s.k[1],p),C=qfsW(s.k[2],p),g=function(k){return document.getElementById(id+"-"+k);};var X=function(x){return (s.ox+x*s.u).toFixed(1);},Y=function(y){return (s.oy-y*s.u).toFixed(1);};var d="",i,x,y;for(i=0;i<=200;i++){x=s.f[0]+(s.f[1]-s.f[0])*i/200;y=A*x*x+B*x+C;y=Math.max(s.f[2]-4,Math.min(s.f[3]+4,y));d+=(d?"L":"M")+X(x)+" "+Y(y);}g("p").setAttribute("d",d);g("gl").textContent="y = "+(A?(A===1?"":(A===-1?"\u2212":qfrZ(A)))+"x\u00B2"+qfrT(B,"x"):(B===1?"":(B===-1?"\u2212":qfrZ(B)))+"x")+qfrT(C,"");g("w").textContent=qfrZ(p);var h="",dot=function(x,y,f,r){return "<circle cx=\""+X(x)+"\" cy=\""+Y(y)+"\" r=\""+r+"\" fill=\""+f+"\"/>";};if(s.treff){var q=s.fest,a=q[0]-A,b=q[1]-B,c=q[2]-C,D=b*b-4*a*c,xs=[];if(Math.abs(D)<1e-9)xs=[-b/(2*a)];else if(D>0)xs=[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)];xs.forEach(function(x){h+=dot(x,q[0]*x*x+q[1]*x+q[2],"#1A7A50",5.5);});}if(s.spur){var sx=-B/(2*A);s.sp[p]=[sx,A*sx*sx+B*sx+C];Object.keys(s.sp).forEach(function(k){h+=dot(s.sp[k][0],s.sp[k][1],"#8FC4A8",4);});h+=dot(s.sp[p][0],s.sp[p][1],"#1A7A50",5.5);}g("h").innerHTML=h;}function qfsSetze(id,v){QFS[id].p=parseFloat(v);qfsNeu(id);}</script>
+<style>
+  body { position:relative; }
+  body::before { content:''; position:fixed; top:0; left:0; right:0; height:8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='8'%3E%3Cpath d='M2 1.2Q6.5 11.6 11 1.2M15 6.8Q19.5 -3.6 24 6.8' fill='none' stroke='%231F5C66' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 26px 8px repeat-x; opacity:.65; z-index:99; }
+  h1, h2 { color:#1F5C66; }
+  .nw { white-space:nowrap; }
+  .rech { max-width:100%; }
+</style>
+</head>
+<body>
+<div class="kopf"><div><h1>Interaktiver Graph</h1><div class="sub">Quadratische Funktionen und Gleichungen &middot; Blatt 39</div></div></div>
+<div class="bl" id="a1"><div class="bl-t"><span>Die Gleichung der Linie</span></div><div>Der Regler k verändert den Wasserbogen. Der Scheitelpunkt ist grün, seine früheren Stellen bleiben sichtbar.</div><div class="qfr" id="g1"><svg viewBox="0 0 330 159" role="img" aria-label="Koordinatensystem mit der eingestellten Kurve"><defs><clipPath id="g1-c"><rect x="15" y="15" width="300" height="128.6"/></clipPath></defs><path d="M15.0 15V143.6M36.4 15V143.6M57.9 15V143.6M79.3 15V143.6M100.7 15V143.6M122.1 15V143.6M143.6 15V143.6M165.0 15V143.6M186.4 15V143.6M207.9 15V143.6M229.3 15V143.6M250.7 15V143.6M272.1 15V143.6M293.6 15V143.6M315.0 15V143.6M15 143.6H315M15 122.1H315M15 100.7H315M15 79.3H315M15 57.9H315M15 36.4H315M15 15.0H315" stroke="#C4C4C4" stroke-width=".8" fill="none"/><path d="M10 122.1H322M165.0 148.6V8" stroke="#222" stroke-width="1.4"/><path d="M328 122.1l-9 -4v8zM165.0 2l-4 9h8z" fill="#222"/><g font-family="Nunito,sans-serif" font-size="11" fill="#6B6B6B"><text x="15.0" y="136.1" text-anchor="middle">−7</text><text x="36.4" y="136.1" text-anchor="middle">−6</text><text x="57.9" y="136.1" text-anchor="middle">−5</text><text x="79.3" y="136.1" text-anchor="middle">−4</text><text x="100.7" y="136.1" text-anchor="middle">−3</text><text x="122.1" y="136.1" text-anchor="middle">−2</text><text x="143.6" y="136.1" text-anchor="middle">−1</text><text x="186.4" y="136.1" text-anchor="middle">1</text><text x="207.9" y="136.1" text-anchor="middle">2</text><text x="229.3" y="136.1" text-anchor="middle">3</text><text x="250.7" y="136.1" text-anchor="middle">4</text><text x="272.1" y="136.1" text-anchor="middle">5</text><text x="293.6" y="136.1" text-anchor="middle">6</text><text x="159.0" y="147.6" text-anchor="end">−1</text><text x="159.0" y="104.7" text-anchor="end">1</text><text x="159.0" y="83.3" text-anchor="end">2</text><text x="159.0" y="61.9" text-anchor="end">3</text><text x="159.0" y="40.4" text-anchor="end">4</text></g><text x="317" y="113.1" font-family="Cambria Math,serif" font-size="14">x</text><text x="174.0" y="14" font-family="Cambria Math,serif" font-size="14">y</text><g clip-path="url(#g1-c)" fill="none" stroke-linecap="round"><path id="g1-p" stroke="#1F5C66" stroke-width="2.6"/></g><g id="g1-h"></g></svg><div class="qfr-g" id="g1-gl"></div><label class="qfr-z"><span style="color:#1A7A50">k</span><input type="range" min="-3" max="3" step="0.25" value="1" aria-label="Regler k" style="accent-color:#1A7A50" oninput="qfsSetze('g1',this.value)"><b id="g1-w">1</b></label></div><script>QFS["g1"]={"k": [[-0.5], [0.0, 1.0], [0.0]], "f": [-7, 7, -1, 5], "u": 21.428571428571427, "ox": 165.0, "oy": 122.14285714285714, "fest": null, "treff": 0, "spur": 1, "p": 1.0, "sp": {}};qfsNeu("g1");</script></div>
+<div class="fuss">Fertig? Dann arbeite auf dem Blatt weiter.</div>
+</body>
+</html>
