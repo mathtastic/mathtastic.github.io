@@ -170,20 +170,20 @@ function M(s){return '<span style="font-family:Cambria Math,Cambria,serif;font-s
 var UEBEN=[
  function(){var mm=pick([-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3]),x1=r(-4,2),dx=pick([2,4]),
                  y1=r(-4,4),x2=x1+dx,y2=y1+mm*dx;
-  return {f:'Welche Steigung hat die Gerade durch die beiden Punkte?',
+  return {fe:[1/mm,mm*dx,-mm],f:'Welche Steigung hat die Gerade durch die beiden Punkte?',
           t:P('A',x1,y1)+'&ensp;und&ensp;'+P('B',x2,y2),typ:'ein',br:true,l:(mm),
           pruef:function(v){return eq(v,mm);},
           tipp:'m = (y-Wert von B − y-Wert von A) : (x-Wert von B − x-Wert von A) = ('+Dn(y2)+' − '+kl(y1)+') : ('+Dn(x2)+' − '+kl(x1)+').'};},
  function(){var mm=pick([-3,-2,-1,-0.5,0.5,2,3]),tt=r(-6,6),x=pick([-4,-2,-1,1,2,3,4,6]),y=mm*x+tt;
-  return {f:'Berechne den Funktionswert.',t:'f: y = '+gl(mm,tt)+'&ensp;f&uuml;r&ensp;x = '+Dn(x),
+  return {fe:[mm*(x+tt),mm+x+tt,-mm*x+tt,mm*x-tt],f:'Berechne den Funktionswert.',t:'f: y = '+gl(mm,tt)+'&ensp;f&uuml;r&ensp;x = '+Dn(x),
           typ:'ein',br:true,l:(y),pruef:function(v){return eq(v,y);},
           tipp:'Setze '+Dn(x)+' f&uuml;r x ein: '+Dn(mm)+' &middot; '+kl(x)+plus(tt)+'.'};},
  function(){var x0=pick([-4,-3,-2,-1.5,-1,1,1.5,2,2.5,3,4]),mm=pick([-4,-2,-1,1,2,4]),tt=-mm*x0;
-  return {f:'Wo schneidet die Gerade die x-Achse? Gib die Nullstelle an.',
+  return {fe:[tt,tt/mm],f:'Wo schneidet die Gerade die x-Achse? Gib die Nullstelle an.',
           t:'y = '+gl(mm,tt),typ:'ein',br:true,l:(x0),pruef:function(v){return eq(v,x0);},
           tipp:'An der Nullstelle ist y = 0. L&ouml;se 0 = '+gl(mm,tt)+' nach x auf.'};},
  function(){var dx=pick([2,4,5]),dy=r(1,6),runter=r(0,1)===1,mm=(runter?-dy:dy)/dx;
-  return {f:'Ein Steigungsdreieck geht '+dx+' nach rechts und '+dy+' nach '+(runter?'unten':'oben')+
+  return {fe:[1/mm,-mm],f:'Ein Steigungsdreieck geht '+dx+' nach rechts und '+dy+' nach '+(runter?'unten':'oben')+
             '. Welche Steigung hat die Gerade?',typ:'ein',br:true,l:(mm),pruef:function(v){return eq(v,mm);},
           tipp:'m = &Delta;y : &Delta;x = '+(runter?'(−'+dy+')':dy)+' : '+dx+'. Nach unten ist &Delta;y negativ.'};},
  function(){var a=[0.25,0.5,1,1.5,2,3,4],w=[];
@@ -207,27 +207,27 @@ var UEBEN=[
 /* ---------- Stufe 2 · LINEAR ---------- */
 var FORDERN=[
  function(){var mm=pick([-3,-2,-1,-0.5,0.5,1,2,3]),xp=pick([-4,-2,2,4]),tt=r(-5,5),yp=mm*xp+tt;
-  return {f:'Die Gerade y = '+gl(mm,0)+' + t geht durch '+P('P',xp,yp)+'. Berechne t.',
+  return {fe:[yp,yp+mm*xp,xp-mm*yp,-tt],f:'Die Gerade y = '+gl(mm,0)+' + t geht durch '+P('P',xp,yp)+'. Berechne t.',
           typ:'ein',br:true,l:(tt),pruef:function(v){return eq(v,tt);},
           tipp:'Setze P ein: '+Dn(yp)+' = '+Dn(mm)+' &middot; '+kl(xp)+' + t. L&ouml;se nach t auf.'};},
  function(){var mm=pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2,2.5,3]),xp=pick([-4,-2,2,4]),t0=pick([-4,-3,-2,-1,1,2,3,4]),
                  yp=mm*xp+t0;
-  return {f:'Die Gerade y = m &middot; x'+plus(t0)+' geht durch '+P('P',xp,yp)+'. Berechne m.',
+  return {fe:[(yp+t0)/xp,yp/xp,xp/(yp-t0),(xp-t0)/yp],f:'Die Gerade y = m &middot; x'+plus(t0)+' geht durch '+P('P',xp,yp)+'. Berechne m.',
           typ:'ein',br:true,l:(mm),pruef:function(v){return eq(v,mm);},
           tipp:'Setze P ein: '+Dn(yp)+' = m &middot; '+kl(xp)+plus(t0)+'. Bring '+Dn(t0)+' auf die andere Seite und teile durch '+Dn(xp)+'.'};},
  function(){var mm=pick([-3,-2,-1,-0.5,0.5,1,2,3]),tt=r(-5,5),x1=pick([-4,-2,1]),
                  x2=x1+pick([2,4,6]),y1=mm*x1+tt,y2=mm*x2+tt;
-  return {f:'Die Gerade geht durch die beiden Punkte. Wo schneidet sie die y-Achse? Berechne t.',
+  return {fe:[y1,y2,y1+mm*x1,x1-mm*y1],f:'Die Gerade geht durch die beiden Punkte. Wo schneidet sie die y-Achse? Berechne t.',
           t:P('A',x1,y1)+'&ensp;und&ensp;'+P('B',x2,y2),typ:'ein',br:true,l:(tt),pruef:function(v){return eq(v,tt);},
           tipp:'Erst die Steigung: m = ('+Dn(y2)+' − '+kl(y1)+') : ('+Dn(x2)+' − '+kl(x1)+') = '+Dn(mm)+
                '. Dann A in y = '+gl(mm,0)+' + t einsetzen.'};},
  function(){var m0=pick([-3,-2,-1,-0.5,0.5,1,2,3]),xp=pick([-4,-2,2,4]),yp=r(-5,5),
                  tt=yp-m0*xp,t0=tt+pick([-3,-2,-1,1,2,3]);
-  return {f:'Die Gerade h ist parallel zu g und geht durch '+P('P',xp,yp)+'. Berechne t von h.',
+  return {fe:[t0,yp,yp+m0*xp,xp-m0*yp],f:'Die Gerade h ist parallel zu g und geht durch '+P('P',xp,yp)+'. Berechne t von h.',
           t:'g: y = '+gl(m0,t0),typ:'ein',br:true,l:(tt),pruef:function(v){return eq(v,tt);},
           tipp:'Parallele Geraden haben dieselbe Steigung. Setze P in y = '+gl(m0,0)+' + t ein.'};},
  function(){var x=pick([-6,-4,-3,-2,2,3,4,5,6,8]),mm=pick([-2,-1,-0.5,0.5,2,3]),tt=r(-5,5),yq=mm*x+tt;
-  return {f:'Der Punkt <span style="white-space:nowrap">Q(x&nbsp;|&nbsp;'+Dn(yq)+')</span> liegt auf der Geraden g. Berechne x.',
+  return {fe:[mm*yq+tt,(yq+tt)/mm,yq-tt],f:'Der Punkt <span style="white-space:nowrap">Q(x&nbsp;|&nbsp;'+Dn(yq)+')</span> liegt auf der Geraden g. Berechne x.',
           t:'g: y = '+gl(mm,tt),typ:'ein',br:true,l:(x),pruef:function(v){return eq(v,x);},
           tipp:'Setze y = '+Dn(yq)+' ein: '+Dn(yq)+' = '+gl(mm,tt)+'. L&ouml;se nach x auf.'};},
  function(){var a=pick([-4,-3,-2,-1,1,2,3,4,5]),b=pick([-4,-3,-2,-1,1,2,3,4,5]);
@@ -256,8 +256,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -406,7 +428,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

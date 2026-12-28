@@ -165,7 +165,7 @@ var UEBEN=[
  function(){var z=r(2,9), plus=r(0,1)===1, innen=r(0,1)===1;
   var vor=plus?'+':'−', inn=innen?'+':'−';
   var erg=(plus===innen)?z:-z;   /* gleiche Vorzeichen -> +, verschiedene -> - */
-  return {f:'<b>Klammer auflösen.</b> Gleiche Vorzeichen werden zu +, '+
+  return {fe:[-erg],f:'<b>Klammer auflösen.</b> Gleiche Vorzeichen werden zu +, '+
             'verschiedene zu −.',
           t:vor+' ('+inn+z+') =',typ:'ein',
           pruef:function(v){return v===erg;},
@@ -181,19 +181,19 @@ var UEBEN=[
                'Zahlen ist die mit der größeren Ziffer die kleinere.'};},
  function(){var z=r(2,12), neg=r(0,1)===1;
   var start=neg?-z:z, geg=-start;
-  return {f:'Wie heißt die <b>Gegenzahl</b>?',
+  return {fe:[start],f:'Wie heißt die <b>Gegenzahl</b>?',
           t:'Gegenzahl von '+m(start),typ:'ein',
           pruef:function(v){return v===geg;},
           tipp:'Gleich weit von der 0 entfernt, nur auf der anderen Seite.'};},
  function(){var z=r(2,15), neg=r(0,1)===1;
   var zahl=neg?-z:z;
-  return {f:'Wie groß ist der <b>Betrag</b>? Das ist der Abstand zur 0.',
+  return {fe:[-z],f:'Wie groß ist der <b>Betrag</b>? Das ist der Abstand zur 0.',
           t:'|'+m(zahl)+'| =',typ:'ein',
           pruef:function(v){return v===z;},
           tipp:'Der Betrag ist nie negativ — er misst nur den Abstand.'};},
  function(){var a=r(2,9), b=r(2,9), na=r(0,1)===1, nb=r(0,1)===1;
   var f1=na?-a:a, f2=nb?-b:b, erg=f1*f2;
-  return {f:'<b>Malrechnen mit Vorzeichen.</b>',
+  return {fe:[-erg,f1+f2],f:'<b>Malrechnen mit Vorzeichen.</b>',
           t:'('+(na?'−':'+')+a+') · ('+(nb?'−':'+')+b+') =',typ:'ein',
           pruef:function(v){return v===erg;},
           tipp:(na===nb?'Gleiche Vorzeichen — das Ergebnis ist positiv.'
@@ -205,7 +205,7 @@ var FORDERN=[
  function(){var a=r(2,9), b=r(2,6), c=r(2,5);
   /* −a + (−b)·(−c): Punkt zuerst, gleiche Vorzeichen -> positiv */
   var erg=-a+(b*c);
-  return {f:'<b>Rechenkette.</b> Punkt vor Strich — und die Vorzeichenregel.',
+  return {fe:[-a-b*c,(a+b)*c,-a-b-c,a+b*c],f:'<b>Rechenkette.</b> Punkt vor Strich — und die Vorzeichenregel.',
           t:'−'+a+' + (−'+b+') · (−'+c+') =',typ:'ein',
           pruef:function(v){return v===erg;},
           tipp:'Zuerst (−'+b+') · (−'+c+') = '+(b*c)+' — gleiche Vorzeichen. '+
@@ -230,7 +230,7 @@ var FORDERN=[
                a+' − (−'+b+') = '+a+' + '+b+'.'};},
  function(){var ziel=-r(2,9), sub=r(3,12);
   var fehlt=ziel+sub;   /* □ + (−sub) = ziel  ->  □ = ziel + sub */
-  return {f:'<b>Umkehraufgabe.</b> Welche Zahl gehört in das Kästchen?',
+  return {fe:[ziel-sub,sub-ziel,-fehlt,-ziel],f:'<b>Umkehraufgabe.</b> Welche Zahl gehört in das Kästchen?',
           t:'□ + (−'+sub+') = '+m(ziel),typ:'ein',
           pruef:function(v){return v===fehlt;},
           tipp:'Was du abziehst, musst du zum Ergebnis wieder dazurechnen: '+
@@ -262,8 +262,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -400,7 +422,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

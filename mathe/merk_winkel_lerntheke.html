@@ -183,23 +183,23 @@ function PHI(){var p=r(38,76);while(p===45||p===60)p=r(38,76);return r(0,1)===1?
 /* ---------- Stufe 1 · WINKEL ---------- */
 var UEBEN=[
  function(){var w=r(25,155);while(w===90)w=r(25,155);
-  return {f:'Ein Winkel ist '+G(w)+' groß. Wie groß ist sein Nebenwinkel? Gib die Gradzahl an.',typ:'ein',l:180-w,
+  return {fe:[w,360-w,90-w],f:'Ein Winkel ist '+G(w)+' groß. Wie groß ist sein Nebenwinkel? Gib die Gradzahl an.',typ:'ein',l:180-w,
           pruef:function(v){return v===180-w;},
           tipp:'Nebenwinkel ergänzen sich zu einem gestreckten Winkel: 180° − '+G(w)+'.'};},
  function(){var phi=PHI(),k=r(0,3),w=gross(k,phi);
-  return {f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',k,'?']]),
+  return {fe:[180-w],f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',k,'?']]),
           typ:'ein',l:w,pruef:function(v){return v===w;},
           tipp:'Die beiden Winkel liegen gleich: Stufenwinkel an parallelen Geraden sind gleich groß.'};},
  function(){var phi=PHI(),k=r(0,1),j=k+2,w=gross(k,phi);
-  return {f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',j,'?']]),
+  return {fe:[180-w],f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',j,'?']]),
           typ:'ein',l:w,pruef:function(v){return v===w;},
           tipp:'Die beiden Winkel liegen über Kreuz: Wechselwinkel an parallelen Geraden sind gleich groß.'};},
  function(){var phi=PHI(),k=r(0,1),j=k===0?3:2,w=gross(k,phi);
-  return {f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',j,'?']]),
+  return {fe:[w],f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[['S',k,G(w)],['T',j,'?']]),
           typ:'ein',l:180-w,pruef:function(v){return v===180-w;},
           tipp:'Die beiden Winkel liegen innen auf derselben Seite: Ergänzungswinkel ergeben zusammen 180°.'};},
  function(){var phi=PHI(),k=r(0,3),j=(k+2)%4,w=gross(k,phi),o=r(0,1)===1?'S':'T';
-  return {f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[[o,k,G(w)],[o,j,'?']]),
+  return {fe:[180-w],f:'Wie groß ist der Winkel mit dem Fragezeichen? Gib die Gradzahl an.'+FIG(phi,[[o,k,G(w)],[o,j,'?']]),
           typ:'ein',l:w,pruef:function(v){return v===w;},
           tipp:'Die beiden Winkel liegen sich am selben Punkt gegenüber: Scheitelwinkel sind gleich groß.'};},
  function(){var phi=PHI(),arten=[['Stufenwinkel',[['S',0,''],['T',0,'']]],['Stufenwinkel',[['S',3,''],['T',3,'']]],
@@ -214,21 +214,21 @@ var UEBEN=[
 /* ---------- Stufe 2 · DREIECK ---------- */
 var FORDERN=[
  function(){var a=r(25,95),b=r(20,150-a),g=180-a-b;
-  return {f:'In einem Dreieck ist α = '+G(a)+' und β = '+G(b)+'. Wie groß ist γ? Gib die Gradzahl an.',typ:'ein',l:g,
+  return {fe:[a+b,180-a,180-b,360-a-b],f:'In einem Dreieck ist α = '+G(a)+' und β = '+G(b)+'. Wie groß ist γ? Gib die Gradzahl an.',typ:'ein',l:g,
           pruef:function(v){return v===g;},tipp:'α + β + γ = 180°, also γ = 180° − '+G(a)+' − '+G(b)+'.'};},
  function(){var a=r(15,75),b=90-a;
-  return {f:'Ein Dreieck hat bei C einen rechten Winkel, α = '+G(a)+'. Wie groß ist β? Gib die Gradzahl an.',typ:'ein',l:b,
+  return {fe:[180-a,a],f:'Ein Dreieck hat bei C einen rechten Winkel, α = '+G(a)+'. Wie groß ist β? Gib die Gradzahl an.',typ:'ein',l:b,
           pruef:function(v){return v===b;},tipp:'γ = 90°. Für α und β bleiben zusammen 90°, also β = 90° − '+G(a)+'.'};},
  function(){var g=2*r(10,70),a=(180-g)/2;
-  return {f:'Ein gleichschenkliges Dreieck hat an der Spitze den Winkel γ = '+G(g)+'. Wie groß ist jeder Basiswinkel? Gib die Gradzahl an.',
+  return {fe:[180-g,180-2*g,g,(360-g)/2],f:'Ein gleichschenkliges Dreieck hat an der Spitze den Winkel γ = '+G(g)+'. Wie groß ist jeder Basiswinkel? Gib die Gradzahl an.',
           typ:'ein',l:a,pruef:function(v){return v===a;},
           tipp:'Die beiden Basiswinkel sind gleich groß: (180° − '+G(g)+') : 2.'};},
  function(){var a=r(30,80),g=180-2*a;
-  return {f:'In einem gleichschenkligen Dreieck ist jeder Basiswinkel '+G(a)+' groß. Wie groß ist der Winkel an der Spitze? Gib die Gradzahl an.',
+  return {fe:[180-a,(180-a)/2,a],f:'In einem gleichschenkligen Dreieck ist jeder Basiswinkel '+G(a)+' groß. Wie groß ist der Winkel an der Spitze? Gib die Gradzahl an.',
           typ:'ein',l:g,pruef:function(v){return v===g;},tipp:'180° − 2 · '+G(a)+'.'};},
  function(){var a=r(60,120),b=r(60,120),c=r(60,120),d=360-a-b-c;
   while(d<40||d>160){a=r(60,120);b=r(60,120);c=r(60,120);d=360-a-b-c;}
-  return {f:'In einem Viereck ist α = '+G(a)+', β = '+G(b)+' und γ = '+G(c)+'. Wie groß ist δ? Gib die Gradzahl an.',typ:'ein',l:d,
+  return {fe:[a+b+c-180,540-a-b-c,180-a],f:'In einem Viereck ist α = '+G(a)+', β = '+G(b)+' und γ = '+G(c)+'. Wie groß ist δ? Gib die Gradzahl an.',typ:'ein',l:d,
           pruef:function(v){return v===d;},
           tipp:'Eine Diagonale zerlegt das Viereck in zwei Dreiecke: 360°. Also δ = 360° − '+G(a)+' − '+G(b)+' − '+G(c)+'.'};},
  function(){var art=r(0,2),a=r(30,80),b=r(30,70),c=180-a-b;
@@ -237,7 +237,7 @@ var FORDERN=[
   return {f:'Kann ein Dreieck die Winkel '+G(a)+', '+G(b)+' und '+G(c)+' haben?',typ:'wahl',opt:opt,richtig:opt[art],
           tipp:'Addiere die drei Winkel: '+G(a)+' + '+G(b)+' + '+G(c)+' = '+G(a+b+c)+'. In jedem Dreieck sind es genau 180°.'};},
  function(){var n=r(5,10),namen={5:'Fünfeck',6:'Sechseck',7:'Siebeneck',8:'Achteck',9:'Neuneck',10:'Zehneck'},s=(n-2)*180;
-  return {f:'Wie groß ist die Summe der Innenwinkel in einem '+namen[n]+'? Gib die Gradzahl an.',typ:'ein',l:s,
+  return {fe:[n*180,(n-1)*180,360,s/n],f:'Wie groß ist die Summe der Innenwinkel in einem '+namen[n]+'? Gib die Gradzahl an.',typ:'ein',l:s,
           pruef:function(v){return v===s;},
           tipp:'Die Diagonalen von einer Ecke aus zerlegen das '+namen[n]+' in '+(n-2)+' Dreiecke: '+(n-2)+' · 180°.'};}
 ];
@@ -259,8 +259,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -397,7 +419,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

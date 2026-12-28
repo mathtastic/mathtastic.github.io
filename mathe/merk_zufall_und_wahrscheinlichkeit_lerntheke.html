@@ -167,23 +167,23 @@ function ggt(a,b){return b?ggt(b,a%b):a;}
 var UEBEN=[
  function(){var e=pick([['eine gerade Zahl',3,'2; 4; 6'],['eine Zahl größer als 4',2,'5; 6'],['eine Zahl größer als 2',4,'3; 4; 5; 6'],
      ['ein Teiler von 6',4,'1; 2; 3; 6'],['eine Primzahl',3,'2; 3; 5'],['eine Zahl kleiner als 3',2,'1; 2'],['eine ungerade Zahl',3,'1; 3; 5']]);
-  return {f:'Ein Würfel wird geworfen. Das Ereignis E heißt: „'+e[0]+'“. Wie viele Ergebnisse gehören zu E?',
+  return {fe:[],f:'Ein Würfel wird geworfen. Das Ereignis E heißt: „'+e[0]+'“. Wie viele Ergebnisse gehören zu E?',
           typ:'ein',pruef:function(v){return v===e[1];},
           tipp:'Schreib alle Augenzahlen von 1 bis 6 auf und streich die weg, die nicht passen. Es bleiben: '+e[2]+'.'};},
  function(){var n=pick([20,25,40,50]),k=r(2,n/2);
-  return {f:'Bei '+n+' Würfen fiel '+k+'-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs in Prozent?',
+  return {fe:[k,n/k,100-100*k/n],f:'Bei '+n+' Würfen fiel '+k+'-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs in Prozent?',
           typ:'ein',pruef:function(v){return Math.abs(v-100*k/n)<1e-6;},
           tipp:'Relative Häufigkeit = Anzahl der Sechsen : Anzahl aller Würfe = '+k+' : '+n+'. Das Ergebnis mal 100 ergibt die Prozent.'};},
  function(){var n=pick([4,5,6,8,10,12]),k=r(1,n-2);
-  return {f:'Ein Glücksrad hat '+n+' gleich große Felder mit den Zahlen 1 bis '+n+'. E: „eine Zahl größer als '+k+'“. Gib '+PE('E')+' als Bruch an.',
+  return {fe:[[k,n],[n-k+1,n],[1,n]],f:'Ein Glücksrad hat '+n+' gleich große Felder mit den Zahlen 1 bis '+n+'. E: „eine Zahl größer als '+k+'“. Gib '+PE('E')+' als Bruch an.',
           typ:'bruch',pruef:function(a,b){return a*n===(n-k)*b;},
           tipp:'Günstig sind die Zahlen '+(k+1)+' bis '+n+', das sind '+(n-k)+'. Möglich sind '+n+'. '+PE('E')+' = günstig : möglich.'};},
  function(){var ro=r(1,7),bl=r(1,9);
-  return {f:'In einer Urne liegen '+ro+' rote und '+bl+' blaue Kugeln. Eine Kugel wird gezogen. Gib '+PE('rot')+' als Bruch an.',
+  return {fe:[[ro,bl],[bl,ro+bl]],f:'In einer Urne liegen '+ro+' rote und '+bl+' blaue Kugeln. Eine Kugel wird gezogen. Gib '+PE('rot')+' als Bruch an.',
           typ:'bruch',pruef:function(a,b){return a*(ro+bl)===ro*b;},
           tipp:'Zähl die Kugeln, nicht die Farben: '+ro+' rote von '+(ro+bl)+' Kugeln insgesamt.'};},
  function(){var p=r(1,19)*5;
-  return {f:'Es ist '+PE('E')+' = '+KZ(p/100)+'. Wie groß ist '+PE(EQ)+' (als Dezimalzahl)?',
+  return {fe:[p/100,100-p],f:'Es ist '+PE('E')+' = '+KZ(p/100)+'. Wie groß ist '+PE(EQ)+' (als Dezimalzahl)?',
           typ:'ein',pruef:function(v){return Math.abs(v-(100-p)/100)<1e-9;},
           tipp:'Ereignis und Gegenereignis ergeben zusammen 1: '+PE(EQ)+' = 1 − '+KZ(p/100)+'.'};},
  function(){var g=pick([['das Werfen eines Spielwürfels','ja'],['das Werfen einer Münze','ja'],['das Werfen eines Reißnagels','nein'],
@@ -197,29 +197,29 @@ var UEBEN=[
 /* ---------- Stufe 2 · CHANCE ---------- */
 var FORDERN=[
  function(){var p=pick([0.2,0.3,0.4,0.5,0.6,0.7,0.8]);
-  return {f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für zweimal rot (als Dezimalzahl)?',
+  return {fe:[2*p,p,p*(1-p)],f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für zweimal rot (als Dezimalzahl)?',
           typ:'ein',pruef:function(v){return Math.abs(v-p*p)<1e-9;},
           tipp:'Pfadregel: Entlang eines Pfades wird multipliziert: '+KZ(p)+' · '+KZ(p)+'.'};},
  function(){var p=pick([0.2,0.3,0.4,0.6,0.7,0.8]);
-  return {f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für <b>genau einmal</b> rot (als Dezimalzahl)?',
+  return {fe:[p*(1-p),p*p,2*p,(1-p)*(1-p)],f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für <b>genau einmal</b> rot (als Dezimalzahl)?',
           typ:'ein',pruef:function(v){return Math.abs(v-2*p*(1-p))<1e-9;},
           tipp:'Zwei Pfade gehören dazu: rot, dann nicht rot, und nicht rot, dann rot. Jeder Pfad hat '+KZ(p)+' · '+KZ(1-p)+'. Dann addieren.'};},
  function(){var p=pick([0.1,0.2,0.3,0.4,0.5]);
-  return {f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für <b>mindestens einmal</b> rot (als Dezimalzahl)?',
+  return {fe:[2*p,p*p,(1-p)*(1-p)],f:'Bei einem Glücksrad ist '+PE('rot')+' = '+KZ(p)+'. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit für <b>mindestens einmal</b> rot (als Dezimalzahl)?',
           typ:'ein',pruef:function(v){return Math.abs(v-(1-(1-p)*(1-p)))<1e-9;},
           tipp:'Das Gegenereignis ist „zweimal nicht rot“: '+KZ(1-p)+' · '+KZ(1-p)+'. Das ziehst du von 1 ab.'};},
  function(){var w=pick([[2,'eine Münze zweimal'],[3,'eine Münze dreimal'],[4,'eine Münze viermal']]),
      g=r(0,1)===1;var n=g?Math.pow(2,w[0]):0,k=r(3,6);
   if(!g){n=k*2;}
-  return {f:(g?'Man wirft '+w[1]+'.':'Man dreht ein Glücksrad mit '+k+' Feldern und wirft danach eine Münze.')+' Wie viele Pfade hat das Baumdiagramm?',
+  return {fe:[g?2*w[0]:k+2],f:(g?'Man wirft '+w[1]+'.':'Man dreht ein Glücksrad mit '+k+' Feldern und wirft danach eine Münze.')+' Wie viele Pfade hat das Baumdiagramm?',
           typ:'ein',pruef:function(v){return v===n;},
           tipp:'Jeder Ast verzweigt sich auf der nächsten Stufe. Die Anzahlen der Stufen werden multipliziert'+(g?': 2 · 2 · …':': '+k+' · 2')+'.'};},
  function(){var n=pick([8,10,12,20,25]),k=r(1,Math.min(4,n-1));
-  return {f:'In einer Lostrommel liegen '+n+' Lose, davon '+(k===1?'ist eines eine Niete':'sind '+k+' Nieten')+'. Gib die Wahrscheinlichkeit für einen <b>Gewinn</b> als Bruch an.',
+  return {fe:[[k,n],[n-k,k],[1,n]],f:'In einer Lostrommel liegen '+n+' Lose, davon '+(k===1?'ist eines eine Niete':'sind '+k+' Nieten')+'. Gib die Wahrscheinlichkeit für einen <b>Gewinn</b> als Bruch an.',
           typ:'bruch',pruef:function(a,b){return a*n===(n-k)*b;},
           tipp:'Rechne über das Gegenereignis: '+PE('Niete')+' = '+B(k,n)+'. Dann 1 − '+B(k,n)+'.'};},
  function(){var n,h;do{n=pick([20,40,50,80,200]);h=pick([0.15,0.2,0.25,0.35,0.45,0.6]);}while(Math.abs(h*n-Math.round(h*n))>1e-9);
-  return {f:'Ein Ereignis hatte bei '+n+' Versuchen die relative Häufigkeit '+KZ(h)+'. Wie oft ist es eingetreten?',
+  return {fe:[h*100,n/h,n-h*n,h*n/100],f:'Ein Ereignis hatte bei '+n+' Versuchen die relative Häufigkeit '+KZ(h)+'. Wie oft ist es eingetreten?',
           typ:'ein',pruef:function(v){return Math.abs(v-h*n)<1e-9;},
           tipp:'Zurück rechnest du mit Mal: '+KZ(h)+' · '+n+'. Nicht '+n+' : '+KZ(h)+'.'};}
 ];
@@ -241,8 +241,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -379,7 +401,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

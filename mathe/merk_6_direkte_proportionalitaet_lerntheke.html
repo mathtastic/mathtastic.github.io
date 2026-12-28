@@ -190,28 +190,28 @@ var UEBEN=[
           tipp:'Teile jeden Preis durch seine Anzahl. Kommt immer dasselbe heraus, ist die '+
                'Zuordnung direkt proportional.'};},
  function(){var K=[1.5,2,2.5,3,4,1.2],k=K[r(0,K.length-1)],x2=r(3,10);
-  return {f:'Die Zuordnung ist direkt proportional. Welcher Preis geh&ouml;rt zu '+x2+' Heften?',
+  return {fe:[2*k+x2-2,2*k*x2,2*k+x2,2*k],f:'Die Zuordnung ist direkt proportional. Welcher Preis geh&ouml;rt zu '+x2+' Heften?',
           t:TAB('Hefte','Preis in &euro;',[2,x2],[PREISE([2*k])[0],'?']),typ:'ein',
           pruef:function(v){return nah(v,k*x2);},
           tipp:'Rechne zuerst den Preis f&uuml;r 1 Heft aus: '+EU(2*k)+' : 2.'};},
  function(){var K=[1.5,2.5,1.2,0.8,3.5,0.6],k=K[r(0,K.length-1)],xs=mix([2,4,5,8,10]).slice(0,3).sort(function(a,b){return a-b;});
-  return {f:'Wie gro&szlig; ist der <b>Proportionalit&auml;tsfaktor</b>, also der Preis f&uuml;r '+
+  return {fe:[1/k,xs[0]*k],f:'Wie gro&szlig; ist der <b>Proportionalit&auml;tsfaktor</b>, also der Preis f&uuml;r '+
             '1 St&uuml;ck in &euro;?',t:TAB('Anzahl','Preis in &euro;',xs,PREISE(xs.map(function(x){return k*x;}))),
           typ:'ein',pruef:function(v){return nah(v,k);},
           tipp:'Teile einen Preis durch seine Anzahl, z.&nbsp;B. '+EU(k*xs[0])+' : '+xs[0]+'.'};},
  function(){var K=[0.8,1.2,1.5,2.4,0.65,0.9],k=K[r(0,K.length-1)],n=r(2,6),mm=r(3,12),d=DINGE[r(0,DINGE.length-1)];
   while(mm===n){mm=r(3,12);}
-  return {f:'<b>Dreisatz.</b> '+n+' '+d[0]+' kosten '+EU(n*k)+'. Was kosten '+mm+' '+d[0]+'? '+
+  return {fe:[n*k+mm-n,n*k*mm,n*k+mm,n*n*k/mm],f:'<b>Dreisatz.</b> '+n+' '+d[0]+' kosten '+EU(n*k)+'. Was kosten '+mm+' '+d[0]+'? '+
             'Gib den Preis in &euro; an.',typ:'ein',pruef:function(v){return nah(v,mm*k);},
           tipp:'Erst auf 1 '+d[1]+' zur&uuml;ckrechnen: '+EU(n*k)+' : '+n+'. Dann mal '+mm+'.'};},
  function(){var G=[200,240,80,150,60,500,40],P=[10,20,25,30,50,75,5],g=G[r(0,G.length-1)],p=P[r(0,P.length-1)];
-  return {f:'Berechne den <b>Prozentwert</b>: '+p+'&nbsp;% von '+g+'&nbsp;&euro;. Gib ihn in &euro; an.',
+  return {fe:[g-p,p,g*p/10],f:'Berechne den <b>Prozentwert</b>: '+p+'&nbsp;% von '+g+'&nbsp;&euro;. Gib ihn in &euro; an.',
           typ:'ein',pruef:function(v){return nah(v,g*p/100);},
           tipp:'100&nbsp;% &#8793; '+g+'&nbsp;&euro;. Dann ist 1&nbsp;% &#8793; '+DK(g/100)+'&nbsp;&euro;. '+
                'Jetzt mal '+p+'.'};},
  function(){var G=[200,80,120,60,300,40,500],P=[10,20,25,50,5,40],g=G[r(0,G.length-1)],p=P[r(0,P.length-1)];
   var w=g*p/100;
-  return {f:'Berechne den <b>Grundwert</b>: '+p+'&nbsp;% der Kinder einer Schule spielen im '+
+  return {fe:[w*p/100,w+p,2*w],f:'Berechne den <b>Grundwert</b>: '+p+'&nbsp;% der Kinder einer Schule spielen im '+
             'Verein. Das sind '+DK(w)+' Kinder. Wie viele Kinder gehen in die Schule?',
           typ:'ein',pruef:function(v){return nah(v,g);},
           tipp:p+'&nbsp;% &#8793; '+DK(w)+' Kinder. Rechne auf 1&nbsp;% zur&uuml;ck, dann mal 100.'};}
@@ -222,11 +222,11 @@ var FORDERN=[
  function(){var G=[80,200,50,40,25,400],P=[5,10,20,25,30,40,60,75],g,p;
   do{g=G[r(0,G.length-1)];p=P[r(0,P.length-1)];}while((g*p)%100!==0);
   var w=g*p/100;
-  return {f:'Berechne den <b>Prozentsatz</b>: '+w+' von '+g+' Kindern kommen mit dem Rad. '+
+  return {fe:[100-p,w,g/w,g-w],f:'Berechne den <b>Prozentsatz</b>: '+w+' von '+g+' Kindern kommen mit dem Rad. '+
             'Wie viel Prozent sind das?',typ:'ein',pruef:function(v){return nah(v,p);},
           tipp:g+' Kinder &#8793; 100&nbsp;%. Wie viel Prozent ist dann 1 Kind?'};},
  function(){var a=[2,3,4,5][r(0,3)],k=[4,6,8,12][r(0,3)],b=a*k,c=r(2,9);while(c===a){c=r(2,9);}
-  return {f:'<b>Verh&auml;ltnisgleichung.</b> In '+a+' Minuten flie&szlig;en '+b+' Liter in die '+
+  return {fe:[b+c-a,b+c,b*c,b*a/c],f:'<b>Verh&auml;ltnisgleichung.</b> In '+a+' Minuten flie&szlig;en '+b+' Liter in die '+
             'Wanne. Wie viele Liter sind es in '+c+' Minuten?',
           t:B('x',c+' min')+' = '+B(b+' l',a+' min'),typ:'ein',
           pruef:function(v){return nah(v,k*c);},
@@ -243,7 +243,7 @@ var FORDERN=[
  function(){var a=[2,4,5][r(0,2)],k=[1.5,2,2.5,3][r(0,3)],b=a*k,x0=r(6,12);
   /* Punkt in einer nowrap-Spanne: Nach „|“ bricht Chrome auch vor &nbsp; um (Fund Themenposter 9,
      11-19; Bugfix hier 11-26, Basti „ja“). */
-  return {f:'<b>Umkehraufgabe.</b> Der Punkt <span style="white-space:nowrap">('+a+'&nbsp;|&nbsp;'+DK(b)+')</span> liegt auf einer '+
+  return {fe:[k*x0-b+a,k*x0/a,k*k*x0,b],f:'<b>Umkehraufgabe.</b> Der Punkt <span style="white-space:nowrap">('+a+'&nbsp;|&nbsp;'+DK(b)+')</span> liegt auf einer '+
             'Ursprungshalbgeraden. Welcher x-Wert geh&ouml;rt zu y = '+DK(k*x0)+'?',typ:'ein',
           pruef:function(v){return nah(v,x0);},
           tipp:'Auf der Ursprungshalbgeraden ist y : x immer gleich, hier '+DK(b)+' : '+a+' = '+DK(k)+'.'};},
@@ -287,8 +287,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -425,7 +447,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

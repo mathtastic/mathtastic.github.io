@@ -167,17 +167,17 @@ var HAUS=[['Jede Raute ist ein Parallelogramm.',1],['Jedes Rechteck ist ein Quad
 /* ---------- Stufe 1 · TRAPEZ ---------- */
 var UEBEN=[
  function(){var a=r(40,80),z=180-a;
-  return {f:'In einem Parallelogramm ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('β')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
+  return {fe:[a,360-a,90-a],f:'In einem Parallelogramm ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('β')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
           tipp:'α und β liegen nebeneinander. Benachbarte Winkel im Parallelogramm ergänzen sich zu 180°.'};},
  function(){var a=r(40,140);while(a===90)a=r(40,140);
-  return {f:'In einem Parallelogramm ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('γ')+' in Grad?',typ:'ein',l:a,pruef:GL(a),
+  return {fe:[180-a,360-a],f:'In einem Parallelogramm ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('γ')+' in Grad?',typ:'ein',l:a,pruef:GL(a),
           tipp:'α und γ liegen sich gegenüber. Gegenüberliegende Winkel im Parallelogramm sind gleich groß.'};},
  function(){var a=r(45,85),z=180-a;
-  return {f:'Im Trapez ABCD sind die Seiten a und c parallel. Es ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('δ')+' in Grad?',
+  return {fe:[a,90-a],f:'Im Trapez ABCD sind die Seiten a und c parallel. Es ist '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('δ')+' in Grad?',
           typ:'ein',l:z,pruef:GL(z),
           tipp:'α und δ liegen am selben Schenkel d zwischen den Parallelen. Sie ergänzen sich zu 180°.'};},
  function(){var a=r(60,120),b=r(60,120),g=r(60,120),z=360-a-b-g;while(z<40||z>160){a=r(60,120);b=r(60,120);g=r(60,120);z=360-a-b-g;}
-  return {f:'In einem Viereck ist '+NW(W('α')+' = '+a+'°')+', '+NW(W('β')+' = '+b+'°')+' und '+NW(W('γ')+' = '+g+'°')+
+  return {fe:[180-a,180-b,180-g,a+b+g-180],f:'In einem Viereck ist '+NW(W('α')+' = '+a+'°')+', '+NW(W('β')+' = '+b+'°')+' und '+NW(W('γ')+' = '+g+'°')+
             '. Wie groß ist '+W('δ')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
           tipp:'Die vier Winkel eines Vierecks ergeben zusammen 360°. Eine Diagonale zerlegt es in zwei Dreiecke mit je 180°.'};},
  function(){var q=pick([['Die Diagonalen halbieren sich und sind gleich lang. Sie stehen nicht senkrecht aufeinander.','Rechteck'],
@@ -198,27 +198,27 @@ var UEBEN=[
 var FORDERN=[
  function(){var s=pick([['ein allgemeines Viereck',5],['ein Trapez',4],['ein Parallelogramm',3],['einen Drachen',3],
                         ['ein gleichschenkliges Trapez',3],['ein Rechteck',2],['eine Raute',2],['ein Quadrat',1]]);
-  return {f:'Wie viele passende Stücke brauchst du, um '+s[0]+' zu konstruieren?',typ:'ein',l:s[1],pruef:GL(s[1]),
+  return {fe:[],f:'Wie viele passende Stücke brauchst du, um '+s[0]+' zu konstruieren?',typ:'ein',l:s[1],pruef:GL(s[1]),
           tipp:'Ein allgemeines Viereck braucht fünf Stücke. Jede Eigenschaft ersetzt ein Stück: Beim Parallelogramm sind '+
                'die Gegenseiten gleich, bei der Raute alle Seiten, beim Rechteck alle Winkel.'};},
  function(){var a=r(50,85),b=r(50,85),z=180-b;
-  return {f:'Im Trapez ABCD sind die Seiten a und c parallel. Es ist '+NW(W('α')+' = '+a+'°')+' und '+NW(W('β')+' = '+b+'°')+
+  return {fe:[180-a,a,b,360-a-b],f:'Im Trapez ABCD sind die Seiten a und c parallel. Es ist '+NW(W('α')+' = '+a+'°')+' und '+NW(W('β')+' = '+b+'°')+
             '. Wie groß ist '+W('γ')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
           tipp:'β und γ liegen am selben Schenkel b. Sie ergänzen sich zu 180°. α hilft hier nicht.'};},
  function(){var k=pick([2,3,4,5,8]),z=180/(k+1);
-  return {f:'In einem Parallelogramm ist '+W('β')+' '+k+'-mal so groß wie '+W('α')+'. Wie groß ist '+W('α')+' in Grad?',
+  return {fe:[180/k,360/(k+1),180/(k+1)*k],f:'In einem Parallelogramm ist '+W('β')+' '+k+'-mal so groß wie '+W('α')+'. Wie groß ist '+W('α')+' in Grad?',
           typ:'ein',l:z,pruef:GL(z),
           tipp:'α und β ergeben zusammen 180°. Das sind '+(k+1)+' gleiche Teile: 180° : '+(k+1)+'.'};},
  function(){var a=r(40,120),g=r(40,120);while((a+g)%2||a+g>280||a+g<120){a=r(40,120);g=r(40,120);}var z=(360-a-g)/2;
-  return {f:'Im Drachen ABCD ist die Diagonale AC die Symmetrieachse. Es ist '+NW(W('α')+' = '+a+'°')+' und '+NW(W('γ')+' = '+g+'°')+
+  return {fe:[180-a,180-g,360-a-g,(a+g)/2],f:'Im Drachen ABCD ist die Diagonale AC die Symmetrieachse. Es ist '+NW(W('α')+' = '+a+'°')+' und '+NW(W('γ')+' = '+g+'°')+
             '. Wie groß ist '+W('β')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
           tipp:'Spiegeln an AC bringt B auf D, also ist β = δ. Zusammen sind es 360° − α − γ.'};},
  function(){var a=r(50,80),z=180-a;
-  return {f:'In einem gleichschenkligen Trapez sind die Seiten a und c parallel, '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('γ')+' in Grad?',
+  return {fe:[a,90-a],f:'In einem gleichschenkligen Trapez sind die Seiten a und c parallel, '+NW(W('α')+' = '+a+'°')+'. Wie groß ist '+W('γ')+' in Grad?',
           typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Symmetrieachse macht β = α. Dann ergänzen sich β und γ am Schenkel b zu 180°.'};},
  function(){var g=r(70,110),d=r(70,110),R=360-g-d;while(R%3){g=r(70,110);d=r(70,110);R=360-g-d;}var z=2*R/3;
-  return {f:'In einem Viereck ist '+NW(W('γ')+' = '+g+'°')+' und '+NW(W('δ')+' = '+d+'°')+'. '+W('α')+' ist doppelt so groß wie '+
+  return {fe:[R/3,R/2,R],f:'In einem Viereck ist '+NW(W('γ')+' = '+g+'°')+' und '+NW(W('δ')+' = '+d+'°')+'. '+W('α')+' ist doppelt so groß wie '+
             W('β')+'. Wie groß ist '+W('α')+' in Grad?',typ:'ein',l:z,pruef:GL(z),
           tipp:'Für α und β bleiben 360° − '+g+'° − '+d+'° = '+R+'°. Das sind drei gleiche Teile, α ist zwei davon.'};},
  function(){var q=pick([['ein Rechteck','a = 5 cm','nein'],['ein Rechteck','a = 5 cm, b = 3 cm','ja'],
@@ -249,8 +249,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -387,7 +409,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

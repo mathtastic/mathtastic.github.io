@@ -187,7 +187,7 @@ function KN(k,b){return '<span style="display:flex;align-items:center;justify-co
 var UEBEN=[
  function(){var ks=Object.keys(MINI_N).filter(function(k){return ['dreieck_allg','trapez_allg','viereck_allg'].indexOf(k)<0;});
   var k=ks[r(0,ks.length-1)];
-  return {f:'Wie viele <b>Symmetrieachsen</b> hat diese Figur?',t:MINI[k],typ:'ein',
+  return {fe:[],f:'Wie viele <b>Symmetrieachsen</b> hat diese Figur?',t:MINI[k],typ:'ein',
           pruef:function(v){return v===MINI_N[k];},
           tipp:'Das ist '+(k==='raute'?'eine ':'ein ')+MINI_NAME[k]+'. Stell dir vor, du faltest es: Bei welchen Linien '+
                'liegen beide H&auml;lften genau aufeinander? Denk auch an die Diagonalen.'};},
@@ -209,7 +209,7 @@ var UEBEN=[
                'Umlaufsinn kehrt sich um, und Punkte neben der Achse wandern auf die '+
                'andere Seite.'};},
  function(){var ax=50,d=r(1,4),y=r(2,4)*10,s=AX(ax,0,ax,60,ax+3,6)+PT(ax-d*10,y,'P',TI,-8,-3);
-  return {f:'Wie viele K&auml;stchen ist der Bildpunkt P'+PR+' von P entfernt?',
+  return {fe:[d,4*d],f:'Wie viele K&auml;stchen ist der Bildpunkt P'+PR+' von P entfernt?',
           t:KARO(10,6,s,250),typ:'ein',pruef:function(v){return v===2*d;},
           tipp:'P ist '+d+' K&auml;stchen von der Achse entfernt. P'+PR+' liegt genauso weit '+
                'auf der anderen Seite.'};},
@@ -227,7 +227,7 @@ var UEBEN=[
           tipp:'Achsensymmetrisch hei&szlig;t: Es gibt eine Linie, an der du falten kannst, '+
                'und beide H&auml;lften liegen genau aufeinander.'};},
  function(){var art=r(0,1);
-  return {f:art?'Welchen Winkel bilden die Spiegelachse und die Strecke '+PPS+'? '+
+  return {fe:[45,180],f:art?'Welchen Winkel bilden die Spiegelachse und die Strecke '+PPS+'? '+
                 'Gib ihn in Grad an.'
                :'Wie viel Grad misst der Winkel zwischen der Strecke '+PPS+' und der Spiegelachse?',
           typ:'ein',pruef:function(v){return v===90;},
@@ -299,7 +299,7 @@ var FORDERN=[
           tipp:'Falte das Dreieck an seiner Symmetrieachse. Was passiert mit den beiden '+
                'Winkeln unten?'};},
  function(){var p=r(3,9)+(r(0,1)?0.5:0),Pst=(''+(2*p)).replace('.',',');
-  return {f:'<b>Umkehraufgabe.</b> Die Strecke '+PPS+' ist '+Pst+' cm lang. Wie weit ist P von '+
+  return {fe:[2*p,4*p],f:'<b>Umkehraufgabe.</b> Die Strecke '+PPS+' ist '+Pst+' cm lang. Wie weit ist P von '+
             'der Achse entfernt? Gib die Antwort in cm an.',typ:'ein',
           pruef:function(v){return Math.abs(v-p)<1e-9;},
           tipp:'Die Achse halbiert die Strecke '+PPS+'.'};}
@@ -322,8 +322,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -460,7 +482,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

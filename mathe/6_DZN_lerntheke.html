@@ -297,7 +297,7 @@ var UEBEN=[
           tipp:'K&uuml;rze den Bruch zuerst mit '+k+'. Erweitere ihn danach auf 10 oder 100.'};},
  function(){var N=pick([20,25,40,50,60,75,80,120]),p=r(1,19)*5;while((N*p)%100!==0||N*p/100===p){N=pick([20,25,40,50,60,75,80,120]);p=r(1,19)*5;}
   var g=N*p/100;
-  return {f:'Von '+N+' Losen sind '+g+' Gewinne. Wie viel <b>Prozent</b> der Lose sind Gewinne?',t:'',typ:'ein',l:''+p,falsch:[''+g,''+(100-p===p?p+5:100-p)],
+  return {f:'Von '+N+' Losen sind '+g+' Gewinne. Wie viel <b>Prozent</b> der Lose sind Gewinne?',t:'',typ:'ein',l:''+p,falsch:[''+g,''+(100-p)],
           pruef:function(v){return eq(v,p);},
           tipp:'Schreibe den Anteil als Bruch '+B(g,N)+'. K&uuml;rze ihn und erweitere dann auf 100.'};},
  function(){var q=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[3,10],[7,10],[7,20]]),p=Math.round(100*q[0]/q[1]),d=p;
@@ -333,7 +333,7 @@ var FORDERN=[
   return {f:'Ist die Dezimalzahl <b>endlich</b> oder <b>periodisch</b>?',t:B(p[0],p[1]),typ:'wahl',opt:['endlich','periodisch'],richtig:p[2],l:p[2],
           tipp:'K&uuml;rze den Bruch zuerst. Pr&uuml;fe dann, ob du den Nenner auf 10, 100 oder 1000 erweitern kannst.'};},
  function(){var p=pick([4,8,12,15,16,24,28,35,36,45,48,55,64,65,72,75,84,85]),g=ggt(p,100);
-  return {f:'Schreibe als <b>vollst&auml;ndig gek&uuml;rzten Bruch</b>.',t:p+' %',typ:'bruch',l:[p/g,100/g],
+  return {f:'Schreibe als <b>vollst&auml;ndig gek&uuml;rzten Bruch</b>.',t:p+' %',typ:'bruch',l:[p/g,100/g],fe:[[p,100],[p/g,100]],
           pruef:function(a,b){return a*100===b*p&&ggt(a,b)===1;},
           tipp:'Prozent bedeutet Hundertstel, also '+p+' % = '+B(p,100)+'. K&uuml;rze so weit wie m&ouml;glich.'};},
  function(){var x=r(1,3),y=pick([5,10,15]),rest=100-50-10*x-y;while(rest<=0){y=5;x=r(1,3);rest=100-50-10*x-y;}
@@ -369,8 +369,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -507,7 +529,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

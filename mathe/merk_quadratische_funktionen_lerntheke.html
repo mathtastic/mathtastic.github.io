@@ -172,11 +172,11 @@ function SPF(a,xs,ys){var k=xs===0?'x':'(x'+(xs<0?' + '+D(-xs):' − '+D(xs))+')
 /* ---------- Stufe 1 · PARABEL ---------- */
 var UEBEN=[
  function(){var a=pick([1,2,-1,0.5,-2,3]),xs=r(-6,6),ys=r(-6,6);while(xs===0)xs=r(-6,6);
-  return {f:'Die Parabel hat die Gleichung '+SPF(a,xs,ys)+'. Gib die x-Koordinate ihres Scheitelpunkts an.',typ:'ein',l:xs,pruef:GL(xs),
+  return {fe:[-xs,ys,a],f:'Die Parabel hat die Gleichung '+SPF(a,xs,ys)+'. Gib die x-Koordinate ihres Scheitelpunkts an.',typ:'ein',l:xs,pruef:GL(xs),
           tipp:'Scheitelpunktsform: y = a · (x − '+Fa(XF,'x<sub>S</sub>')+')² + y<sub>S</sub>. In der Klammer steht x minus '+
                Fa(XF,'x<sub>S</sub>')+'. Aus x + 3 wird x − (−3), dann ist x<sub>S</sub> = −3.'};},
  function(){var a=pick([1,2,-1,0.5,-3]),xs=r(-6,6),ys=r(-8,8);while(ys===0)ys=r(-8,8);
-  return {f:'Die Parabel hat die Gleichung '+SPF(a,xs,ys)+'. Gib die y-Koordinate ihres Scheitelpunkts an.',typ:'ein',l:ys,pruef:GL(ys),
+  return {fe:[-ys,xs,a],f:'Die Parabel hat die Gleichung '+SPF(a,xs,ys)+'. Gib die y-Koordinate ihres Scheitelpunkts an.',typ:'ein',l:ys,pruef:GL(ys),
           tipp:'Die Zahl hinter der Klammer ist '+Fa(YF,'y<sub>S</sub>')+', mit ihrem Vorzeichen.'};},
  function(){var a=pick([3,2,1.5,0.5,0.25,-3,-2,-0.5,-0.2]),
       o=a>0?'nach oben geöffnet':'nach unten geöffnet',s=Math.abs(a)>1?'gestreckt':'gestaucht',
@@ -185,13 +185,13 @@ var UEBEN=[
           tipp:'Das Vorzeichen von '+Fa(AF,'a')+' entscheidet die Öffnung: positiv nach oben, negativ nach unten. Ist der Betrag größer als 1, '+
                'wird die Parabel gestreckt (enger), ist er kleiner als 1, gestaucht (weiter).'};},
  function(){var a=pick([1,2,-1]),b=r(-6,6),cc=r(-9,9),x=r(-3,3);while(x===0)x=r(-3,3);var y=a*x*x+b*x+cc;
-  return {f:'Berechne y für '+NW('x = '+m(x))+' bei '+ALLG(a,b,cc)+'.',typ:'ein',l:y,pruef:GL(y),
+  return {fe:[-a*x*x+b*x+cc,a*2*x+b*x+cc,a*x*x-b*x+cc],f:'Berechne y für '+NW('x = '+m(x))+' bei '+ALLG(a,b,cc)+'.',typ:'ein',l:y,pruef:GL(y),
           tipp:'Setze '+m(x)+' für x ein. Erst quadrieren: '+NW('('+m(x)+')² = '+(x*x))+', dann multiplizieren und addieren.'};},
  function(){var a=pick([1,2,-1,0.5,3]),b=r(-8,8),cc=r(-9,9);while(cc===0)cc=r(-9,9);
-  return {f:'Die Parabel '+ALLG(a,b,cc)+' schneidet die y-Achse. Gib die y-Koordinate des Schnittpunkts an.',typ:'ein',l:cc,pruef:GL(cc),
+  return {fe:[-cc,b,a],f:'Die Parabel '+ALLG(a,b,cc)+' schneidet die y-Achse. Gib die y-Koordinate des Schnittpunkts an.',typ:'ein',l:cc,pruef:GL(cc),
           tipp:'Auf der y-Achse ist x = 0. Dann fallen a · x² und b · x weg, übrig bleibt '+Fa(CF,'c')+'.'};},
  function(){var a=pick([1,1,2,-1,3]),b=r(-8,8),cc=r(-9,9),d=b*b-4*a*cc;
-  return {f:'Berechne die Diskriminante D für '+GLG(a,b,cc)+'.',typ:'ein',l:d,pruef:GL(d),
+  return {fe:[b*b+4*a*cc,b-4*a*cc,2*b-4*a*cc,-b*b-4*a*cc],f:'Berechne die Diskriminante D für '+GLG(a,b,cc)+'.',typ:'ein',l:d,pruef:GL(d),
           tipp:NW('D = b² − 4ac')+'. Hier ist a = '+m(a)+', b = '+m(b)+', c = '+m(cc)+'. Setze mit Vorzeichen ein: '+
                NW('('+m(b)+')² − 4 · '+(a<0?'('+m(a)+')':a)+' · '+(cc<0?'('+m(cc)+')':cc))+'.'};},
  function(){var art=r(0,2),a=1,b,cc;
@@ -206,22 +206,22 @@ var UEBEN=[
 /* ---------- Stufe 2 · FORMEL ---------- */
 var FORDERN=[
  function(){var a=pick([1,2,-1,-2,0.5]),xs=r(-5,5),b=-2*a*xs,cc=r(-9,9);
-  return {f:'Berechne die x-Koordinate des Scheitelpunkts von '+ALLG(a,b,cc)+'.',typ:'ein',l:xs,pruef:GL(xs),
+  return {fe:[-xs,-b/a],f:'Berechne die x-Koordinate des Scheitelpunkts von '+ALLG(a,b,cc)+'.',typ:'ein',l:xs,pruef:GL(xs),
           tipp:Fa(XF,'x<sub>S</sub>')+' = −b : (2a). Hier ist b = '+m(D(b))+' und a = '+m(D(a))+'.'};},
  function(){var a=pick([1,-1,2]),xs=r(-4,4),b=-2*a*xs,ys=r(-9,9),cc=ys+a*xs*xs;
-  return {f:'Berechne die y-Koordinate des Scheitelpunkts von '+ALLG(a,b,cc)+'.',typ:'ein',l:ys,pruef:GL(ys),
+  return {fe:[cc,cc+a*xs*xs,xs],f:'Berechne die y-Koordinate des Scheitelpunkts von '+ALLG(a,b,cc)+'.',typ:'ein',l:ys,pruef:GL(ys),
           tipp:'Berechne zuerst '+Fa(XF,'x<sub>S</sub>')+' = −b : (2a) = '+m(xs)+'. Setze diesen Wert in die Gleichung ein, das ergibt '+
                Fa(YF,'y<sub>S</sub>')+'. Oder mit der Formel '+NW('y<sub>S</sub> = c − b² : (4a)')+'.'};},
  function(){var p=r(-7,7),q=r(-7,7);while(q===p)q=r(-7,7);var b=-(p+q),cc=p*q,g=Math.max(p,q);
-  return {f:'Löse '+GLG(1,b,cc)+' mit der Mitternachtsformel. Gib die größere Lösung an.',typ:'ein',l:g,pruef:GL(g),
+  return {fe:[Math.min(p,q),-Math.min(p,q),-g],f:'Löse '+GLG(1,b,cc)+' mit der Mitternachtsformel. Gib die größere Lösung an.',typ:'ein',l:g,pruef:GL(g),
           tipp:'a = 1, b = '+m(b)+', c = '+m(cc)+'. Zuerst D = b² − 4ac = '+((b*b)-4*cc)+'. Dann '+
                NW('x<sub>1,2</sub> = (−b ± √D) : 2')+'.'};},
  function(){var k=pick([1,2,3,4,5]),x=r(2,9),rr=k*x*x;
-  return {f:'Löse '+NW((k===1?'':k)+'x² = '+rr)+'. Gib die positive Lösung an.',typ:'ein',l:x,pruef:GL(x),
+  return {fe:[rr/k,rr/k/2],f:'Löse '+NW((k===1?'':k)+'x² = '+rr)+'. Gib die positive Lösung an.',typ:'ein',l:x,pruef:GL(x),
           tipp:'Ohne x-Glied geht es schneller als mit der Formel: '+(k===1?'':'erst durch '+k+' teilen, dann ')+
                'die Wurzel ziehen. Es gibt zwei Lösungen, ± …'};},
  function(){var a=pick([1,1,2,-1,3]),x=r(-9,9);while(x===0)x=r(-9,9);var b=-a*x;
-  return {f:'Löse '+GLG(a,b,0)+'. Eine Lösung ist 0. Gib die andere an.',typ:'ein',l:x,pruef:GL(x),
+  return {fe:[b,-x],f:'Löse '+GLG(a,b,0)+'. Eine Lösung ist 0. Gib die andere an.',typ:'ein',l:x,pruef:GL(x),
           tipp:'Ohne Zahlglied klammerst du x aus: '+NW((a===1?'':a===-1?'−':a)+'x · (x'+(x<0?' + '+(-x):' − '+x)+') = 0')+
                '. Ein Produkt ist 0, wenn ein Faktor 0 ist.'};},
  function(){var art=r(0,2),mm,t;
@@ -252,8 +252,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -390,7 +412,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

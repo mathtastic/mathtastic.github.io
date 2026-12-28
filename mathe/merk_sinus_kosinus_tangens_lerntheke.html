@@ -203,11 +203,11 @@ var UEBEN=[
           tipp:'Nimm das Verhältnis, in dem die gegebene und die gesuchte Seite vorkommen: sin α = '+GK()+' : '+HP()+
                ', cos α = '+AK()+' : '+HP()+', tan α = '+GK()+' : '+AK()+'.'};},
  function(){var f=pick(['sin','cos','tan']),w=r(10,80),v=f==='sin'?Math.sin(RAD(w)):f==='cos'?Math.cos(RAD(w)):Math.tan(RAD(w)),z=R2(v);
-  return {f:'Berechne '+FN(f,w+'°')+' mit dem Taschenrechner.'+R2T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[f==='sin'?R2(Math.cos(RAD(w))):R2(Math.sin(RAD(w))),f==='tan'?R2(Math.cos(RAD(w))):R2(Math.tan(RAD(w)))],f:'Berechne '+FN(f,w+'°')+' mit dem Taschenrechner.'+R2T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Stell den Taschenrechner auf Grad (DEG). Tippe '+f+' '+w+' und runde das Ergebnis.'};},
  function(){var f=pick(['sin','cos','tan']),w=r(10,80),v=R2(f==='sin'?Math.sin(RAD(w)):f==='cos'?Math.cos(RAD(w)):Math.tan(RAD(w))),
       a=f==='sin'?Math.asin(v):f==='cos'?Math.acos(v):Math.atan(v),z=R1(GRD(a));
-  return {f:'Es ist '+NW(FN(f,'α')+' = '+D(v))+'. Wie groß ist der Winkel α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[f==='sin'?R1(GRD(Math.acos(v))):R1(GRD(Math.asin(v))),f==='tan'?R1(GRD(Math.acos(v))):R1(GRD(Math.atan(v)))],f:'Es ist '+NW(FN(f,'α')+' = '+D(v))+'. Wie groß ist der Winkel α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Vom Wert zum Winkel führt die Umkehrtaste: '+NW('α = '+INV(f)+'('+D(v)+')')+'.'};},
  function(){var w=r(20,70),k=r(0,2),z,f;
   if(k===0){var h=r(4,15);z=R2(h*Math.sin(RAD(w)));
@@ -219,12 +219,12 @@ var UEBEN=[
   else{var a=r(3,12);z=R2(a*Math.tan(RAD(w)));
    f={f:'In einem rechtwinkligen Dreieck ist α = '+w+'°, die '+AK()+' von α ist '+a+' cm lang. Wie lang ist die '+GK()+' in cm?'+R2T,
       tipp:NW(FN('tan',w+'°')+' = '+GK()+' : '+a+' cm')+'. Die gesuchte Seite steht oben: '+NW(GK()+' = '+a+' cm · '+FN('tan',w+'°'))+'.'};}
-  f.typ='ein';f.l=z;f.pruef=GL(z);return f;},
+  var q=k<2?h:a;f.fe=[k===0?R2(q*Math.cos(RAD(w))):R2(q*Math.sin(RAD(w))),k===2?R2(q/Math.tan(RAD(w))):R2(q*Math.tan(RAD(w)))];f.typ='ein';f.l=z;f.pruef=GL(z);return f;},
  function(){var a=R1(r(150,850)/10),z=R1(90-a);
-  return {f:'Ein rechtwinkliges Dreieck hat einen spitzen Winkel von '+D(a)+'°. Wie groß ist der andere spitze Winkel in Grad?',
+  return {fe:[180-a,a],f:'Ein rechtwinkliges Dreieck hat einen spitzen Winkel von '+D(a)+'°. Wie groß ist der andere spitze Winkel in Grad?',
           typ:'ein',l:z,pruef:GL(z),tipp:'Die beiden spitzen Winkel ergeben zusammen 90°, denn mit dem rechten Winkel sind es 180°.'};},
  function(){var g=r(2,12),a=r(2,12);while(a===g)a=r(2,12);var z=R1(GRD(Math.atan(g/a)));
-  return {f:'Die '+GK()+' von α ist '+g+' cm lang, die '+AK()+' '+a+' cm. Wie groß ist α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[R1(GRD(Math.atan(a/g))),R1(g/a)],f:'Die '+GK()+' von α ist '+g+' cm lang, die '+AK()+' '+a+' cm. Wie groß ist α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Gegenkathete und Ankathete gehören zum Tangens: '+NW(FN('tan','α')+' = '+g+' : '+a)+'. Dann '+NW('α = '+INV('tan')+'('+g+' : '+a+')')+'.'};}
 ];
 
@@ -240,31 +240,31 @@ var FORDERN=[
   else{var g=r(3,12);z=R2(g/Math.tan(RAD(w)));
    f={f:'In einem rechtwinkligen Dreieck ist α = '+w+'°, die '+GK()+' von α ist '+g+' cm lang. Wie lang ist die '+AK()+' in cm?'+R2T,
       tipp:NW(FN('tan',w+'°')+' = '+g+' cm : '+AK('b'))+'. Die gesuchte Seite steht unten: '+NW(AK('b')+' = '+g+' cm : '+FN('tan',w+'°'))+'.'};}
-  f.typ='ein';f.l=z;f.pruef=GL(z);return f;},
+  var q=k===0?a:g;f.fe=[k===0?R2(q*Math.cos(RAD(w))):k===1?R2(q*Math.sin(RAD(w))):R2(q*Math.tan(RAD(w))),k===0?R2(q/Math.sin(RAD(w))):R2(q/Math.cos(RAD(w)))];f.typ='ein';f.l=z;f.pruef=GL(z);return f;},
  function(){var h=r(6,15),s=r(2,h-1),sinus=r(0,1)===1,z=R1(GRD(sinus?Math.asin(s/h):Math.acos(s/h)));
-  return {f:'Die '+HP()+' ist '+h+' cm lang, die '+(sinus?GK():AK())+' von α '+s+' cm. Wie groß ist α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[R1(GRD(sinus?Math.acos(s/h):Math.asin(s/h))),R1(GRD(Math.atan(s/h)))],f:'Die '+HP()+' ist '+h+' cm lang, die '+(sinus?GK():AK())+' von α '+s+' cm. Wie groß ist α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
           tipp:(sinus?'Gegenkathete und Hypotenuse: Sinus. ':'Ankathete und Hypotenuse: Kosinus. ')+
                NW('α = '+INV(sinus?'sin':'cos')+'('+s+' : '+h+')')+'.'};},
  function(){var p=pick([5,6,8,10,12,15,18,20,25,30]),z=R1(GRD(Math.atan(p/100)));
-  return {f:'Ein Verkehrsschild zeigt '+p+' % Steigung. Wie groß ist der Steigungswinkel α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[p,R1(90-z)],f:'Ein Verkehrsschild zeigt '+p+' % Steigung. Wie groß ist der Steigungswinkel α in Grad?'+R1T,typ:'ein',l:z,pruef:GL(z),
           tipp:p+' % heißt: '+p+' m hoch auf 100 m waagrecht. Das ist '+GK()+' : '+AK()+', also '+NW(FN('tan','α')+' = '+p+' : 100')+'.'};},
  function(){var L=pick([4,5,6,7,8]),w=r(60,78),hoch=r(0,1)===1,z=R2(hoch?L*Math.sin(RAD(w)):L*Math.cos(RAD(w)));
-  return {f:'Eine '+L+' m lange Leiter lehnt an einer senkrechten Wand. Sie bildet mit dem Boden einen Winkel von '+w+'°. '+
+  return {fe:[R2(hoch?L*Math.cos(RAD(w)):L*Math.sin(RAD(w))),R2(L*Math.tan(RAD(w)))],f:'Eine '+L+' m lange Leiter lehnt an einer senkrechten Wand. Sie bildet mit dem Boden einen Winkel von '+w+'°. '+
             (hoch?'In welcher Höhe berührt sie die Wand?':'Wie weit steht ihr Fuß von der Wand entfernt?')+' Gib die Länge in m an.'+R2T,
           typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Leiter ist die '+HP()+'. Vom Winkel am Boden aus ist die Höhe an der Wand die '+GK()+', der Abstand am Boden die '+AK()+
                (hoch?'. Also Sinus.':'. Also Kosinus.')};},
  function(){var d=r(8,30),w=r(25,55),e=pick([150,155,160,165,170]),z=R2(d*Math.tan(RAD(w))+e/100);
-  return {f:'Du stehst '+d+' m von einem Baum entfernt und siehst seine Spitze unter einem Höhenwinkel von '+w+'°. Deine Augen sind '+
+  return {fe:[R2(d*Math.tan(RAD(w))),R2(d*Math.sin(RAD(w))+e/100),R2(d/Math.tan(RAD(w))+e/100)],f:'Du stehst '+d+' m von einem Baum entfernt und siehst seine Spitze unter einem Höhenwinkel von '+w+'°. Deine Augen sind '+
             D(e/100)+' m über dem Boden. Wie hoch ist der Baum in m?'+R2T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Das Dreieck beginnt in Augenhöhe: '+NW('x = '+d+' m · '+FN('tan',w+'°'))+'. Danach die Augenhöhe '+D(e/100)+' m dazuzählen.'};},
  function(){var s=r(5,14),w=r(40,75),z=R2(s*Math.sin(RAD(w)));
-  return {f:'Ein gleichschenkliges Dreieck hat zwei Schenkel von je '+s+' cm, jeder Basiswinkel ist '+w+'° groß. Wie lang ist die Höhe '+
+  return {fe:[R2(s*Math.cos(RAD(w))),R2(s*Math.tan(RAD(w)))],f:'Ein gleichschenkliges Dreieck hat zwei Schenkel von je '+s+' cm, jeder Basiswinkel ist '+w+'° groß. Wie lang ist die Höhe '+
             'auf die Basis in cm?'+R2T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Höhe zerlegt das Dreieck in zwei rechtwinklige Dreiecke. Der Schenkel ist die '+HP()+', die Höhe die '+GK()+
                ' des Basiswinkels: '+NW('h = '+s+' cm · '+FN('sin',w+'°'))+'.'};},
  function(){var w=r(2,20),z=R1(100*Math.tan(RAD(w)));
-  return {f:'Eine Straße steigt unter einem Winkel von '+w+'° an. Wie viel Prozent Steigung sind das?'+R1T,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[w,R1(Math.tan(RAD(w)))],f:'Eine Straße steigt unter einem Winkel von '+w+'° an. Wie viel Prozent Steigung sind das?'+R1T,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Steigung ist Höhe : waagrechte Strecke, also '+FN('tan',w+'°')+'. Als Prozentzahl mal 100.'};}
 ];
 
@@ -285,8 +285,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -423,7 +445,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

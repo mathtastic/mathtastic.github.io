@@ -176,7 +176,7 @@ var UEBEN=[
  function(){var g=r(1,9),z=r(1,9),h=r(0,9),t=r(1,9);
   while(h===z){h=r(0,9);} while(t===z||t===h){t=r(1,9);}
   var S=[['Zehntel',z],['Hundertstel',h],['Tausendstel',t]], k=r(0,2);
-  return {f:'Welche Ziffer steht an der <b>'+S[k][0]+'stelle</b>?',
+  return {fe:[g,S[(k+1)%3][1],S[(k+2)%3][1]],f:'Welche Ziffer steht an der <b>'+S[k][0]+'stelle</b>?',
           t:g+','+z+''+h+''+t,typ:'ein',
           pruef:function(v){return v===S[k][1];},
           tipp:'Nach dem Komma kommen der Reihe nach Zehntel, Hundertstel, Tausendstel.'};},
@@ -197,12 +197,12 @@ var UEBEN=[
  function(){var P=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],
                    [3,20],[7,20],[9,20],[3,25],[7,25],[7,50],[9,50]], p=P[r(0,P.length-1)];
   var z=p[0],n=p[1],Z=[10,100,1000].filter(function(x){return x%n===0;})[0];
-  return {f:'Schreib den Bruch als <b>Dezimalzahl</b>.',t:B(z,n)+' =',typ:'ein',
+  return {fe:[+(z+'.'+n),n/z,z/10,z/100],f:'Schreib den Bruch als <b>Dezimalzahl</b>.',t:B(z,n)+' =',typ:'ein',
           pruef:function(v){return nah(v,z/n);},
           tipp:'Erweitere mit '+(Z/n)+': '+B(z,n)+' = '+B(z*Z/n,Z)+'.'};},
  function(){var X=r(1000,9999),hu=r(0,1)===1,E=hu?Math.round(X/10)/100:Math.round(X/100)/10;
   while(X%10===0){X=r(1000,9999);E=hu?Math.round(X/10)/100:Math.round(X/100)/10;}
-  return {f:'Runde auf <b>'+(hu?'Hundertstel':'Zehntel')+'</b>.',
+  return {fe:[X/1000,hu?Math.round(X/100)/10:Math.round(X/10)/100],f:'Runde auf <b>'+(hu?'Hundertstel':'Zehntel')+'</b>.',
           t:D(X/1000,3)+' &asymp;',typ:'ein',
           pruef:function(v){return nah(v,E);},
           tipp:'Schau auf die Ziffer <b>rechts neben</b> der '+(hu?'Hundertstel':'Zehntel')+
@@ -220,7 +220,7 @@ var UEBEN=[
               [3,20],[1,25],[2,25],[1,50]], q=P[r(0,P.length-1)];
     p=q[0]*100/q[1];t=B(q[0],q[1])+' = &#9633; %';e=p;f='Schreib als <b>Prozent</b>.';
     tp='Erweitere auf Hundertstel: '+B(q[0],q[1])+' = '+B(p,100)+'.';}
-  return {f:f,t:t,typ:'ein',pruef:function(v){return nah(v,e);},tipp:tp};}
+  return {fe:[e*10,e/10],f:f,t:t,typ:'ein',pruef:function(v){return nah(v,e);},tipp:tp};}
 ];
 
 /* ---------- Stufe 2 · PERIODE ---------- */
@@ -273,13 +273,13 @@ var FORDERN=[
  function(){var Z;
   do{Z=r(2,98);}while(ggt(Z,100)===1||Z%10===0&&r(0,2)>0);
   var g=ggt(Z,100);
-  return {f:'Schreib als Bruch und <b>k&uuml;rze vollst&auml;ndig</b>.',
+  return {fe:[[Z,100]],f:'Schreib als Bruch und <b>k&uuml;rze vollst&auml;ndig</b>.',
           t:DK(Z/100)+' =',typ:'bruch',
           pruef:function(z,n){return n>0 && z*100===Z*n && ggt(z,n)===1;},
           tipp:'Schreib die Zahl als Hundertstel: '+B(Z,100)+'. Dann k&uuml;rze, bis es '+
                'nicht mehr geht.'};},
  function(){var P=[125,25,75,375,5,625,15,45], T=P[r(0,P.length-1)], p=T/10;
-  return {f:'Schreib als <b>Dezimalzahl</b>.',t:DK(p)+' % =',typ:'ein',
+  return {fe:[T/10,T/100,T/10000],f:'Schreib als <b>Dezimalzahl</b>.',t:DK(p)+' % =',typ:'ein',
           pruef:function(v){return nah(v,T/1000);},
           tipp:DK(p)+' % sind '+DK(p)+' Hundertstel. Das sind '+T+' Tausendstel.'};}
 ];
@@ -301,8 +301,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -439,7 +461,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

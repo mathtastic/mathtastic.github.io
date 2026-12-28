@@ -167,17 +167,17 @@ function KL(x){return x<0?'('+m(x)+')':''+x;}
 /* ---------- Stufe 1 · VARIABLE ---------- */
 var UEBEN=[
  function(){var a=r(2,9),b=r(1,20),c=r(2,9);
-  return {f:'Berechne den <b>Termwert</b> von '+F('T(x) = '+a+' · x + '+b)+' f&uuml;r '+F('x = '+c)+'.',
+  return {fe:[a*(c+b),a+c+b,10*a+c+b],f:'Berechne den <b>Termwert</b> von '+F('T(x) = '+a+' · x + '+b)+' f&uuml;r '+F('x = '+c)+'.',
           typ:'ein',pruef:function(v){return v===a*c+b;},
           tipp:'Setze '+c+' f&uuml;r x ein: '+F(a+' · '+c+' + '+b)+'. Punkt vor Strich!'};},
  function(){var a=r(2,6),b=r(5,30),c=-r(1,6);
-  return {f:'Die Grundmenge ist '+F('G = ℤ')+'. Berechne den Termwert von '+F('T(x) = '+b+' + '+a+' · x')+
+  return {fe:[(b+a)*c,b-a*c,b+a+c],f:'Die Grundmenge ist '+F('G = ℤ')+'. Berechne den Termwert von '+F('T(x) = '+b+' + '+a+' · x')+
             ' f&uuml;r '+F('x = '+m(c))+'.',
           typ:'ein',pruef:function(v){return v===b+a*c;},
           tipp:'Setze die negative Zahl in Klammern ein: '+F(b+' + '+a+' · '+KL(c))+'. Rechne zuerst '+
                F(a+' · '+KL(c)+' = '+m(a*c))+'.'};},
  function(){var n=r(4,15);
-  return {f:'Ein Zug hat eine Lok (30&nbsp;m) und Waggons (je 25&nbsp;m). Seine L&auml;nge beschreibt der Term '+
+  return {fe:[55*n,25*n,55+n],f:'Ein Zug hat eine Lok (30&nbsp;m) und Waggons (je 25&nbsp;m). Seine L&auml;nge beschreibt der Term '+
             F('30 + 25 · x')+'. Wie viele Meter ist der Zug mit '+n+' Waggons lang?',
           typ:'ein',pruef:function(v){return v===30+25*n;},
           tipp:'Setze '+n+' f&uuml;r x ein: '+F('30 + 25 · '+n)+'. Erst mal, dann plus.'};},
@@ -197,19 +197,19 @@ var UEBEN=[
           tipp:'Probier eine andere Zahl als '+x0+', zum Beispiel '+(x0+1)+': '+F(a+' · '+(x0+1)+' + '+b+
                ' = '+(a*(x0+1)+b))+', aber '+F((x0+1)+' + '+c+' = '+(x0+1+c))+'.'};},
  function(){var x=r(2,12),f=r(2,9),k=r(1,20),e=x*f+k;
-  return {f:'Ich denke mir eine Zahl. Ich multipliziere sie mit '+f+' und addiere '+k+'. Heraus kommt '+e+
+  return {fe:[(e+k)/f,e-k-f,(e-f)/k,e/f-k],f:'Ich denke mir eine Zahl. Ich multipliziere sie mit '+f+' und addiere '+k+'. Heraus kommt '+e+
             '. Welche Zahl habe ich mir gedacht?',
           typ:'ein',pruef:function(v){return v===x;},
           tipp:'Rechne r&uuml;ckw&auml;rts, in umgekehrter Reihenfolge: zuerst '+F(e+' − '+k)+', dann geteilt '+
                'durch '+f+'.'};},
  function(){var x=r(2,12),a=r(2,8),b=r(1,25),c=a*x+b;
-  return {f:'L&ouml;se die <b>Gleichung</b> '+F(c+' = '+b+' + '+a+' · x')+' in '+F('G = ℕ')+'. Gib x an.',
+  return {fe:[(c+b)/a,c-b-a,(c-a)/b,c/a-b],f:'L&ouml;se die <b>Gleichung</b> '+F(c+' = '+b+' + '+a+' · x')+' in '+F('G = ℕ')+'. Gib x an.',
           typ:'ein',pruef:function(v){return v===x;},
           tipp:'Rechne r&uuml;ckw&auml;rts: '+F(c+' − '+b+' = '+(c-b))+', dann '+F((c-b)+' : '+a)+
                '. Mach danach die Probe.'};},
  function(){var D=pick([['Ball','die Pumpe','Pumpe'],['Rucksack','das M&auml;ppchen','M&auml;ppchen'],
                         ['Buch','das Heft','Heft']]),p=r(3,20),d=r(5,25),s=2*p+d;
-  return {f:D[0]+' und '+D[2]+' kosten zusammen '+s+'&nbsp;&euro;. Der '+D[0]+' kostet '+d+'&nbsp;&euro; mehr als '+
+  return {fe:[s-d,(s+d)/2,s/2,d],f:D[0]+' und '+D[2]+' kosten zusammen '+s+'&nbsp;&euro;. Der '+D[0]+' kostet '+d+'&nbsp;&euro; mehr als '+
             D[1]+'. Wie viel Euro kostet '+D[1]+'?',
           typ:'ein',pruef:function(v){return v===p;},
           tipp:'Streifenskizze: '+D[2]+' x, '+D[0]+' x und '+d+' &euro;. Nimm das feste St&uuml;ck weg: '+
@@ -220,12 +220,12 @@ var UEBEN=[
 var FORDERN=[
  function(){var a=r(2,15),b=r(-10,10),plus=r(0,1),sol=plus?b-a:b+a;
   var gl=plus?'x + '+a+' = '+m(b):'x − '+a+' = '+m(b);
-  return {f:'L&ouml;se die Gleichung '+F(gl)+' in '+F('G = ℤ')+' mit einer <b>&Auml;quivalenzumformung</b>. Gib x an.',
+  return {fe:[plus?b+a:b-a,-sol],f:'L&ouml;se die Gleichung '+F(gl)+' in '+F('G = ℤ')+' mit einer <b>&Auml;quivalenzumformung</b>. Gib x an.',
           typ:'ein',pruef:function(v){return v===sol;},
           tipp:'Was steht bei x dabei? Rechne auf beiden Seiten die Umkehraufgabe: '+
                F(plus?'| − '+a:'| + '+a)+'.'};},
  function(){var a=pick([2,4,5]),b;do{b=r(3,40);}while(b%a===0);
-  return {f:'L&ouml;se die Gleichung '+F(a+' · x = '+b)+' in '+F('G = ℚ')+'. Gib x an.',
+  return {fe:[a/b,b-a,b*a],f:'L&ouml;se die Gleichung '+F(a+' · x = '+b)+' in '+F('G = ℚ')+'. Gib x an.',
           typ:'ein',br:true,pruef:function(v){return nah(v,b/a);},
           tipp:'Dividiere beide Seiten durch '+a+': '+F('| : '+a)+'. Das Ergebnis ist keine ganze Zahl.'};},
  function(){var a=r(3,9),null_=r(0,2)===0,b=null_?a:r(1,a-1),x=b-a,G=pick(['ℕ','ℤ']),opt,richtig;
@@ -249,13 +249,13 @@ var FORDERN=[
             'passiert der <b>erste</b> Fehler? Tippe 1, 2 oder 3.',
           typ:'ein',zeilen:zl,pruef:function(v){return v===ok;},tipp:tp};},
  function(){var c=r(4,15),d=r(2,9),s=4*c+d;
-  return {f:'Ben, Ella und Kim haben zusammen '+s+'&nbsp;&euro;. Ella hat '+d+'&nbsp;&euro; mehr als Ben, Kim hat '+
+  return {fe:[(s-d)/3,s/4,s/3,(s+d)/4,d],f:'Ben, Ella und Kim haben zusammen '+s+'&nbsp;&euro;. Ella hat '+d+'&nbsp;&euro; mehr als Ben, Kim hat '+
             'doppelt so viel wie Ben. Wie viel Euro hat Ben?',
           typ:'ein',pruef:function(v){return v===c;},
           tipp:'Streifenskizze: Ben x, Ella x und '+d+' &euro;, Kim x und x. Das sind vier Streifen x und '+d+
                ' &euro;. Nimm die '+d+' &euro; weg und teile durch 4.'};},
  function(){var n=r(5,30),L=30+25*n;
-  return {f:'Ein Zug aus einer Lok (30&nbsp;m) und Waggons (je 25&nbsp;m) ist '+zt(L)+'&nbsp;m lang. L&ouml;se die '+
+  return {fe:[L/25,(L+30)/25,L/55,(L-25)/30],f:'Ein Zug aus einer Lok (30&nbsp;m) und Waggons (je 25&nbsp;m) ist '+zt(L)+'&nbsp;m lang. L&ouml;se die '+
             'Gleichung '+F('30 + 25 · x = '+L)+' in '+F('G = ℕ')+': Wie viele Waggons hat der Zug?',
           typ:'ein',pruef:function(v){return v===n;},
           tipp:'Rechne r&uuml;ckw&auml;rts: zuerst '+F('| − 30')+', dann '+F('| : 25')+'.'};}
@@ -278,8 +278,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -428,7 +450,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

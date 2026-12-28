@@ -175,33 +175,33 @@ function STREIFEN(n,k){
 /* ---------- Stufe 1 · ANTEIL ---------- */
 var UEBEN=[
  function(){var n=[3,4,5,6,8][r(0,4)], k=r(1,n-1);
-  return {f:'Welcher Bruch des Streifens ist <b>gefärbt</b>?',
+  return {fe:[[n-k,n],[k,n-k]],f:'Welcher Bruch des Streifens ist <b>gefärbt</b>?',
           t:STREIFEN(n,k),typ:'bruch',
           pruef:function(a,b){return a*n===k*b;},
           tipp:'Unten steht die Zahl ALLER Teile ('+n+'), oben die Zahl der gefärbten ('+k+').'};},
  function(){var n=[3,4,5,8,10][r(0,4)], z=r(1,n-1); while(ggt(z,n)>1){z=r(1,n-1);}
   var e=r(2,9), g=n*e;
-  return {f:'Berechne den <b>Bruchteil</b>.',
+  return {fe:[g/z,e+z,g-z],f:'Berechne den <b>Bruchteil</b>.',
           t:B(z,n)+' von '+g+' €  =  ? €',typ:'ein',
           pruef:function(v){return v===e*z;},
           tipp:'Erst durch den Nenner: '+g+' € : '+n+' = '+e+' €. Dann mal den Zähler.'};},
  function(){var z=[2,3,4][r(0,2)], n=z+r(1,4); while(ggt(z,n)>1){n++;}
   var e=r(3,12), t=z*e;
-  return {f:'<b>Das Ganze bestimmen.</b> '+B(z,n)+' der Strecke sind '+t+' km. '+
+  return {fe:[t*z/n,e,t*n,t*z],f:'<b>Das Ganze bestimmen.</b> '+B(z,n)+' der Strecke sind '+t+' km. '+
             'Wie lang ist die <b>ganze</b> Strecke?',
           typ:'ein',
           pruef:function(v){return v===e*n;},
           tipp:'Rückwärts: erst durch den Zähler ('+t+' km : '+z+' = '+e+' km), '+
                'dann mal den Nenner.'};},
  function(){var n=[2,3,4,5][r(0,3)], z=r(1,n-1), k=r(2,6); while(ggt(z,n)>1){z=r(1,n-1);}
-  return {f:'<b>Erweitere</b> auf den Nenner '+(n*k)+'.',
+  return {fe:[[z,n*k],[z+k,n*k]],f:'<b>Erweitere</b> auf den Nenner '+(n*k)+'.',
           t:B(z,n)+'  =  ?',typ:'bruch',
           pruef:function(a,b){return b===n*k && a===z*k;},
           tipp:'Der Nenner wird mit '+k+' multipliziert ('+n+' · '+k+' = '+(n*k)+'). '+
                'Den Zähler nimmst du mit derselben Zahl mal.'};},
  function(){var paare=[[2,3],[3,4],[2,5],[3,5],[5,6],[3,8],[4,9],[5,7]];
   var p=paare[r(0,paare.length-1)], k=r(3,8), z=p[0]*k, n=p[1]*k;
-  return {f:'<b>Kürze vollständig</b>, also so lange, bis es nicht mehr geht.',
+  return {fe:[[z,n]],f:'<b>Kürze vollständig</b>, also so lange, bis es nicht mehr geht.',
           t:B(z,n)+'  =  ?',typ:'bruch',
           pruef:function(a,b){return a*n===z*b && ggt(a,b)===1;},
           tipp:'Suche eine Zahl, durch die Zähler UND Nenner teilbar sind. '+
@@ -213,13 +213,13 @@ var UEBEN=[
   if(r(0,1)===1){
     while(ggt(z,n)>1){z=r(1,n-1);}
     var a=g*n+z;
-    return {f:'Schreibe als <b>gemischte Zahl</b>.',
+    return {fe:[[z,g,n]],f:'Schreibe als <b>gemischte Zahl</b>.',
             t:B(a,n)+'  =  ?',typ:'gemischt',
             pruef:function(G,Z,N){return G===g && Z<N && Z*n===z*N;},
             tipp:'Teile '+a+' durch '+n+' mit Rest. Das Ergebnis sind die Ganzen, '+
                  'der Rest wird der Z&auml;hler. Der Nenner bleibt '+n+'.'};
   }
-  return {f:'Schreibe als <b>unechten Bruch</b>.',
+  return {fe:[[g*z+n,n],[g+z,n],[g*n,n]],f:'Schreibe als <b>unechten Bruch</b>.',
           t:G(g,z,n)+'  =  ?',typ:'bruch',
           pruef:function(a,b){return b===n && a===g*n+z;},
           tipp:'Die Ganzen mal den Nenner, dann den Zähler dazu: '+g+' · '+n+' + '+z+'. '+
@@ -230,7 +230,7 @@ var UEBEN=[
 var FORDERN=[
  function(){var n=[3,4,5,6][r(0,3)], z=r(1,n-1), k=r(2,5);
   while(ggt(z,n)>1){z=r(1,n-1);}
-  return {f:'<b>Umkehraufgabe.</b> Welche Zahl gehört in das Kästchen?',
+  return {fe:[z,z+k,z+n*k-n],f:'<b>Umkehraufgabe.</b> Welche Zahl gehört in das Kästchen?',
           t:B('□',n*k)+'  =  '+B(z,n),typ:'ein',
           pruef:function(v){return v===z*k;},
           tipp:'Von '+n+' auf '+(n*k)+' wurde mit '+k+' erweitert. '+
@@ -297,8 +297,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -444,7 +466,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

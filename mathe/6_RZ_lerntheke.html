@@ -252,7 +252,7 @@ var ENTDECKEN=[
                'die Beträge Stelle für Stelle von links.'};},
  /* 57 runden: Betrag runden, das Vorzeichen bleibt */
  function(){var h=r(101,999);if(h%10===0){h+=3;}var t=Math.floor((h+5)/10),x=-h/100,e=-t/10;
-  return {f:'Runde auf Zehntel.',t:Dn(x),typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+  return {fe:[-e,x],f:'Runde auf Zehntel.',t:Dn(x),typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
           tipp:'Schau auf die Hundertstelziffer. Ist sie 5 oder größer, rundest du den Betrag auf. '+
                'Das Vorzeichen bleibt davor.'};},
  /* 58 addieren und subtrahieren */
@@ -262,28 +262,28 @@ var ENTDECKEN=[
        'Das Ergebnis bekommt das Vorzeichen der Zahl mit dem größeren Betrag.';}
   else{a=r(11,59)/10;b=-r(11,59)/10;x=a-b;t=Dn(a)+' &minus; '+K(b);
     tp='Eine negative Zahl subtrahieren heißt, ihre Gegenzahl addieren, also '+Dn(a)+' + '+Dn(-b)+'.';}
-  return {f:'Berechne.',t:t,typ:'ein',l:Dn(x),pruef:function(v){return eq(v,x);},tipp:tp};},
+  return {fe:[-x,art?a-b:a+b],f:'Berechne.',t:t,typ:'ein',l:Dn(x),pruef:function(v){return eq(v,x);},tipp:tp};},
  /* 59 multiplizieren und dividieren, mindestens eine Zahl negativ */
  function(){var art=r(0,1),d=r(2,9),q=r(2,9),s1=sg(),s2=sg(),t,e;
   if(s1>0&&s2>0){s1=-1;}
   if(art){t=Dn(s1*q/10)+' &middot; '+K(s2*d);e=s1*s2*q*d/10;}
   else{t=Dn(s1*d*q/10)+' : '+K(s2*d);e=s1*s2*q/10;}
-  return {f:'Berechne.',t:t,typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
+  return {fe:[-e,e*10,e/10],f:'Berechne.',t:t,typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
           tipp:'Bestimme zuerst das Vorzeichen. Gleiche Vorzeichen ergeben Plus, verschiedene '+
                'Vorzeichen ergeben Minus. Rechne dann mit den Beträgen.'};},
  /* 60 Rechenregeln: Punkt vor Strich */
  function(){var a=r(5,60)/10,b=r(2,6),c=pick([0.5,1.5,2,2.5,3,4]),e=a+b*(-c);
-  return {f:'Berechne.',t:Dn(a)+' + '+b+' &middot; '+K(-c),typ:'ein',l:Dn(e),
+  return {fe:[(a+b)*-c,a+b*c,a-b-c],f:'Berechne.',t:Dn(a)+' + '+b+' &middot; '+K(-c),typ:'ein',l:Dn(e),
           pruef:function(v){return eq(v,e);},
           tipp:'Punkt vor Strich gilt auch mit negativen Zahlen. Rechne zuerst '+b+' &middot; '+K(-c)+
                ' und addiere dann '+Dn(a)+'.'};},
  /* 61/62 Änderung oder Verschiebung */
  function(){if(r(0,1)){var alt=-r(1,15)/10,neu=r(1,25)/10,d=neu-alt;
-    return {f:'Der Pegelstand steigt von '+Dn(alt)+'&nbsp;m auf '+Dn(neu)+'&nbsp;m. <b>Um wie viel '+
+    return {fe:[neu+alt,alt-neu,-alt-neu],f:'Der Pegelstand steigt von '+Dn(alt)+'&nbsp;m auf '+Dn(neu)+'&nbsp;m. <b>Um wie viel '+
               'Meter ist er gestiegen?</b>',t:'',typ:'ein',l:Dn(d),pruef:function(v){return eq(v,d);},
             tipp:'Die Änderung ist neuer Wert minus alter Wert, also '+Dn(neu)+' &minus; '+K(alt)+'.'};}
   var x=pick([-3.5,-2.5,-1.5,-0.5,-4,-2]),y=r(-3,3),k=r(2,6),re=r(0,1),nx=re?x+k:x-k;
-  return {f:'Der Punkt '+P('P',x,y)+' wird um '+k+' nach '+(re?'rechts':'links')+' verschoben. '+
+  return {fe:[re?x-k:x+k,-nx,y+k,y-k],f:'Der Punkt '+P('P',x,y)+' wird um '+k+' nach '+(re?'rechts':'links')+' verschoben. '+
             '<b>Welche x-Koordinate hat der neue Punkt?</b>',t:'',typ:'ein',l:Dn(nx),
           pruef:function(v){return eq(v,nx);},
           tipp:'Beim Verschieben nach rechts oder links ändert sich nur die x-Koordinate. Nach rechts '+
@@ -295,7 +295,7 @@ var UEBEN=[
  /* 60 Klammer zuerst */
  function(){var inn=-pick([0.5,1,2,2.5,4,5]),q=sg()*r(2,9),c=inn*q;
   var a=-r(1,Math.max(1,Math.round(-inn*10)-1))/10,b=+(a-inn).toFixed(6);
-  return {f:'Berechne.',t:Dn(c)+' : ('+Dn(a)+' &minus; '+Dn(b)+')',typ:'ein',l:Dn(q),
+  return {fe:[-q,c/(a+b),c/a-b],f:'Berechne.',t:Dn(c)+' : ('+Dn(a)+' &minus; '+Dn(b)+')',typ:'ein',l:Dn(q),
           pruef:function(v){return eq(v,q);},
           tipp:'Rechne zuerst die Klammer aus. Dividiere dann '+Dn(c)+' durch das Ergebnis der '+
                'Klammer.'};},
@@ -310,18 +310,18 @@ var UEBEN=[
   else{var dd=sg()*r(1,9)*n/10;e=-dd*z/n;
     t=Dn(dd)+' &middot; ('+'&minus;'+B(z,n)+')';
     tp='Schreibe '+B(z,n)+' als Dezimalzahl und bestimme zuerst das Vorzeichen.';}
-  return {f:'Berechne. Gib das Ergebnis als Dezimalzahl an.',t:t,typ:'ein',l:Dn(e),
+  return {fe:[-e,e*10],f:'Berechne. Gib das Ergebnis als Dezimalzahl an.',t:t,typ:'ein',l:Dn(e),
           pruef:function(v){return eq(v,e);},tipp:tp};},
  /* 58 Zahlenmauer mit Summen */
  function(){var u=[0,0,0];for(var i=0;i<3;i++){while(u[i]===0){u[i]=r(-16,16)/4;}}
   var e=u[0]+2*u[1]+u[2];
-  return {f:'Jeder Stein ist die Summe der beiden Steine darunter. <b>Welche Zahl steht im '+
+  return {fe:[u[0]+u[1]+u[2],-e],f:'Jeder Stein ist die Summe der beiden Steine darunter. <b>Welche Zahl steht im '+
             'obersten Stein?</b>',t:MAUER(u[0],u[1],u[2]),typ:'ein',l:Dn(e),
           pruef:function(v){return eq(v,e);},
           tipp:'Fülle zuerst die mittlere Reihe aus. Achte bei jeder Summe auf die Vorzeichen.'};},
  /* 61 Höhenänderung */
  function(){var h=r(3,12),ab=h+r(1,8)+pick([0,0.5]),auf=r(1,6)+pick([0,0.5]),e=h-ab+auf;
-  return {f:'Ein Achterbahnwagen startet in '+h+'&nbsp;m Höhe. Er fährt '+Dn(ab)+'&nbsp;m hinab und '+
+  return {fe:[-e,h-ab-auf,h+ab+auf],f:'Ein Achterbahnwagen startet in '+h+'&nbsp;m Höhe. Er fährt '+Dn(ab)+'&nbsp;m hinab und '+
             'danach '+Dn(auf)+'&nbsp;m hinauf. <b>In welcher Höhe ist er jetzt?</b> Eine Höhe unter '+
             'dem Boden ist negativ.',t:'',typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
           tipp:'Beginne bei der Starthöhe. Subtrahiere, was der Wagen hinabfährt, und addiere, was er '+
@@ -330,13 +330,13 @@ var UEBEN=[
  function(){var u=-pick([0.5,1,1.5,2,2.5,3,3.5,4.5]),o=pick([0.5,1,2,2.5,3,4,5.5]),w=r(-3,3),
               e=o-u,quer=r(0,1);
   var t=quer?P('A',u,w)+'&ensp;und&ensp;'+P('B',o,w):P('A',w,u)+'&ensp;und&ensp;'+P('B',w,o);
-  return {f:'<b>Wie weit liegen die Punkte auseinander?</b> Gib die Entfernung in Einheiten an.',
+  return {fe:[Math.abs(o+u),-e],f:'<b>Wie weit liegen die Punkte auseinander?</b> Gib die Entfernung in Einheiten an.',
           t:t,typ:'ein',l:Dn(e),pruef:function(v){return eq(v,e);},
           tipp:'Beide Punkte haben dieselbe '+(quer?'y':'x')+'-Koordinate. Ziehe die kleinere '+
                (quer?'x':'y')+'-Koordinate von der größeren ab.'};},
  /* 57 Betrag, Produkt, runden */
  function(){var a=r(11,49);if(a%10===0){a+=1;}var c=r(2,9),p=a*c,e=-Math.floor((p+5)/10)/10;
-  return {f:'Berechne und runde auf Zehntel.',t:'|'+Dn(-a/10)+'| &middot; '+K(-c/10),typ:'ein',
+  return {fe:[-e],f:'Berechne und runde auf Zehntel.',t:'|'+Dn(-a/10)+'| &middot; '+K(-c/10),typ:'ein',
           l:Dn(e),pruef:function(v){return eq(v,e);},
           tipp:'Der Betrag ist nie negativ. Multipliziere, runde dann den Betrag des Ergebnisses und '+
                'setze das Vorzeichen davor.'};}
@@ -367,7 +367,7 @@ var FORDERN=[
  /* Automat rückwärts */
  function(){var m=pick([-2,-3,-4,2,3]),s=pick([-2.5,-1.5,-1,1,1.5,2,3.5]),x=r(-8,8)/2;
   if(x===0){x=1.5;}var out=x*m+s;
-  return {f:'Ein Zahlenautomat multipliziert mit '+K(m)+' und '+(s<0?'subtrahiert dann '+Dn(-s):
+  return {fe:[(out+s)/m,out*m+s,out/m-s,-x],f:'Ein Zahlenautomat multipliziert mit '+K(m)+' und '+(s<0?'subtrahiert dann '+Dn(-s):
             'addiert dann '+Dn(s))+'. Heraus kommt '+Dn(out)+'. <b>Welche Zahl wurde eingegeben?</b>',
           t:'',typ:'ein',l:Dn(x),pruef:function(v){return eq(v,x);},
           tipp:'Rechne rückwärts und mache den letzten Schritt zuerst rückgängig. Aus „plus“ wird '+
@@ -393,18 +393,18 @@ var FORDERN=[
           opt:['richtig','falsch'],richtig:b[1],l:b[1],tipp:b[2]};},
  /* Umkehraufgabe: Welche Zahl fehlt? */
  function(){if(r(0,1)){var f2=pick([-0.5,-0.2,-4,-5,-2.5]),x=r(-9,9);if(x===0){x=3;}var p=x*f2;
-    return {f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; &middot; '+K(f2)+' = '+Dn(p),typ:'ein',l:Dn(x),
+    return {fe:[-x,p*f2,f2/p],f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; &middot; '+K(f2)+' = '+Dn(p),typ:'ein',l:Dn(x),
             pruef:function(v){return eq(v,x);},
             tipp:'Rechne rückwärts. Dividiere '+Dn(p)+' durch '+K(f2)+' und bestimme zuerst das '+
                  'Vorzeichen.'};}
   var d=pick([-4,-5,-8,-2]),q=sg()*r(2,9)/10,y=q*d;
-  return {f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; : '+K(d)+' = '+Dn(q),typ:'ein',l:Dn(y),
+  return {fe:[-y,q/d,d/q],f:'<b>Welche Zahl fehlt?</b>',t:'&#9633; : '+K(d)+' = '+Dn(q),typ:'ein',l:Dn(y),
           pruef:function(v){return eq(v,y);},
           tipp:'Rechne rückwärts. Multipliziere '+Dn(q)+' mit '+K(d)+' und bestimme zuerst das '+
                'Vorzeichen.'};},
  /* 62 Startpunkt aus Bewegungen, rückwärts */
  function(){var xs=r(-8,8)/2,ys=r(-6,6)/2,dx=sg()*r(1,5),dy=sg()*r(1,5),xe=xs+dx,ye=ys+dy;
-  return {f:'Eine Drohne fliegt '+Math.abs(dx)+' Einheiten nach '+(dx>0?'rechts':'links')+' und dann '+
+  return {fe:[xe+dx,ye,ys],f:'Eine Drohne fliegt '+Math.abs(dx)+' Einheiten nach '+(dx>0?'rechts':'links')+' und dann '+
             Math.abs(dy)+' Einheiten nach '+(dy>0?'oben':'unten')+'. Sie landet in '+P('L',xe,ye)+
             '. <b>Welche x-Koordinate hat ihr Startpunkt?</b>',t:'',typ:'ein',l:Dn(xs),
           pruef:function(v){return eq(v,xs);},
@@ -431,8 +431,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -569,7 +591,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

@@ -170,14 +170,14 @@ var UEBEN=[
   do{n=r(5,12);a=r(1,n-2);b=r(1,n-a-1);}
   while(ggt(a,n)>1||ggt(b,n)>1||(!plus&&ggt(a+b,n)>1));
   var t=plus?B(a,n)+' + '+B(b,n):B(a+b,n)+' &minus; '+B(b,n), e=plus?a+b:a;
-  return {f:'Gleiche Nenner: <b>Der Nenner bleibt</b>.',t:t,typ:'bruch',
+  return {fe:[[e,2*n]],f:'Gleiche Nenner: <b>Der Nenner bleibt</b>.',t:t,typ:'bruch',
           pruef:function(z,m){return m>0 && z*n===e*m;},
           tipp:'Rechne nur mit den Z&auml;hlern. Der Nenner bleibt '+n+'.'};},
  function(){var P=[[2,3],[3,4],[2,5],[3,5],[4,6],[4,5],[6,8],[3,8]], p=P[r(0,P.length-1)];
   var b=p[0],d=p[1],a=r(1,b-1),c=r(1,d-1);
   while(ggt(a,b)>1){a=r(1,b-1);} while(ggt(c,d)>1){c=r(1,d-1);}
   var Z=a*d+c*b, N=b*d;
-  return {f:'Verschiedene Nenner: Mache die Br&uuml;che erst <b>gleichnamig</b>.',
+  return {fe:[[a+c,b+d],[a+c,b*d]],f:'Verschiedene Nenner: Mache die Br&uuml;che erst <b>gleichnamig</b>.',
           t:B(a,b)+' + '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m;},
           tipp:'Such einen gemeinsamen Nenner: eine Zahl, in der '+b+' und '+d+
@@ -185,7 +185,7 @@ var UEBEN=[
  function(){var g1=r(1,4),g2=r(1,4),n,a,b;
   do{n=r(4,9);a=r(1,n-2);b=r(1,n-a-1);}while(ggt(a,n)>1||ggt(b,n)>1);
   var s=a+b;
-  return {f:'<b>Gemischte Zahlen</b> addieren. Schreib das Ergebnis als gemischte Zahl.',
+  return {fe:[[g1+g2,s,2*n]],f:'<b>Gemischte Zahlen</b> addieren. Schreib das Ergebnis als gemischte Zahl.',
           t:G(g1,a,n)+' + '+G(g2,b,n),typ:'gemischt',
           pruef:function(G2,z,m){return G2===g1+g2 && z>0 && z<m && z*n===s*m;},
           tipp:'Weg 1: Ganze plus Ganze ('+g1+' + '+g2+'), Bruch plus Bruch.'};},
@@ -193,7 +193,7 @@ var UEBEN=[
   do{a=r(1,5);b=r(2,8);c=r(1,5);d=r(2,8);}
   while(a>=b||c>=d||ggt(a,b)>1||ggt(c,d)>1||ggt(a*c,b*d)===1);
   var Z=a*c,N=b*d;
-  return {f:'<b>Bruch mal Bruch.</b> K&uuml;rze das Ergebnis vollst&auml;ndig.',
+  return {fe:[[a*d,b*c],[a+c,b+d]],f:'<b>Bruch mal Bruch.</b> K&uuml;rze das Ergebnis vollst&auml;ndig.',
           t:B(a,b)+' &middot; '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m && ggt(z,m)===1;},
           tipp:'Z&auml;hler mal Z&auml;hler, Nenner mal Nenner, am besten '+
@@ -202,12 +202,12 @@ var UEBEN=[
   do{a=r(1,6);b=r(2,7);c=r(1,6);d=r(2,7);}
   while(a>=b||c>=d||ggt(a,b)>1||ggt(c,d)>1||a*d===b*c);
   var Z=a*d,N=b*c;
-  return {f:'Durch einen Bruch dividieren: <b>mal den Kehrwert</b>.',
+  return {fe:[[a*c,b*d],[b*c,a*d]],f:'Durch einen Bruch dividieren: <b>mal den Kehrwert</b>.',
           t:B(a,b)+' : '+B(c,d),typ:'bruch',
           pruef:function(z,m){return m>0 && z*N===Z*m;},
           tipp:'Der Kehrwert von '+B(c,d)+' ist '+B(d,c)+'. Dann multiplizieren.'};},
  function(){var n=r(3,9),a=r(1,n-1),k=r(2,5); while(ggt(a,n)>1){a=r(1,n-1);}
-  return {f:'Ein Bruch mal eine <b>ganze Zahl</b>.',
+  return {fe:[[a*k,n*k],[a+k,n],[a,n*k]],f:'Ein Bruch mal eine <b>ganze Zahl</b>.',
           t:B(a,n)+' &middot; '+k,typ:'bruch',
           pruef:function(z,m){return m>0 && z*n===a*k*m;},
           tipp:'Nur der Z&auml;hler wird multipliziert, der Nenner bleibt '+n+'.'};}
@@ -219,7 +219,7 @@ var FORDERN=[
   var q=p[0],d=p[1],x=r(1,q-1),c=r(1,d-1);
   while(ggt(x,q)>1){x=r(1,q-1);} while(ggt(c,d)>1){c=r(1,d-1);}
   var SZ=x*d+c*q, SN=q*d, g=ggt(SZ,SN); SZ/=g; SN/=g;
-  return {f:'<b>Umkehraufgabe.</b> Welcher Bruch geh&ouml;rt in das K&auml;stchen?',
+  return {fe:[[SZ*d+c*SN,SN*d],[Math.abs(SZ-c),Math.abs(SN-d)]],f:'<b>Umkehraufgabe.</b> Welcher Bruch geh&ouml;rt in das K&auml;stchen?',
           t:'&#9633; + '+B(c,d)+'  =  '+B(SZ,SN),typ:'bruch',
           pruef:function(z,m){return m>0 && z*q===x*m;},
           tipp:'Rechne r&uuml;ckw&auml;rts: '+B(SZ,SN)+' &minus; '+B(c,d)+
@@ -258,7 +258,7 @@ var FORDERN=[
   do{n=r(3,8);g1=r(3,6);g2=r(1,g1-1);a=r(1,n-2);b=r(a+1,n-1);
      R=(g1*n+a)-(g2*n+b);}while(R<=n||R%n===0||ggt(a,n)>1||ggt(b,n)>1);
   var GG=Math.floor(R/n), RR=R%n;
-  return {f:'<b>Gemischte Zahlen</b> subtrahieren. Schreib das Ergebnis als '+
+  return {fe:[[g1-g2,b-a,n]],f:'<b>Gemischte Zahlen</b> subtrahieren. Schreib das Ergebnis als '+
             'gemischte Zahl.',
           t:G(g1,a,n)+' &minus; '+G(g2,b,n),typ:'gemischt',
           pruef:function(G2,z,m){return G2===GG && z>0 && z<m && z*n===RR*m;},
@@ -283,8 +283,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -430,7 +452,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

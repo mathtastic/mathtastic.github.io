@@ -170,20 +170,20 @@ var UEBEN=[
  function(){var n=r(4,6),mw=r(6,15),a,ok=false;
   while(!ok){a=[];for(var i=0;i<n-1;i++)a.push(r(2,25));var l=mw*n-SUM(a);ok=l>=1&&l<=30;if(ok)a.push(l);}
   a=mix(a);
-  return {f:'Berechne den Mittelwert.'+LISTE(a),typ:'ein',l:mw,pruef:GL(mw),
+  return {fe:[MED(a),SUM(a),(Math.max.apply(null,a)+Math.min.apply(null,a))/2,SUM(a)/(n-1)],f:'Berechne den Mittelwert.'+LISTE(a),typ:'ein',l:mw,pruef:GL(mw),
           tipp:'Addiere alle Werte und teile durch ihre Anzahl '+n+'.'};},
  function(){var n=pick([5,7]),a=[];while(a.length<n){var x=r(1,40);if(a.indexOf(x)<0)a.push(x);}var z=MED(a);
-  return {f:'Bestimme den Median.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
+  return {fe:[a[(n-1)/2],SUM(a)/n],f:'Bestimme den Median.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
           tipp:'Ordne die Werte zuerst der Größe nach. Der Median steht genau in der Mitte der Rangliste.'};},
  function(){var v=r(2,20),a=[v,v,v],w=[],nw=r(4,5);while(w.length<nw){var x=r(1,25);if(x!==v&&w.indexOf(x)<0)w.push(x);}
   if(r(0,1))w.push(w[0]);a=mix(a.concat(w));
-  return {f:'Bestimme den Modalwert.'+LISTE(a),typ:'ein',l:v,pruef:GL(v),
+  return {fe:[3,Math.max.apply(null,a),MED(a)],f:'Bestimme den Modalwert.'+LISTE(a),typ:'ein',l:v,pruef:GL(v),
           tipp:'Der Modalwert ist der Wert, der am häufigsten vorkommt.'};},
  function(){var n=r(6,8),a=[];for(var i=0;i<n;i++)a.push(r(2,60));var s=SORT(a),z=s[n-1]-s[0];
-  return {f:'Bestimme die Spannweite.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
+  return {fe:[Math.abs(a[n-1]-a[0]),s[n-1],s[n-1]+s[0],n],f:'Bestimme die Spannweite.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
           tipp:'Spannweite = größter Wert − kleinster Wert.'};},
  function(){var a=[];while(a.length<6){var x=r(1,30);if(a.indexOf(x)<0)a.push(x);}var z=MED(a);
-  return {f:'Bestimme den Median. Es sind sechs Werte.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
+  return {fe:[(a[2]+a[3])/2,SORT(a)[2],SORT(a)[3],SUM(a)/6],f:'Bestimme den Median. Es sind sechs Werte.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
           tipp:'Ordne zuerst. Bei einer geraden Anzahl gibt es zwei mittlere Werte, hier den 3. und den 4. Der Median liegt genau zwischen ihnen: '+
                'addieren und durch 2 teilen.'};},
  function(){var q=pick([['Alle nennen ihre Lieblingsfarbe. Welche Kenngröße kannst du bestimmen?','Modalwert'],
@@ -198,18 +198,18 @@ var UEBEN=[
 /* ---------- Stufe 2 · MEDIAN ---------- */
 var FORDERN=[
  function(){var n=pick([6,7,8]),a=[];for(var i=0;i<n;i++)a.push(r(10,40));var z=R1(SUM(a)/n);
-  return {f:'Berechne den Mittelwert. Runde auf eine Stelle nach dem Komma.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
+  return {fe:[MED(a),SUM(a)],f:'Berechne den Mittelwert. Runde auf eine Stelle nach dem Komma.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
           tipp:'Summe '+SUM(a)+', Anzahl '+n+'. Teile und runde.'};},
  function(){var mw=r(8,20),a=[];for(var i=0;i<4;i++)a.push(r(mw-6,mw+6));var l=5*mw-SUM(a);
   while(l<1||l>40){a=[];for(var i=0;i<4;i++)a.push(r(mw-6,mw+6));l=5*mw-SUM(a);}
-  return {f:'Fünf Werte haben den Mittelwert '+mw+'. Vier davon sind bekannt. Wie heißt der fünfte Wert?'+LISTE(a),typ:'ein',l:l,pruef:GL(l),
+  return {fe:[mw,SUM(a)/4],f:'Fünf Werte haben den Mittelwert '+mw+'. Vier davon sind bekannt. Wie heißt der fünfte Wert?'+LISTE(a),typ:'ein',l:l,pruef:GL(l),
           tipp:'Alle fünf Werte zusammen ergeben 5 · '+mw+' = '+(5*mw)+'. Zieh die Summe der vier bekannten Werte ab.'};},
  function(){var n=r(5,10),k=r(3,8),v=n*k,z=9*k;
-  return {f:'In einer Liste mit '+n+' Werten wurde '+v+' aus Versehen als '+(10*v)+' eingetippt. Um wie viel ist der Mittelwert dadurch zu groß?',
+  return {fe:[9*v,10*v/n,v],f:'In einer Liste mit '+n+' Werten wurde '+v+' aus Versehen als '+(10*v)+' eingetippt. Um wie viel ist der Mittelwert dadurch zu groß?',
           typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Summe ist um '+(10*v)+' − '+v+' = '+(9*v)+' zu groß. Verteilt auf '+n+' Werte: '+(9*v)+' : '+n+'.'};},
  function(){var a=[];for(var i=0;i<8;i++)a.push(r(1,40));var z=MED(a);
-  return {f:'Bestimme den Median. Es sind acht Werte.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
+  return {fe:[(a[3]+a[4])/2,SORT(a)[3],SORT(a)[4],SUM(a)/8],f:'Bestimme den Median. Es sind acht Werte.'+LISTE(a),typ:'ein',l:z,pruef:GL(z),
           tipp:'Ordne zuerst. Die mittleren Werte sind der 4. und der 5. Wert der Rangliste. Addiere sie und teile durch 2.'};},
  function(){var h=[];for(var i=0;i<6;i++)h.push(i===0||i===5?r(0,2):r(1,8));
   var n=SUM(h),s=0;for(var i=0;i<6;i++)s+=(i+1)*h[i];var z=R1(s/n),
@@ -217,7 +217,7 @@ var FORDERN=[
   t='<table style="border-collapse:collapse;margin-top:6px;font-family:Cambria Math,serif"><tr><td '+td+'>Note</td>'+
     [1,2,3,4,5,6].map(function(x){return '<td '+td+'>'+x+'</td>';}).join('')+'</tr><tr><td '+td+'>Anzahl</td>'+
     h.map(function(x){return '<td '+td+'>'+x+'</td>';}).join('')+'</tr></table>';
-  return {f:'Berechne den Notendurchschnitt. Runde auf eine Stelle nach dem Komma.'+t,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[3.5,R1(n/6)],f:'Berechne den Notendurchschnitt. Runde auf eine Stelle nach dem Komma.'+t,typ:'ein',l:z,pruef:GL(z),
           tipp:'Jede Note zählt so oft, wie sie vorkommt: 1 · '+h[0]+' + 2 · '+h[1]+' + … Teile durch die Zahl aller Kinder, '+n+'.'};},
  function(){var a=[],v;while(a.length<8){var x=r(20,100);if(a.indexOf(x)<0)a.push(x);}
   a=SORT(a);v=a[2];a.splice(3,0,v);   /* 9 Werte, v doppelt: Modalwert eindeutig, Median verschiebt sich */
@@ -243,8 +243,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -381,7 +403,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

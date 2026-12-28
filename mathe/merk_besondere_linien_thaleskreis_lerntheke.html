@@ -166,7 +166,7 @@ function GR(v){return '<span style="white-space:nowrap;">'+v+'&deg;</span>';}
 /* ---------- Stufe 1 · LINIEN ---------- */
 var UEBEN=[
  function(){var x=r(5,19)*0.5;
-  return {f:'P liegt auf der Mittelsenkrechten der Strecke <span class="mov" style="'+MS+'">AB</span>. Es ist '+L('P','A')+' = '+CM(x)+
+  return {fe:[x/2,2*x],f:'P liegt auf der Mittelsenkrechten der Strecke <span class="mov" style="'+MS+'">AB</span>. Es ist '+L('P','A')+' = '+CM(x)+
             '. Wie lang ist '+L('P','B')+' (in cm)?',typ:'ein',pruef:function(v){return Math.abs(v-x)<1e-9;},
           tipp:'Jeder Punkt auf der Mittelsenkrechten ist von A und B gleich weit entfernt.'};},
  function(){var f=pick([
@@ -183,11 +183,11 @@ var UEBEN=[
           tipp:'Der Umkreis geht durch die Ecken, der Inkreis ber&uuml;hrt die Seiten. Gleich weit von zwei Ecken: '+
                'Mittelsenkrechte. Gleich weit von zwei Seiten: Winkelhalbierende.'};},
  function(){var e=pick(['ACB','AFB','ARB']),c=e.charAt(1);
-  return {f:c+' liegt auf dem Thaleskreis &uuml;ber <span class="mov" style="'+MS+'">AB</span>. Wie gro&szlig; ist '+W(e)+' (in Grad)?',
+  return {fe:[45,180],f:c+' liegt auf dem Thaleskreis &uuml;ber <span class="mov" style="'+MS+'">AB</span>. Wie gro&szlig; ist '+W(e)+' (in Grad)?',
           typ:'ein',pruef:function(v){return v===90;},
           tipp:'Satz des Thales: Jeder Punkt auf dem Halbkreis &uuml;ber AB bildet mit A und B einen rechten Winkel.'};},
  function(){var s=r(4,14);
-  return {f:'Die Strecke <span class="mov" style="'+MS+'">AB</span> ist '+CM(s)+' lang. Welchen Radius hat der Thaleskreis &uuml;ber '+
+  return {fe:[s,2*s],f:'Die Strecke <span class="mov" style="'+MS+'">AB</span> ist '+CM(s)+' lang. Welchen Radius hat der Thaleskreis &uuml;ber '+
             '<span class="mov" style="'+MS+'">AB</span> (in cm)?',typ:'ein',pruef:function(v){return Math.abs(v-s/2)<1e-9;},
           tipp:'Der Mittelpunkt des Thaleskreises ist die Mitte von AB. Der Radius ist die halbe Strecke.'};},
  function(){var w=pick([[70,60,50],[80,55,45],[90,50,40],[90,30,60],[110,40,30],[120,35,25],[100,45,35]]);
@@ -201,7 +201,7 @@ var UEBEN=[
 /* ---------- Stufe 2 · THALES ---------- */
 var FORDERN=[
  function(){var a=r(15,70);
-  return {f:'C liegt auf dem Thaleskreis &uuml;ber <span class="mov" style="'+MS+'">AB</span>. Im Dreieck ABC ist &alpha; = '+GR(a)+
+  return {fe:[180-a,a],f:'C liegt auf dem Thaleskreis &uuml;ber <span class="mov" style="'+MS+'">AB</span>. Im Dreieck ABC ist &alpha; = '+GR(a)+
             '. Wie gro&szlig; ist &beta; (in Grad)?',typ:'ein',pruef:function(v){return v===90-a;},
           tipp:'Bei C ist ein rechter Winkel. Die drei Winkel ergeben zusammen 180&deg;: &beta; = 180&deg; &minus; 90&deg; &minus; '+a+'&deg;.'};},
  function(){var f=pick([['innerhalb','größer als 90°'],['außerhalb','kleiner als 90°'],['auf','genau 90°']]);
@@ -210,19 +210,19 @@ var FORDERN=[
           typ:'wahl',opt:['größer als 90°','genau 90°','kleiner als 90°'],richtig:f[1],
           tipp:'Auf dem Halbkreis ist der Winkel genau 90&deg;. R&uuml;ckt C n&auml;her an AB heran, wird er gr&ouml;&szlig;er.'};},
  function(){var x=r(6,18)*0.5,e=pick(['B','C']);
-  return {f:'M ist der Mittelpunkt des Umkreises von Dreieck ABC. Es ist '+L('M','A')+' = '+CM(x)+'. Wie lang ist '+L('M',e)+' (in cm)?',
+  return {fe:[x/2,2*x],f:'M ist der Mittelpunkt des Umkreises von Dreieck ABC. Es ist '+L('M','A')+' = '+CM(x)+'. Wie lang ist '+L('M',e)+' (in cm)?',
           typ:'ein',pruef:function(v){return Math.abs(v-x)<1e-9;},
           tipp:'Der Umkreismittelpunkt ist von allen drei Ecken gleich weit entfernt.'};},
  function(){var c=r(3,9)*2;
-  return {f:'Ein Dreieck ABC hat bei C einen rechten Winkel. Die l&auml;ngste Seite ist '+CM(c)+' lang. Wie gro&szlig; ist der Radius des Umkreises (in cm)?',
+  return {fe:[c,2*c],f:'Ein Dreieck ABC hat bei C einen rechten Winkel. Die l&auml;ngste Seite ist '+CM(c)+' lang. Wie gro&szlig; ist der Radius des Umkreises (in cm)?',
           typ:'ein',pruef:function(v){return Math.abs(v-c/2)<1e-9;},
           tipp:'Der Umkreis eines rechtwinkligen Dreiecks ist der Thaleskreis &uuml;ber der l&auml;ngsten Seite.'};},
  function(){var x=r(3,8)*0.5,s=pick(['b','c']);
-  return {f:'M<sub>i</sub> ist der Mittelpunkt des Inkreises von Dreieck ABC. Es ist '+D('M<sub>i</sub>','a')+' = '+CM(x)+
+  return {fe:[x/2,2*x],f:'M<sub>i</sub> ist der Mittelpunkt des Inkreises von Dreieck ABC. Es ist '+D('M<sub>i</sub>','a')+' = '+CM(x)+
             '. Wie gro&szlig; ist '+D('M<sub>i</sub>',s)+' (in cm)?',typ:'ein',pruef:function(v){return Math.abs(v-x)<1e-9;},
           tipp:'Der Inkreismittelpunkt ist von allen drei Seiten gleich weit entfernt. Dieser Abstand ist der Radius des Inkreises.'};},
  function(){var a=r(14,40)*2;
-  return {f:'Die Winkelhalbierende von &alpha; bildet mit der Seite c einen Winkel von '+GR(a/2)+'. Wie gro&szlig; ist &alpha; (in Grad)?',
+  return {fe:[a/2,a/4],f:'Die Winkelhalbierende von &alpha; bildet mit der Seite c einen Winkel von '+GR(a/2)+'. Wie gro&szlig; ist &alpha; (in Grad)?',
           typ:'ein',pruef:function(v){return v===a;},
           tipp:'Die Winkelhalbierende teilt den Winkel in zwei gleich gro&szlig;e Teile.'};}
 ];
@@ -244,8 +244,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -382,7 +404,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

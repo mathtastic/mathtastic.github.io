@@ -174,18 +174,18 @@ function BP(z){var h='<table style="border-collapse:collapse;margin:6px auto 2px
 var UEBEN=[
  function(){var z=[[r(0,3),r(1,3),r(0,2)],[r(1,3),r(1,3),r(1,2)]],s=0;
   z.forEach(function(row){row.forEach(function(n){s+=n;});});
-  return {f:'Der <b>Bauplan</b> zeigt ein W&uuml;rfelgeb&auml;ude von oben. Jede Zahl sagt, wie viele '+
+  return {fe:[6,z[0].concat(z[1]).filter(function(q){return q>0;}).length],f:'Der <b>Bauplan</b> zeigt ein W&uuml;rfelgeb&auml;ude von oben. Jede Zahl sagt, wie viele '+
             'W&uuml;rfel dort <b>&uuml;bereinander</b> stehen. Aus wie vielen W&uuml;rfeln besteht das Geb&auml;ude?',
           t:BP(z),typ:'ein',pruef:function(v){return v===s;},
           tipp:'Auch die W&uuml;rfel innen und hinten z&auml;hlen mit: Addiere alle Zahlen im Bauplan.'};},
  function(){var a=r(3,9),b=r(2,6),c=r(2,5);
-  return {f:'Ein <b>Quader</b> ist '+GV('a = '+E(a,'cm'))+' lang, '+GV('b = '+E(b,'cm'))+' breit und '+
+  return {fe:[2*(a*b+a*c+b*c),a+b+c,a*b,a*b+c],f:'Ein <b>Quader</b> ist '+GV('a = '+E(a,'cm'))+' lang, '+GV('b = '+E(b,'cm'))+' breit und '+
             HV('c = '+E(c,'cm'))+' hoch. Berechne sein Volumen in cm&sup3;.',
           typ:'ein',pruef:function(v){return v===a*b*c;},
           tipp:'Die Bodenschicht hat '+a+' &middot; '+b+' = '+(a*b)+' W&uuml;rfel. Es gibt '+c+
                ' Schichten: V = a &middot; b &middot; c.'};},
  function(){var a=r(2,6),u=pick(['cm','dm']);
-  return {f:'Ein <b>W&uuml;rfel</b> hat die Kantenl&auml;nge a = '+E(a,u)+'. Berechne sein Volumen in '+u+'&sup3;.',
+  return {fe:[3*a,6*a*a,a*a],f:'Ein <b>W&uuml;rfel</b> hat die Kantenl&auml;nge a = '+E(a,u)+'. Berechne sein Volumen in '+u+'&sup3;.',
           typ:'ein',pruef:function(v){return v===a*a*a;},
           tipp:'V = a &middot; a &middot; a = '+a+' &middot; '+a+' &middot; '+a+'. Nicht 3 &middot; '+a+'!'};},
  function(){var art=r(0,2),f,w,tp;
@@ -196,20 +196,20 @@ var UEBEN=[
   else{var p=r(1,5),q=r(1,9);w=p*1000+q;f='Rechne um: '+E(p,'m&sup3;')+' '+E(q,'dm&sup3;')+' = ? dm&sup3;';
     tp=E(p,'m&sup3;')+' sind '+E(p*1000,'dm&sup3;')+'. Die '+q+' geh&ouml;rt in die Einerstelle der dm&sup3;, '+
        'dazwischen stehen Nullen.';}
-  return {f:f,typ:'ein',pruef:function(v){return nah(v,w);},tipp:tp};},
+  return {fe:[w*10,w/10],f:f,typ:'ein',pruef:function(v){return nah(v,w);},tipp:tp};},
  function(){var art=r(0,1);
   if(art===0){var a=pick([20,30,40,50,60]),b=pick([10,20,30]),c=pick([10,20,30,40]),L=a*b*c/1000;
-    return {f:'Ein <b>Aquarium</b> ist innen '+E(a,'cm')+' lang, '+E(b,'cm')+' breit und '+E(c,'cm')+
+    return {fe:[a*b*c,L*10,L/10,a+b+c],f:'Ein <b>Aquarium</b> ist innen '+E(a,'cm')+' lang, '+E(b,'cm')+' breit und '+E(c,'cm')+
               ' hoch. Wie viele <b>Liter</b> passen hinein?',
             typ:'ein',pruef:function(v){return nah(v,L);},
             tipp:'Rechne zuerst in cm&sup3;: '+a+' &middot; '+b+' &middot; '+c+' = '+zt(a*b*c)+
                  ' cm&sup3;. 1000 cm&sup3; sind 1 dm&sup3; = 1 Liter.'};}
   var k=r(2,5);
-  return {f:'Ein hohler W&uuml;rfel hat innen die Kantenl&auml;nge '+E(k,'dm')+'. Wie viele <b>Liter</b> fasst er?',
+  return {fe:[3*k,6*k*k,k*k],f:'Ein hohler W&uuml;rfel hat innen die Kantenl&auml;nge '+E(k,'dm')+'. Wie viele <b>Liter</b> fasst er?',
           typ:'ein',pruef:function(v){return v===k*k*k;},
           tipp:'V = '+k+' dm &middot; '+k+' dm &middot; '+k+' dm in dm&sup3;. 1 dm&sup3; ist genau 1 Liter.'};},
  function(){var b=r(4,10),a1=r(3,7),c1=r(1,3),a2=r(2,5),c2=c1+r(1,3);
-  return {f:'Ein <b>Podest</b> besteht aus zwei Quadern: '+E(a1,'dm')+' &middot; '+E(b,'dm')+' &middot; '+
+  return {fe:[a1*b*c1,a2*b*c2,(a1+a2)*b*(c1+c2),(a1+a2)*b*c2],f:'Ein <b>Podest</b> besteht aus zwei Quadern: '+E(a1,'dm')+' &middot; '+E(b,'dm')+' &middot; '+
             E(c1,'dm')+' und '+E(a2,'dm')+' &middot; '+E(b,'dm')+' &middot; '+E(c2,'dm')+
             '. Berechne sein Volumen in dm&sup3;.',
           typ:'ein',pruef:function(v){return v===a1*b*c1+a2*b*c2;},
@@ -219,7 +219,7 @@ var UEBEN=[
 /* ---------- Stufe 2 · VOLUMEN ---------- */
 var FORDERN=[
  function(){var a=r(3,8),b=r(2,6),c=r(2,6),V=a*b*c;
-  return {f:'<b>Umkehraufgabe.</b> Ein Quader hat das Volumen V = '+E(V,'cm&sup3;')+'. Er ist '+
+  return {fe:[V/a,V/b,V-a-b,V-a*b,a,b],f:'<b>Umkehraufgabe.</b> Ein Quader hat das Volumen V = '+E(V,'cm&sup3;')+'. Er ist '+
             GV(E(a,'cm'))+' lang und '+GV(E(b,'cm'))+' breit. Wie hoch ist er? Gib die Antwort in cm an.',
           typ:'ein',pruef:function(v){return v===c;},
           tipp:'Die Bodenschicht hat '+a+' &middot; '+b+' = '+(a*b)+' W&uuml;rfel. Wie viele solche '+
@@ -262,14 +262,14 @@ var FORDERN=[
           tipp:'Stell dir die Einheitsw&uuml;rfel vor: 1 cm&sup3; ist ein Spielw&uuml;rfel, 1 dm&sup3; eine '+
                'Milcht&uuml;te, 1 m&sup3; ein K&uuml;hlschrank.'};},
  function(){var A=r(6,9),B=r(3,6),C=r(4,6),a=r(2,A-3),c=r(1,C-2);
-  return {f:'Aus einem Holzklotz ('+E(A,'cm')+' &middot; '+E(B,'cm')+' &middot; '+E(C,'cm')+
+  return {fe:[A*B*C,A*B*C+a*B*c,a*B*c,(A-a)*B*(C-c)],f:'Aus einem Holzklotz ('+E(A,'cm')+' &middot; '+E(B,'cm')+' &middot; '+E(C,'cm')+
             ') ist an einer Kante ein Quader ('+E(a,'cm')+' &middot; '+E(B,'cm')+' &middot; '+E(c,'cm')+
             ') herausges&auml;gt. Berechne das Volumen des Rests in cm&sup3;.',
           typ:'ein',pruef:function(v){return v===A*B*C-a*B*c;},
           tipp:'Erg&auml;nzen: Rechne den ganzen Klotz und ziehe das fehlende St&uuml;ck ab. '+
                'Das Volumen ist die Differenz.'};},
  function(){var a=pick([40,50,60]),b=pick([20,25,30]),h=pick([20,30,40]),L=a*b*h/1000;
-  return {f:'Ein Aquarium ist innen '+E(a,'cm')+' lang und '+E(b,'cm')+' breit. Es enth&auml;lt '+
+  return {fe:[L*1000/a,L*1000/b,a,b,L],f:'Ein Aquarium ist innen '+E(a,'cm')+' lang und '+E(b,'cm')+' breit. Es enth&auml;lt '+
             E(L,'Liter')+' Wasser. Wie hoch steht das Wasser? Gib die Antwort in cm an.',
           typ:'ein',pruef:function(v){return v===h;},
           tipp:E(L,'l')+' sind '+zt(L*1000)+' cm&sup3;. Eine Wasserschicht von 1 cm H&ouml;he hat '+a+
@@ -294,8 +294,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -432,7 +454,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

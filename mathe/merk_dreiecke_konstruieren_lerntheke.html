@@ -182,7 +182,7 @@ var UEBEN=[
           tipp:'Pr&uuml;fe mit der l&auml;ngsten Seite: Sind die zwei anderen zusammen <b>l&auml;nger</b> als sie? '+
                'Sind sie genau gleich lang, treffen sich die B&ouml;gen nur auf der Seite: kein Dreieck.'};},
  function(){var al=r(25,80),be=r(25,80);
-  return {f:'In einem Dreieck ist '+W('α',al)+' und '+W('β',be)+'. Wie gro&szlig; ist '+F('γ')+' in Grad?',
+  return {fe:[al+be,180-al,360-al-be],f:'In einem Dreieck ist '+W('α',al)+' und '+W('β',be)+'. Wie gro&szlig; ist '+F('γ')+' in Grad?',
           typ:'ein',pruef:function(v){return v===180-al-be;},
           tipp:'Die drei Winkel im Dreieck ergeben zusammen 180°: '+F('γ = 180° − '+al+'° − '+be+'°')+'.'};},
  function(){var art=pick(['SSS','SWS','WSW']);
@@ -203,7 +203,7 @@ var UEBEN=[
           opt:opt.map(function(o){return ST(o.charAt(0),o.charAt(1));}),richtig:richtig,
           tipp:'Die Reihenfolge der Ecken z&auml;hlt: A geh&ouml;rt zu D, B zu E, C zu F.'};},
  function(){var a=r(2,7),b=r(3,9);
-  return {f:'Zwei Seiten eines Dreiecks sind '+S('a',a)+' und '+S('b',b)+' lang. Die dritte Seite ist eine ganze Zahl '+
+  return {fe:[a+b,a+b+1,Math.abs(b-a)+1,Math.abs(b-a)],f:'Zwei Seiten eines Dreiecks sind '+S('a',a)+' und '+S('b',b)+' lang. Die dritte Seite ist eine ganze Zahl '+
             'von Zentimetern. Wie lang ist sie <b>h&ouml;chstens</b>?',typ:'ein',pruef:function(v){return v===a+b-1;},
           tipp:'Die beiden Seiten zusammen m&uuml;ssen l&auml;nger sein als die dritte: '+F(a+' + '+b+' = '+(a+b))+
                '. Die dritte Seite ist also k&uuml;rzer als '+(a+b)+'&nbsp;cm.'};},
@@ -217,7 +217,7 @@ var UEBEN=[
 /* ---------- Stufe 2 · ZIRKEL ---------- */
 var FORDERN=[
  function(){var a=r(2,6),b=a+r(2,6);
-  return {f:'Zwei Seiten eines Dreiecks sind '+S('a',a)+' und '+S('b',b)+' lang. Die dritte Seite ist eine ganze Zahl '+
+  return {fe:[b-a,b-a-1,a+b-1,1],f:'Zwei Seiten eines Dreiecks sind '+S('a',a)+' und '+S('b',b)+' lang. Die dritte Seite ist eine ganze Zahl '+
             'von Zentimetern. Wie lang ist sie <b>mindestens</b>?',typ:'ein',pruef:function(v){return v===b-a+1;},
           tipp:'Auch die k&uuml;rzere Seite und die dritte zusammen m&uuml;ssen l&auml;nger sein als '+b+'&nbsp;cm. '+
                'Die dritte Seite ist also l&auml;nger als '+F(b+' − '+a+' = '+(b-a))+'&nbsp;cm.'};},
@@ -238,7 +238,7 @@ var FORDERN=[
           tipp:www?'Drei Winkel legen nur die Form fest, nicht die Gr&ouml;&szlig;e: Es gibt kleine und gro&szlig;e Dreiecke '+
                    'mit diesen Winkeln.':'Eine Seite und die beiden anliegenden Winkel: Das ist WSW.'};},
  function(){var al=r(30,70),be=r(30,70),ga=180-al-be,e=pick([['R','γ',ga],['P','α',al],['Q','β',be]]);
-  return {f:kongr('ABC','PQR')+'. Im Dreieck ABC ist '+W('α',al)+' und '+W('β',be)+'. Wie gro&szlig; ist der Winkel bei '+
+  return {fe:[e[1]==='α'?be:al,e[1]==='γ'?be:ga],f:kongr('ABC','PQR')+'. Im Dreieck ABC ist '+W('α',al)+' und '+W('β',be)+'. Wie gro&szlig; ist der Winkel bei '+
             F(e[0])+' in Grad?',typ:'ein',pruef:function(v){return v===e[2];},
           tipp:'P geh&ouml;rt zu A, Q zu B, R zu C. Der Winkel bei '+e[0]+' ist so gro&szlig; wie '+F(e[1])+
                (e[1]==='γ'?' &mdash; den bekommst du &uuml;ber die Winkelsumme 180°.':'.')};},
@@ -268,8 +268,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -406,7 +428,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

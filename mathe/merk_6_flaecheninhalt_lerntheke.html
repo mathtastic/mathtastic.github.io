@@ -189,7 +189,7 @@ var UEBEN=[
     LN(D[0],D[1],F[0],F[1],HT,1.6)+RW(F[0],F[1],1,0,0,-1)+
     TX((A[0]+B[0])/2,oy+H+13,'g = '+CM(g),GB)+TX(F[0]+4,oy+H/2+3,'h = '+CM(hc),HT,8.5,'start')+
     TX((A[0]+D[0])/2-10,oy+H/2+3,'2,5&nbsp;cm',GRY,8.5,'end');
-  return {f:'Berechne den Fl&auml;cheninhalt dieses <b>Parallelogramms</b> in cm&sup2;.',
+  return {fe:[g*2.5,g*sc,2*(g+2.5),g*hc/2,2*(g+hc)],f:'Berechne den Fl&auml;cheninhalt dieses <b>Parallelogramms</b> in cm&sup2;.',
           t:KARO(Math.ceil((ox+G+S+10)/10),Math.ceil((oy+H+20)/10),s,300),typ:'ein',
           pruef:function(v){return nah(v,g*hc);},
           tipp:'A = g &middot; h. Die schr&auml;ge Seite (2,5 cm) brauchst du nicht. Die '+
@@ -200,18 +200,18 @@ var UEBEN=[
   var s=PG([A,B,C],'none',GBG,0)+PG([A,B,C],TI,'none',1.3)+LN(A[0],A[1],B[0],B[1],GB,2.4)+
     LN(C[0],C[1],F[0],F[1],HT,1.6)+RW(F[0],F[1],1,0,0,-1)+
     TX((A[0]+B[0])/2,oy+H+13,'g = '+CM(g),GB)+TX(F[0]+4,oy+H*0.8,'h = '+CM(hc),HT,8.5,'start');
-  return {f:'Berechne den Fl&auml;cheninhalt dieses <b>Dreiecks</b> in cm&sup2;.',
+  return {fe:[g*hc,g+hc,p*hc/2],f:'Berechne den Fl&auml;cheninhalt dieses <b>Dreiecks</b> in cm&sup2;.',
           t:KARO(Math.ceil((ox+G+10)/10),Math.ceil((oy+H+20)/10),s,260),typ:'ein',
           pruef:function(v){return nah(v,g*hc/2);},
           tipp:'Ein Dreieck ist halb so gro&szlig; wie das Parallelogramm mit derselben '+
                'Grundseite und derselben H&ouml;he: A = g &middot; h : 2.'};},
  function(){var a=r(5,10),c=r(2,a-2),h=r(2,6);
-  return {f:'Ein <b>Trapez</b> hat die parallelen Seiten '+GV('a = '+CM(a))+' und '+GV('c = '+CM(c))+
+  return {fe:[(a+c)*h,a+c*h/2,a+c+h,a*h],f:'Ein <b>Trapez</b> hat die parallelen Seiten '+GV('a = '+CM(a))+' und '+GV('c = '+CM(c))+
             '. Ihr Abstand ist '+HV('h = '+CM(h))+'. Berechne den Fl&auml;cheninhalt in cm&sup2;.',
           typ:'ein',pruef:function(v){return nah(v,(a+c)*h/2);},
           tipp:'A = (a + c) &middot; h : 2. Rechne zuerst die Klammer: '+a+' + '+c+' = '+(a+c)+'.'};},
  function(){var e=r(4,10),f=r(3,8),raute=r(0,1);
-  return {f:(raute?'Eine <b>Raute</b>':'Ein <b>Drachenviereck</b>')+' hat die Diagonalen '+
+  return {fe:[e*f,e+f,2*(e+f)],f:(raute?'Eine <b>Raute</b>':'Ein <b>Drachenviereck</b>')+' hat die Diagonalen '+
             GV('e = '+CM(e))+' und '+HV('f = '+CM(f))+'. Berechne den Fl&auml;cheninhalt in cm&sup2;.',
           typ:'ein',pruef:function(v){return nah(v,e*f/2);},
           tipp:'Das Rechteck um die Figur ist e lang und f breit. Die Figur f&uuml;llt genau '+
@@ -228,13 +228,13 @@ var UEBEN=[
           tipp:'Die H&ouml;he steht <b>senkrecht</b> auf der Grundseite. Liegt g waagerecht, '+
                'l&auml;uft die H&ouml;he an einer K&auml;stchenlinie entlang.'};},
  function(){var a=r(3,8),b=r(2,6),c=r(1,5);
-  return {f:'Ein <b>Quader</b> ist '+CM(a)+' lang, '+CM(b)+' breit und '+CM(c)+
+  return {fe:[a*b*c,a*b+a*c+b*c,4*(a+b+c)],f:'Ein <b>Quader</b> ist '+CM(a)+' lang, '+CM(b)+' breit und '+CM(c)+
             ' hoch. Berechne seinen Oberfl&auml;cheninhalt in cm&sup2;.',
           typ:'ein',pruef:function(v){return v===2*(a*b+a*c+b*c);},
           tipp:'Gegen&uuml;berliegende Fl&auml;chen sind gleich gro&szlig;: '+
                'O = 2 &middot; a &middot; b + 2 &middot; a &middot; c + 2 &middot; b &middot; c.'};},
  function(){var a=r(2,9);
-  return {f:'Ein <b>W&uuml;rfel</b> hat die Kantenl&auml;nge a = '+CM(a)+
+  return {fe:[a*a*a,4*a*a,a*a,12*a],f:'Ein <b>W&uuml;rfel</b> hat die Kantenl&auml;nge a = '+CM(a)+
             '. Berechne seinen Oberfl&auml;cheninhalt in cm&sup2;.',
           typ:'ein',pruef:function(v){return v===6*a*a;},
           tipp:'Ein W&uuml;rfel hat sechs gleiche Quadrate: O = 6 &middot; a &middot; a.'};}
@@ -243,7 +243,7 @@ var UEBEN=[
 /* ---------- Stufe 2 · TRAPEZ ---------- */
 var FORDERN=[
  function(){var g=r(4,9),h=r(2,7),A=g*h;
-  return {f:'<b>Umkehraufgabe.</b> Ein Parallelogramm hat den Fl&auml;cheninhalt A = '+A+
+  return {fe:[A-g,A*g,2*A/g,g],f:'<b>Umkehraufgabe.</b> Ein Parallelogramm hat den Fl&auml;cheninhalt A = '+A+
             ' cm&sup2; und die Grundseite '+GV('g = '+CM(g))+'. Wie lang ist die H&ouml;he '+
             HV('h')+'? Gib die Antwort in cm an.',
           typ:'ein',pruef:function(v){return v===h;},
@@ -274,7 +274,7 @@ var FORDERN=[
     LN(A[0],A[1],B[0],B[1],GB,2.4)+LN(C[0],C[1],F[0],F[1],HT,1.6,'3.5 2')+RW(F[0],F[1],1,0,0,-1)+
     TX((A[0]+B[0])/2,oy+H+12,'g',GB,9)+TX(C[0]-4,oy+H/2+3,'h',HT,9,'end')+
     TX(C[0]-3,C[1]-1,'C',TI,8,'end');
-  return {f:'Lies g und h am Karo ab. 2 K&auml;stchen sind 1 cm. Berechne den '+
+  return {fe:[g*hc,(g+kk)*hc/2,g+hc,2*g*hc],f:'Lies g und h am Karo ab. 2 K&auml;stchen sind 1 cm. Berechne den '+
             'Fl&auml;cheninhalt des Dreiecks in cm&sup2;.',
           t:KARO(Math.ceil((ox+G+10)/10),Math.ceil((oy+H+18)/10),s,240),typ:'ein',
           pruef:function(v){return nah(v,g*hc/2);},
@@ -284,13 +284,13 @@ var FORDERN=[
   var P=[[0,0],[W-w,0],[W-w,h],[W,h],[W,Hh],[0,Hh]].map(function(q){return [ox+q[0]*u,oy+q[1]*u];});
   var s=PG(P,TI,GBG,1.3)+TX(ox+(W-w)*u/2,oy-4,CM(W-w))+TX(ox-4,oy+Hh*u/2+3,CM(Hh),TI,8.5,'end')+
     TX(ox+W*u/2,oy+Hh*u+12,CM(W))+TX(ox+W*u+4,oy+(h+Hh)*u/2+3,CM(Hh-h),TI,8.5,'start');
-  return {f:'Berechne den Fl&auml;cheninhalt dieser Figur in cm&sup2;.',
+  return {fe:[W*Hh,(W-w)*(Hh-h),2*(W+Hh),(W-w)*Hh+W*(Hh-h),(W-w)*Hh],f:'Berechne den Fl&auml;cheninhalt dieser Figur in cm&sup2;.',
           t:KARO(Math.ceil((ox+W*u+40)/10),Math.ceil((oy+Hh*u+18)/10),s,300),typ:'ein',
           pruef:function(v){return v===W*Hh-w*h;},
           tipp:'Erg&auml;nze sie zu einem Rechteck mit '+W+' cm und '+Hh+' cm. Zieh das '+
                'fehlende Rechteck ab. Seine Seiten sind Differenzen der Ma&szlig;e.'};},
  function(){var a=r(4,9),b=r(3,6),c=r(3,6);
-  return {f:'Ein <b>Aquarium ohne Deckel</b> ist '+a+' dm lang, '+b+' dm breit und '+c+
+  return {fe:[a*b*c,2*(a*b+a*c+b*c),a*b+a*c+b*c],f:'Ein <b>Aquarium ohne Deckel</b> ist '+a+' dm lang, '+b+' dm breit und '+c+
             ' dm hoch. Wie viel dm&sup2; Glas braucht man?',
           typ:'ein',pruef:function(v){return v===a*b+2*a*c+2*b*c;},
           tipp:'Ohne Deckel sind es f&uuml;nf Fl&auml;chen. Den Boden gibt es nur einmal: '+
@@ -322,8 +322,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -460,7 +482,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

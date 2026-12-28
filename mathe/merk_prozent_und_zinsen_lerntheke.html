@@ -164,28 +164,28 @@ var WAREN=['Ein Fahrrad','Eine Jacke','Ein Rucksack','Ein Paar Sneaker','Eine Ko
 /* ---------- Stufe 1 · RABATT ---------- */
 var UEBEN=[
  function(){var g=r(4,30)*10,p=pick([5,10,15,20,25]);
-  return {f:pick(WAREN)+' kostet '+E(g)+'. Der Preis steigt um '+P(p)+'. Wie viel Euro beträgt der neue Preis?',
+  return {fe:[g*p/100,g+p,g*(100-p)/100],f:pick(WAREN)+' kostet '+E(g)+'. Der Preis steigt um '+P(p)+'. Wie viel Euro beträgt der neue Preis?',
           typ:'ein',l:g*(100+p)/100,pruef:function(v){return nah(v,g*(100+p)/100);},
           tipp:'Der alte Preis ist 100&nbsp;%. Nach der Erh&ouml;hung sind es '+P(100+p)+'. Rechne '+
                E(g)+' · '+KZ((100+p)/100)+'.'};},
  function(){var g=r(4,30)*10,p=pick([10,20,25,30,40]);
-  return {f:pick(WAREN)+' kostet '+E(g)+'. Im Angebot gibt es '+P(p)+' Rabatt. Wie viel Euro beträgt der Preis im Angebot?',
+  return {fe:[g*p/100,g-p,g*(100+p)/100],f:pick(WAREN)+' kostet '+E(g)+'. Im Angebot gibt es '+P(p)+' Rabatt. Wie viel Euro beträgt der Preis im Angebot?',
           typ:'ein',l:g*(100-p)/100,pruef:function(v){return nah(v,g*(100-p)/100);},
           tipp:'Vom alten Preis bleiben '+P(100-p)+'. Rechne '+E(g)+' · '+KZ((100-p)/100)+'.'};},
  function(){var p=pick([3,7,12,15,4,8]),plus=r(0,1)===1;
-  return {f:'Ein Wert '+(plus?'steigt':'sinkt')+' um '+P(p)+'. Mit welchem <b>Faktor</b> rechnest du in einem Schritt?',
+  return {fe:[p/100,(plus?100-p:100+p)/100],f:'Ein Wert '+(plus?'steigt':'sinkt')+' um '+P(p)+'. Mit welchem <b>Faktor</b> rechnest du in einem Schritt?',
           typ:'ein',pruef:function(v){return nah(v,(plus?100+p:100-p)/100);},
           tipp:(plus?'100 % + '+p+' % = '+(100+p)+' %':'100 % − '+p+' % = '+(100-p)+' %')+'. Als Dezimalzahl: '+
                KZ((plus?100+p:100-p)/100)+(p<10?'. Achtung: '+p+' % ist 0,0'+p+', nicht 0,'+p+'.':'.')};},
  function(){var g=pick([40,60,80,120,150,250,300]),p=pick([5,15,20,25,35]);
-  return {f:'Berechne '+P(p)+' von '+E(g)+'.',typ:'ein',pruef:function(v){return nah(v,g*p/100);},
+  return {fe:[g/p,g-p,p],f:'Berechne '+P(p)+' von '+E(g)+'.',typ:'ein',pruef:function(v){return nah(v,g*p/100);},
           tipp:'Treppe: 100 % ≙ '+E(g)+', 1 % ≙ '+E(g/100)+', '+p+' % ≙ ?'};},
  function(){var g=r(2,40)*5;
-  return {f:'Ein Preis mit 19&nbsp;% Mehrwertsteuer ist '+E(g*1.19)+'. Wie viel Euro kostet die Ware <b>ohne</b> Steuer?',
+  return {fe:[g*1.19*0.81,g*1.19-19],f:'Ein Preis mit 19&nbsp;% Mehrwertsteuer ist '+E(g*1.19)+'. Wie viel Euro kostet die Ware <b>ohne</b> Steuer?',
           typ:'ein',pruef:function(v){return nah(v,g);},
           tipp:'Der Preis ohne Steuer ist 100 %, der Endpreis 119 %. Zur&uuml;ck rechnest du '+E(g*1.19)+' : 1,19.'};},
  function(){var g=r(4,30)*4,p=pick([25,20,10,50]),n=g*(100-p)/100;
-  return {f:'Nach '+P(p)+' Rabatt kostet eine Jacke '+E(n)+'. Wie viel Euro hat sie vorher gekostet?',
+  return {fe:[n*(100+p)/100,n*p/100,n+p],f:'Nach '+P(p)+' Rabatt kostet eine Jacke '+E(n)+'. Wie viel Euro hat sie vorher gekostet?',
           typ:'ein',pruef:function(v){return nah(v,g);},
           tipp:'Der neue Preis ist '+P(100-p)+' vom alten. Zur&uuml;ck: '+E(n)+' : '+KZ((100-p)/100)+'. Nicht '+
                p+' % vom neuen Preis dazurechnen.'};}
@@ -194,27 +194,27 @@ var UEBEN=[
 /* ---------- Stufe 2 · ZINSEN ---------- */
 var FORDERN=[
  function(){var k=r(2,30)*50,p=pick([1,1.5,2,2.5,3]);
-  return {f:'Lena legt '+E(k)+' f&uuml;r ein Jahr an, der Zinssatz ist '+P(p)+' p.&nbsp;a. Wie viel Euro Zinsen bekommt sie?',
+  return {fe:[k/p,k*p/10,k*(100+p)/100],f:'Lena legt '+E(k)+' f&uuml;r ein Jahr an, der Zinssatz ist '+P(p)+' p.&nbsp;a. Wie viel Euro Zinsen bekommt sie?',
           typ:'ein',pruef:function(v){return nah(v,k*p/100);},
           tipp:'Kapital '+E(k)+' ≙ 100 %. 1 % ≙ '+E(k/100)+'. Dann mal '+KZ(p)+'. Achtung: 1,5 % ist 0,015.'};},
  function(){var k=pick([600,1200,1800,2400,480,960]),p=pick([2,2.5,3]),m=pick([3,4,6,9]),z=k*p/100;
-  return {f:'Auf '+E(k)+' gibt es '+P(p)+' Zinsen im Jahr. Wie viel Euro Zinsen sind es f&uuml;r '+m+' Monate?',
+  return {fe:[z,z/m,z*m],f:'Auf '+E(k)+' gibt es '+P(p)+' Zinsen im Jahr. Wie viel Euro Zinsen sind es f&uuml;r '+m+' Monate?',
           typ:'ein',pruef:function(v){return nah(v,z/12*m);},
           tipp:'Erst die Jahreszinsen: '+E(z)+'. Ein Monat ist ein Zw&ouml;lftel davon: '+E(z/12)+'. Dann mal '+m+'.'};},
  function(){var k=r(2,20)*100,p=pick([1,2,3,4,5]),z=k*p/100;
-  return {f:'F&uuml;r '+E(k)+' bekommt Ben nach einem Jahr '+E(z)+' Zinsen. Wie viel Prozent ist der <b>Zinssatz</b>?',
+  return {fe:[z/k,k/z,z/100,z],f:'F&uuml;r '+E(k)+' bekommt Ben nach einem Jahr '+E(z)+' Zinsen. Wie viel Prozent ist der <b>Zinssatz</b>?',
           typ:'ein',pruef:function(v){return nah(v,p);},
           tipp:'Welcher Anteil von '+E(k)+' sind '+E(z)+'? Rechne '+EU(z)+' : '+EU(k)+' und schreibe das Ergebnis in Prozent.'};},
  function(){var k=r(2,30)*50,p=pick([2,3,4]);
-  return {f:'Mia hat '+E(k)+' auf dem Konto, der Zinssatz ist '+P(p)+' p.&nbsp;a. Wie viel Euro hat sie nach einem Jahr?',
+  return {fe:[k*p/100,k+p],f:'Mia hat '+E(k)+' auf dem Konto, der Zinssatz ist '+P(p)+' p.&nbsp;a. Wie viel Euro hat sie nach einem Jahr?',
           typ:'ein',l:k*(100+p)/100,pruef:function(v){return nah(v,k*(100+p)/100);},
           tipp:'Zinsen dazu: Das neue Guthaben ist '+P(100+p)+'. Rechne '+E(k)+' · '+KZ((100+p)/100)+'.'};},
  function(){var k=r(2,20)*100,p=pick([1,2,3,5]),k1=k*(100+p)/100,k2=k1*(100+p)/100;
-  return {f:'Tom legt '+E(k)+' zu '+P(p)+' p.&nbsp;a. an. Die Zinsen bleiben auf dem Konto. Wie viel Euro hat er nach <b>zwei</b> Jahren?',
+  return {fe:[k*(100+2*p)/100,k1,k+2*p],f:'Tom legt '+E(k)+' zu '+P(p)+' p.&nbsp;a. an. Die Zinsen bleiben auf dem Konto. Wie viel Euro hat er nach <b>zwei</b> Jahren?',
           typ:'ein',l:Math.round(k2*100)/100,pruef:function(v){return nah(v,k2);},
           tipp:'Rechne Jahr f&uuml;r Jahr: nach einem Jahr '+E(k1)+'. Im zweiten Jahr gibt es Zinsen auf '+E(k1)+'.'};},
  function(){var g=r(3,20)*20,p=pick([10,20,30]),q=pick([10,20,25]);
-  return {f:'Ein Rucksack kostet '+E(g)+'. Erst gibt es '+P(p)+' Rabatt, an der Kasse noch einmal '+P(q)+' auf den neuen Preis. '+
+  return {fe:[g*(100-p-q)/100,g-p-q,g*(100-p)/100],f:'Ein Rucksack kostet '+E(g)+'. Erst gibt es '+P(p)+' Rabatt, an der Kasse noch einmal '+P(q)+' auf den neuen Preis. '+
             'Wie viel Euro kostet er am Ende?',typ:'ein',l:g*(100-p)*(100-q)/10000,pruef:function(v){return nah(v,g*(100-p)*(100-q)/10000);},
           tipp:'Die '+q+' % gehen vom <b>neuen</b> Preis ab: '+E(g)+' · '+KZ((100-p)/100)+' · '+KZ((100-q)/100)+
                '. Das ist nicht dasselbe wie '+(p+q)+' % Rabatt.'};}
@@ -237,8 +237,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -375,7 +397,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

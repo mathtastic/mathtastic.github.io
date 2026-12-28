@@ -623,8 +623,12 @@ function vz(i){
   el.focus();
 }
 
+/* Trifft ein typischer Fehler zufällig die Lösung, wird neu gewürfelt (EDUKI §3.20 Punkt 4). */
+function trifft(a){ return a.fallen.some(function(f){ return gleich(f.wert, a.exakt); }); }
+
 function neueAufgabe(){
-  aufgabe = BAENKE[bank].bau();
+  var n = 0;
+  do { aufgabe = BAENKE[bank].bau(); n++; } while(n < 200 && trifft(aufgabe));
   fehlversuche = 0;
   document.getElementById('auftrag').innerHTML = aufgabe.text;
   document.getElementById('skizze').innerHTML = zeichne(aufgabe, false);

@@ -162,15 +162,15 @@ function Q(n){return n+'²';}
 /* ---------- Stufe 1 · BINOM ---------- */
 var UEBEN=[
  function(){var a=r(2,9),v=pick(['x','a','y']);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' + '+a+')² = '+v+'² + #'+v+' + '+(a*a)),typ:'ein',
+  return {fe:[a,a*a],f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' + '+a+')² = '+v+'² + #'+v+' + '+(a*a)),typ:'ein',
           pruef:function(z){return z===2*a;},
           tipp:'Das mittlere Glied ist das doppelte Produkt: 2 · '+v+' · '+a+'.'};},
  function(){var a=r(2,11),v=pick(['x','b','m']);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' − '+a+')² = '+v+'² − '+(2*a)+v+' + #'),typ:'ein',
+  return {fe:[2*a,a],f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' − '+a+')² = '+v+'² − '+(2*a)+v+' + #'),typ:'ein',
           pruef:function(z){return z===a*a;},
           tipp:'Das letzte Glied ist das Quadrat der zweiten Zahl: '+a+'². Es steht immer mit Plus.'};},
  function(){var a=r(2,12),v=pick(['x','y','a']);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' + '+a+') · ('+v+' − '+a+') = '+v+'² − #'),typ:'ein',
+  return {fe:[2*a,a],f:'Welche Zahl gehört in das Kästchen? '+T('('+v+' + '+a+') · ('+v+' − '+a+') = '+v+'² − #'),typ:'ein',
           pruef:function(z){return z===a*a;},
           tipp:'Summe mal Differenz derselben Glieder: Die gemischten Glieder heben sich auf, übrig bleibt '+v+'² − '+a+'².'};},
  function(){var a=r(2,9),f=pick([
@@ -181,33 +181,33 @@ var UEBEN=[
           opt:['1. Formel','2. Formel','3. Formel','keine'],richtig:f[1],
           tipp:'Prüf zuerst die Quadrate am Rand, dann das mittlere Glied: Ist es das doppelte Produkt? Ein Minus zwischen zwei Quadraten ohne Mittelglied ist die dritte Formel.'};},
  function(){var b=pick([20,30,40,50,60,70,100]),d=r(1,3);
-  return {f:'Rechne geschickt im Kopf: '+T((b-d)+' · '+(b+d)),typ:'ein',pruef:function(z){return z===b*b-d*d;},
+  return {fe:[b*b,b*b+d*d,b*b-d],f:'Rechne geschickt im Kopf: '+T((b-d)+' · '+(b+d)),typ:'ein',pruef:function(z){return z===b*b-d*d;},
           tipp:'('+b+' − '+d+') · ('+b+' + '+d+') = '+b+'² − '+d+'² = '+(b*b)+' − '+(d*d)+'.'};}
 ];
 
 /* ---------- Stufe 2 · FORMEL ---------- */
 var FORDERN=[
  function(){var k=r(2,6),a=r(1,7);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('('+k+'x + '+a+')² = #x² + '+(2*k*a)+'x + '+(a*a)),typ:'ein',
+  return {fe:[k,2*k,2*k*a,a*a],f:'Welche Zahl gehört in das Kästchen? '+T('('+k+'x + '+a+')² = #x² + '+(2*k*a)+'x + '+(a*a)),typ:'ein',
           pruef:function(z){return z===k*k;},
           tipp:'Die Zahl vor dem x gehört mit ins Quadrat: ('+k+'x)² = '+k+'x · '+k+'x.'};},
  function(){var k=r(2,5),a=r(2,7);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('('+k+'x − '+a+')² = '+(k*k)+'x² − #x + '+(a*a)),typ:'ein',
+  return {fe:[k*a,k*k+a*a,2*a,2*(k+a)],f:'Welche Zahl gehört in das Kästchen? '+T('('+k+'x − '+a+')² = '+(k*k)+'x² − #x + '+(a*a)),typ:'ein',
           pruef:function(z){return z===2*k*a;},
           tipp:'Das doppelte Produkt: 2 · '+k+'x · '+a+'.'};},
  function(){var a=r(2,10);
-  return {f:'Welche Zahl gehört in das Kästchen? '+T('x² + #x + '+(a*a)+' = (x + '+a+')²'),typ:'ein',
+  return {fe:[a,a*a],f:'Welche Zahl gehört in das Kästchen? '+T('x² + #x + '+(a*a)+' = (x + '+a+')²'),typ:'ein',
           pruef:function(z){return z===2*a;},
           tipp:'Rückwärts: '+(a*a)+' = '+a+'². Das mittlere Glied ist 2 · x · '+a+'.'};},
  function(){var b=pick([30,40,50,60,70,80,90,100]),d=r(1,3),p=r(0,1)===1,n=p?b+d:b-d;
-  return {f:'Rechne geschickt im Kopf: '+T(n+'²'),typ:'ein',pruef:function(z){return z===n*n;},
+  return {fe:[b*b+d*d,p?b*b+b*d+d*d:b*b-b*d+d*d],f:'Rechne geschickt im Kopf: '+T(n+'²'),typ:'ein',pruef:function(z){return z===n*n;},
           tipp:'('+b+(p?' + ':' − ')+d+')² = '+b+'² '+(p?'+':'−')+' 2 · '+b+' · '+d+' + '+d+'² = '+(b*b)+(p?' + ':' − ')+(2*b*d)+' + '+(d*d)+'.'};},
  function(){var a=r(3,12);
-  return {f:'Welche Zahl gehört in beide Kästchen? '+T('x² − '+(a*a)+' = (x + #) · (x − #)'),typ:'ein',
+  return {fe:[a*a,2*a],f:'Welche Zahl gehört in beide Kästchen? '+T('x² − '+(a*a)+' = (x + #) · (x − #)'),typ:'ein',
           pruef:function(z){return z===a;},
           tipp:(a*a)+' ist das Quadrat von '+a+'. Dritte binomische Formel rückwärts.'};},
  function(){var k=r(2,5),a=r(1,6);while(k===a)a=r(1,6);
-  return {f:'Welche positive Zahl gehört in das Kästchen, damit ein Quadrat entsteht? '+T((k*k)+'x² + #x + '+(a*a)),typ:'ein',
+  return {fe:[k*a,2*(k+a),k*k,a*a,k*k+a*a],f:'Welche positive Zahl gehört in das Kästchen, damit ein Quadrat entsteht? '+T((k*k)+'x² + #x + '+(a*a)),typ:'ein',
           pruef:function(z){return z===2*k*a;},
           tipp:(k*k)+'x² = ('+k+'x)² und '+(a*a)+' = '+a+'². Das mittlere Glied ist 2 · '+k+'x · '+a+'.'};}
 ];
@@ -229,8 +229,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -367,7 +389,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

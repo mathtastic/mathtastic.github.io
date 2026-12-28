@@ -164,30 +164,30 @@ function pick(a){return a[r(0,a.length-1)];}
 /* ---------- Stufe 1 · UMFORMEN ---------- */
 var UEBEN=[
  function(){var x=r(2,12),a=r(2,9),b=r(1,20),c=a*x+b;
-  return {f:'L&ouml;se die Gleichung '+F(KX(a)+' + '+b+' = '+c)+'. Gib x an.',typ:'ein',
+  return {fe:[(c+b)/a,c-b-a,(c-a)/b],f:'L&ouml;se die Gleichung '+F(KX(a)+' + '+b+' = '+c)+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:'Erst die Zahl weg: '+F('| − '+b)+'. Dann durch die Zahl vor x teilen: '+F('| : '+a)+'.'};},
  function(){var x=r(2,10),c=r(1,5),a=c+r(1,5),b=r(1,15),d=(a-c)*x+b;
-  return {f:'L&ouml;se '+F(KX(a)+' + '+b+' = '+KX(c)+' + '+d)+'. Gib x an.',typ:'ein',
+  return {fe:[(d+b)/(a-c),(d-b)/(a+c)],f:'L&ouml;se '+F(KX(a)+' + '+b+' = '+KX(c)+' + '+d)+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:'Bring alle x auf eine Seite: '+F('| − '+KX(c))+' auf beiden Seiten. Dann wie gewohnt.'};},
  function(){var x=-r(1,6),c=r(1,4),a=c+r(1,4),b=r(1,20),d=(a-c)*x+b;
   if(d===0)d=1,b=1-(a-c)*x;
-  return {f:'L&ouml;se '+F(KX(a)+S(b)+' = '+KX(c)+S(d))+'. Gib x an.',typ:'ein',
+  return {fe:[-x,(d+b)/(a-c),(d-b)/(a+c)],f:'L&ouml;se '+F(KX(a)+S(b)+' = '+KX(c)+S(d))+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:''+F('| − '+KX(c))+' auf beiden Seiten, dann die Zahl weg. Die L&ouml;sung darf negativ sein: '+
                'Tippe auf +/− vor dem Feld.'};},
  function(){var x=r(2,9),a=r(2,6),c=r(1,5),b=r(2,12),d=r(1,b-1),e=(a+c)*x+b-d;
-  return {f:'Fasse zuerst zusammen und l&ouml;se dann '+F(KX(a)+' + '+b+' + '+KX(c)+' − '+d+' = '+e)+'.',
+  return {fe:[(e+b-d)/(a+c),(e-b-d)/(a+c),(e-b)/(a+c),(e-b+d)/(a-c)],f:'Fasse zuerst zusammen und l&ouml;se dann '+F(KX(a)+' + '+b+' + '+KX(c)+' − '+d+' = '+e)+'.',
           typ:'ein',pruef:function(v){return v===x;},
           tipp:'Zusammenfassen: '+F(KX(a)+' + '+KX(c)+' = '+KX(a+c))+' und '+F(b+' − '+d+' = '+(b-d))+
                '. Dann '+F(KX(a+c)+' + '+(b-d)+' = '+e)+'.'};},
  function(){var x,a,c,b,d;do{x=r(3,10);a=r(3,6);c=r(1,a-1);b=r(1,5);d=(a-c)*x-a*b;}while(d===0);
-  return {f:'L&ouml;se '+F(a+'(x − '+b+') = '+KX(c)+S(d))+'. Gib x an.',typ:'ein',
+  return {fe:[(d+b)/(a-c),(d-a*b)/(a-c),(d+a*b)/(a+c)],f:'L&ouml;se '+F(a+'(x − '+b+') = '+KX(c)+S(d))+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:'Klammer zuerst aufl&ouml;sen: '+F(a+'(x − '+b+') = '+KX(a)+' − '+(a*b))+'. Dann alle x auf eine Seite.'};},
  function(){var x,c,b,e;do{x=r(2,9);c=r(1,4);b=r(1,9);e=(c+1)*x-b;}while(e<2);
-  return {f:'L&ouml;se '+F(e+' − (x − '+b+') = '+KX(c))+'. Gib x an.',typ:'ein',
+  return {fe:[(e-b)/(c+1),(e+b)/(c-1),(e+b)/c],f:'L&ouml;se '+F(e+' − (x − '+b+') = '+KX(c))+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:'Ein Minus vor der Klammer kehrt <b>jedes</b> Vorzeichen in der Klammer um: '+
                F(e+' − (x − '+b+') = '+e+' − x + '+b)+'.'};},
@@ -230,30 +230,30 @@ var FORDERN=[
   return {f:'<b>Fehlersuche.</b> Lena l&ouml;st '+F(gl)+'. In welcher Zeile passiert der <b>erste</b> Fehler? '+
             'Tippe 2, 3 oder 4.',typ:'ein',zeilen:zl,pruef:function(v){return v===ok;},tipp:tp};},
  function(){var p=r(2,6),w=r(3,10),B=r(5,30),A=B+2*p*w;
-  return {f:'Mia hat '+A+'&nbsp;&euro; und gibt jede Woche '+p+'&nbsp;&euro; aus. Tom hat '+B+'&nbsp;&euro; und legt '+
+  return {fe:[(A-B)/p,(A+B)/(2*p),A/p],f:'Mia hat '+A+'&nbsp;&euro; und gibt jede Woche '+p+'&nbsp;&euro; aus. Tom hat '+B+'&nbsp;&euro; und legt '+
             'jede Woche '+p+'&nbsp;&euro; dazu. Nach wie vielen Wochen haben beide gleich viel Geld?',
           typ:'ein',pruef:function(v){return v===w;},
           tipp:'W&auml;hle w f&uuml;r die Wochen. Mia: '+F(A+' − '+p+'w')+', Tom: '+F(B+' + '+p+'w')+
                '. Setze beide Terme gleich und l&ouml;se.'};},
  function(){var n=r(20,50),h=r(5,n-5),bn=4*h+2*(n-h);
-  return {f:'In einer Tierpension sind '+n+' Hunde und Wellensittiche. Zusammen haben sie '+bn+' Beine. '+
+  return {fe:[n-h,bn/4],f:'In einer Tierpension sind '+n+' Hunde und Wellensittiche. Zusammen haben sie '+bn+' Beine. '+
             'Wie viele Hunde sind es?',typ:'ein',pruef:function(v){return v===h;},
           tipp:'Mit h Hunden sind es '+F(n+' − h')+' Wellensittiche: '+F('4h + 2('+n+' − h) = '+bn)+
                '. Klammer aufl&ouml;sen, dann l&ouml;sen.'};},
  function(){var t,k,M,S_;do{t=r(4,12);k=r(4,20);M=2*t+k;}while(M<26||M>50||t+k<20);S_=t+M;
-  return {f:'Mutter und Tochter sind heute zusammen '+S_+' Jahre alt. In '+k+' Jahren ist die Mutter doppelt so '+
+  return {fe:[M,S_/3,t+k,(S_+k)/3,(S_+k)/3-k,k],f:'Mutter und Tochter sind heute zusammen '+S_+' Jahre alt. In '+k+' Jahren ist die Mutter doppelt so '+
             'alt wie die Tochter. Wie alt ist die Tochter heute?',typ:'ein',pruef:function(v){return v===t;},
           tipp:'Tochter heute t, Mutter '+F(S_+' − t')+'. In '+k+' Jahren: '+
                F('('+S_+' − t) + '+k+' = 2(t + '+k+')')+'. Das &bdquo;doppelt so alt&ldquo; gilt erst dann.'};},
  function(){var a,b,x,c,teiler;do{a=r(1,5);b=r(1,6);teiler=[];
     for(var k=1;k<=a*b;k++)if((a*b)%k===0&&k>1)teiler.push(k);}while(!teiler.length);
   x=pick(teiler);c=a+b+(a*b)/x;
-  return {f:'L&ouml;se '+F('(x + '+a+')(x + '+b+') = x(x + '+c+')')+'. Gib x an.',typ:'ein',
+  return {fe:[a*b/c,a+b,-x],f:'L&ouml;se '+F('(x + '+a+')(x + '+b+') = x(x + '+c+')')+'. Gib x an.',typ:'ein',
           pruef:function(v){return v===x;},
           tipp:'Multipliziere aus: links '+F('x² + '+(a+b)+'x + '+(a*b))+', rechts '+F('x² + '+c+'x')+
                '. Das x² steht auf beiden Seiten und f&auml;llt weg.'};},
  function(){var a=r(2,9),b=r(1,12),d;do{d=r(1,12);}while(d===b);
-  return {f:'Welche Zahl geh&ouml;rt in das K&auml;stchen, damit die Gleichung '+F('▢x + '+b+' = '+KX(a)+' + '+d)+
+  return {fe:[b,d],f:'Welche Zahl geh&ouml;rt in das K&auml;stchen, damit die Gleichung '+F('▢x + '+b+' = '+KX(a)+' + '+d)+
             ' <b>keine</b> L&ouml;sung hat?',typ:'ein',pruef:function(v){return v===a;},
           tipp:'F&auml;llt x weg, bleibt '+F(b+' = '+d)+' &mdash; eine falsche Aussage, also keine L&ouml;sung. '+
                'Dazu muss vor x auf beiden Seiten dieselbe Zahl stehen.'};}
@@ -276,8 +276,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -414,7 +436,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

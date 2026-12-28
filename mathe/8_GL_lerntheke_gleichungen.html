@@ -238,7 +238,7 @@ function G(z){return (z<0?' − ':' + ')+(Math.abs(z)===1?'':Dn(Math.abs(z)))+'x
 /* Aufgabe mit Eingabe: x = Ergebnis, fe = typische Fehler. Fehler, die zufällig das Ergebnis treffen, fallen weg. */
 function E(f,t,x,fe,tipp){
   var fl=fe.filter(function(w){return isFinite(w)&&!eq(+w.toFixed(4),x);}).map(function(w){return Dn(+w.toFixed(4));}).filter(function(w,i,a){return a.indexOf(w)===i;});
-  return {f:f,t:t,typ:'ein',l:Dn(x),falsch:fl,pruef:function(v){return eq(v,x);},tipp:tipp};}
+  return {f:f,t:t,typ:'ein',neu:fe.some(function(w){return isFinite(w)&&eq(+w.toFixed(4),x);}),l:Dn(x),falsch:fl,pruef:function(v){return eq(v,x);},tipp:tipp};}
 /* Auswahl: erste Option ist richtig, gemischt wird hier. */
 function W(f,t,opt,tipp){return {f:f,t:t,typ:'wahl',opt:mix(opt.slice()),richtig:opt[0],l:opt[0],tipp:tipp};}
 var FACH=['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'];
@@ -327,8 +327,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -465,7 +487,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;

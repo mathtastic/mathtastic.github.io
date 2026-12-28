@@ -176,22 +176,22 @@ function KO(nm,x,y){return NW(nm+'('+m(x)+'&#8201;|&#8201;'+m(y)+')');}
 /* ---------- Stufe 1 · QUADRAT ---------- */
 var UEBEN=[
  function(){var t=pick(TRIPEL),a=t[0],b=t[1];if(r(0,1)){a=t[1];b=t[0];}var cc=Math.sqrt(a*a+b*b);
-  return {f:'Ein rechtwinkliges Dreieck hat die Katheten '+K('a = '+a+' cm')+' und '+K('b = '+b+' cm')+
+  return {fe:[a+b,a*a+b*b,Math.sqrt(Math.abs(a*a-b*b))],f:'Ein rechtwinkliges Dreieck hat die Katheten '+K('a = '+a+' cm')+' und '+K('b = '+b+' cm')+
             '. Wie lang ist die Hypotenuse '+H('c')+'? Gib die Länge in cm an.',typ:'ein',l:cc,pruef:GL(cc),
           tipp:'Gesucht ist die Hypotenuse: Addiere die Quadrate der Katheten. '+NW(H('c')+'² = '+a+'² + '+b+'²')+
                ', danach ziehst du die Wurzel.'};},
  function(){var d=DR(),p=r(2,12),q=r(2,12),z=R2(Math.sqrt(p*p+q*q));
-  return {f:'Im Dreieck '+d.name+' liegt der rechte Winkel bei '+d.ecke+'. Es ist '+NW(d.x+' = '+p+' cm')+' und '+
+  return {fe:[p+q,p*p+q*q,R2(Math.sqrt(Math.abs(p*p-q*q)))],f:'Im Dreieck '+d.name+' liegt der rechte Winkel bei '+d.ecke+'. Es ist '+NW(d.x+' = '+p+' cm')+' und '+
             NW(d.y+' = '+q+' cm')+'. Wie lang ist die Seite '+d.z+' in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Hypotenuse liegt dem rechten Winkel gegenüber: Das ist '+H(d.z)+'. Also '+
                NW(H(d.z)+'² = '+K(d.x)+'² + '+K(d.y)+'² = '+p+'² + '+q+'²')+'.'};},
  function(){var t=pick(TRIPEL),cc=Math.sqrt(t[0]*t[0]+t[1]*t[1]),j=r(0,1),a=t[j],b=t[1-j];
-  return {f:'Die Hypotenuse eines rechtwinkligen Dreiecks ist '+H(cc+' cm')+' lang, eine Kathete '+K(a+' cm')+
+  return {fe:[cc-a,R2(Math.sqrt(cc*cc+a*a)),cc*cc-a*a],f:'Die Hypotenuse eines rechtwinkligen Dreiecks ist '+H(cc+' cm')+' lang, eine Kathete '+K(a+' cm')+
             '. Wie lang ist die andere Kathete in cm?',typ:'ein',l:b,pruef:GL(b),
           tipp:'Gesucht ist eine Kathete: Subtrahiere. '+NW(K('b')+'² = '+H(cc)+'² − '+K(a)+'² = '+(cc*cc)+' − '+(a*a))+
                ', danach ziehst du die Wurzel.'};},
  function(){var d=DR(),hy=r(6,15),p=r(2,hy-1),z=R2(Math.sqrt(hy*hy-p*p));
-  return {f:'Im Dreieck '+d.name+' liegt der rechte Winkel bei '+d.ecke+'. Es ist '+NW(d.z+' = '+hy+' cm')+' und '+
+  return {fe:[hy-p,hy*hy-p*p,R2(Math.sqrt(hy*hy+p*p))],f:'Im Dreieck '+d.name+' liegt der rechte Winkel bei '+d.ecke+'. Es ist '+NW(d.z+' = '+hy+' cm')+' und '+
             NW(d.x+' = '+p+' cm')+'. Wie lang ist die Seite '+d.y+' in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:H(d.z)+' liegt dem rechten Winkel gegenüber, ist also die Hypotenuse. Gesucht ist die Kathete '+K(d.y)+': '+
                NW(K(d.y)+'² = '+H(d.z)+'² − '+K(d.x)+'² = '+hy+'² − '+p+'²')+'.'};},
@@ -207,12 +207,12 @@ var UEBEN=[
           tipp:'Umkehrung des Satzes: Nimm die längste Seite als '+H('c')+'. Gilt '+NW(K('a')+'² + '+K('b')+'² = '+H('c')+'²')+
                ', dann ist das Dreieck rechtwinklig. Vergleiche '+NW(Math.min(a,b)+'² + '+Math.max(a,b)+'²')+' mit '+NW(cc+'²')+'.'};},
  function(){var p=r(5,60),q=r(5,60),rueck=r(0,1)===1;
-  if(rueck){return {f:'Das Quadrat über der Hypotenuse eines rechtwinkligen Dreiecks hat den Flächeninhalt '+H((p+q)+' cm²')+
+  if(rueck){return {fe:[2*p+q,p],f:'Das Quadrat über der Hypotenuse eines rechtwinkligen Dreiecks hat den Flächeninhalt '+H((p+q)+' cm²')+
             ', das Quadrat über einer Kathete '+K(p+' cm²')+'. Wie groß ist das Quadrat über der anderen Kathete in cm²?',
             typ:'ein',l:q,pruef:GL(q),
             tipp:'Die Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse. '+
                  'Es fehlt also der Rest bis '+(p+q)+' cm².'};}
-  return {f:'Über den Katheten eines rechtwinkligen Dreiecks liegen Quadrate mit '+K(p+' cm²')+' und '+K(q+' cm²')+
+  return {fe:[Math.abs(p-q),R2(Math.sqrt(p+q))],f:'Über den Katheten eines rechtwinkligen Dreiecks liegen Quadrate mit '+K(p+' cm²')+' und '+K(q+' cm²')+
             '. Wie groß ist das Quadrat über der Hypotenuse in cm²?',typ:'ein',l:p+q,pruef:GL(p+q),
           tipp:'Die Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse.'};}
 ];
@@ -223,33 +223,33 @@ var FORDERN=[
   var dx=Math.abs(x2-x1),dy=Math.abs(y2-y1),z=R2(Math.sqrt(dx*dx+dy*dy));
   var gx=Math.max(x1,x2),kx=Math.min(x1,x2),gy=Math.max(y1,y2),ky=Math.min(y1,y2);
   function df(g,kl){return m(g)+' − '+(kl<0?'('+m(kl)+')':kl);}
-  return {f:'Wie lang ist die Strecke '+STR_PQ+' mit '+KO('P',x1,y1)+' und '+KO('Q',x2,y2)+'? Gib die Länge in LE an.'+RUNDE,
+  return {fe:[dx+dy,dx*dx+dy*dy,R2(Math.sqrt((x1+x2)*(x1+x2)+(y1+y2)*(y1+y2)))],f:'Wie lang ist die Strecke '+STR_PQ+' mit '+KO('P',x1,y1)+' und '+KO('Q',x2,y2)+'? Gib die Länge in LE an.'+RUNDE,
           typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Katheten liegen parallel zu den Achsen. Ihre Längen sind die Unterschiede der Koordinaten, immer größere '+
                'minus kleinere: '+NW(df(gx,kx)+' = '+dx)+' und '+NW(df(gy,ky)+' = '+dy)+'. Dann ist '+
                NW(LPQ2+' = '+dx+'² + '+dy+'²')+'.'};},
  function(){var a=r(3,15),b=r(2,a-1),z=R2(Math.sqrt(a*a+b*b));
-  return {f:'Ein Rechteck hat die Seiten '+a+' cm und '+b+' cm. Wie lang ist eine Diagonale in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
+  return {fe:[a+b,R2(Math.sqrt(a*a-b*b))],f:'Ein Rechteck hat die Seiten '+a+' cm und '+b+' cm. Wie lang ist eine Diagonale in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke. Die Seiten sind die Katheten, die Diagonale ist '+
                'die Hypotenuse: '+NW(H('d')+'² = '+a+'² + '+b+'²')+'.'};},
  function(){var g2=r(2,7),g=2*g2,s=r(g2+1,14),z=R2(Math.sqrt(s*s-g2*g2));
-  return {f:'Ein gleichschenkliges Dreieck hat die Basis '+g+' cm und zwei Schenkel von je '+s+' cm. Wie lang ist die Höhe auf '+
+  return {fe:[s-g2,R2(Math.sqrt(s*s-g*g)),R2(Math.sqrt(s*s+g2*g2))],f:'Ein gleichschenkliges Dreieck hat die Basis '+g+' cm und zwei Schenkel von je '+s+' cm. Wie lang ist die Höhe auf '+
             'die Basis in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Höhe halbiert die Basis und steht senkrecht auf ihr. Im rechtwinkligen Teildreieck ist der Schenkel die '+
                'Hypotenuse, die Katheten sind die Höhe und die halbe Basis: '+NW(K('h')+'² = '+H(s)+'² − '+K(g2)+'²')+'.'};},
  function(){var e2=r(2,8),f2=r(1,6);while(f2===e2)f2=r(1,6);var z=R2(Math.sqrt(e2*e2+f2*f2));
-  return {f:'Eine Raute hat die Diagonalen '+NW('e = '+(2*e2)+' cm')+' und '+NW('f = '+(2*f2)+' cm')+'. Wie lang ist eine Seite '+
+  return {fe:[e2+f2,R2(2*z)],f:'Eine Raute hat die Diagonalen '+NW('e = '+(2*e2)+' cm')+' und '+NW('f = '+(2*f2)+' cm')+'. Wie lang ist eine Seite '+
             'in cm?'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:'Die Diagonalen einer Raute halbieren sich und stehen senkrecht aufeinander. Die Katheten sind die halben Diagonalen, '+
                e2+' cm und '+f2+' cm. Die Seite ist die Hypotenuse.'};},
  function(){var q=r(0,1)?pick([[1,2,2],[2,3,6],[1,4,8],[4,4,7],[2,6,9],[6,6,7],[3,4,12],[2,10,11],[8,9,12]]):[r(2,12),r(2,12),r(2,12)];
   q=mix(q.slice());var l=q[0],b=q[1],hh=q[2],dd=l*l+b*b,z=R2(Math.sqrt(dd+hh*hh));
-  return {f:'Ein Quader ist '+l+' cm lang, '+b+' cm breit und '+hh+' cm hoch. Wie lang ist seine Raumdiagonale in cm?'+RUNDE,
+  return {fe:[l+b+hh,R2(Math.sqrt(dd)),dd+hh*hh,l*b*hh],f:'Ein Quader ist '+l+' cm lang, '+b+' cm breit und '+hh+' cm hoch. Wie lang ist seine Raumdiagonale in cm?'+RUNDE,
           typ:'ein',l:z,pruef:GL(z),
           tipp:'Zwei rechtwinklige Dreiecke nacheinander. Erst die Diagonale des Bodens: '+NW('d² = '+l+'² + '+b+'² = '+dd)+
                '. Dann die Raumdiagonale: '+NW('r² = '+dd+' + '+hh+'²')+'. Rechne mit '+dd+' weiter, nicht mit dem gerundeten d.'};},
  function(){var L=pick([30,35,40,45,50,55,60]),a=r(8,20),z=R2(Math.sqrt(L*L-a*a)/10);
-  return {f:'Eine '+D(L/10)+' m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht '+D(a/10)+' m von der Wand entfernt. '+
+  return {fe:[(L-a)/10,R2(Math.sqrt(L*L+a*a)/10)],f:'Eine '+D(L/10)+' m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht '+D(a/10)+' m von der Wand entfernt. '+
             'In welcher Höhe berührt die Leiter die Wand? Gib die Höhe in m an.'+RUNDE,typ:'ein',l:z,pruef:GL(z),
           tipp:'Wand und Boden bilden einen rechten Winkel. Die Leiter liegt ihm gegenüber, sie ist die Hypotenuse. Also '+
                NW(K('h')+'² = '+H(D(L/10))+'² − '+K(D(a/10))+'²')+'.'};}
@@ -272,8 +272,30 @@ function quelleFuer(s){
   return ENTDECKEN;
 }
 
+/* Trifft ein typischer Fehler zufaellig das richtige Ergebnis (2 + 2 = 2 · 2)?
+   Dann bekaeme das Kind fuer eine falsche Rechnung ein "richtig" (EDUKI §3.20,
+   Basti-OK 2026-12-28). `fe` sind Zahlen, bei Bruechen [Zaehler,Nenner], bei
+   gemischten Zahlen [Ganze,Zaehler,Nenner]; `falsch` dieselben Fehler als Text;
+   `neu:true` setzt eine Aufgabe, die selbst geprueft hat. Entscheiden darf nur
+   `pruef`, damit Rundung und Schreibweise genauso gelten wie bei der Eingabe. */
+function trifft(a){
+  if(a.neu)return true;
+  if(a.bed||a.typ==='wahl')return false;
+  return (a.fe||a.falsch||[]).some(function(w){
+    if(w instanceof Array)return w.every(isFinite)&&w[w.length-1]>0&&!!a.pruef.apply(null,w);
+    if(typeof w==='string'&&!/^[-−]?[\d ]+(,\d+)?$/.test(w))return false;
+    var roh=typeof w==='string'?w.replace('−','-').replace(/ /g,'').replace(',','.'):String(+w.toFixed(6)),v=parseFloat(roh);
+    return isFinite(v)&&!!(a.pruef(v,roh)||(typeof w==='number'&&a.pruef(w,roh)));});
+}
+
+function frisch(g){
+  var a,n=0;
+  do{a=g();n++;}while(n<200&&trifft(a));
+  return a;
+}
+
 function baue(){
-  aufg=quelleFuer(stufe).map(function(g){return g();});
+  aufg=quelleFuer(stufe).map(frisch);
   gel=aufg.map(function(){return false;});
   vers=aufg.map(function(){return 0;});
   gefeiert=false;
@@ -410,7 +432,15 @@ function checkB(i){
   loese(i,aufg[i].pruef(z,n));
 }
 
-function checkW(i,btn){loese(i,btn.textContent.trim()===aufg[i].richtig);}
+/* `richtig` darf Text oder HTML sein (Bruch als <span>). Verglichen wird der Text,
+   den das Kind sieht. Bis 2026-12-28 stand hier der reine Vergleich mit `richtig`:
+   Vier Aufgaben der Bruch-Werkstatt lehnten deshalb auch die richtige Antwort ab. */
+function wahlOk(t,a){
+  if(t===a.richtig)return true;
+  var x=document.createElement('div');x.innerHTML=a.richtig;
+  return t===x.textContent.trim();
+}
+function checkW(i,btn){loese(i,wahlOk(btn.textContent.trim(),aufg[i]));}
 
 function setzeStufe(s){
   stufe=s;
