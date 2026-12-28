@@ -1,2 +1,2 @@
 # mathtastic.github.io
-Mathematik Arbeitsblätter · Realschule Bayern
+Mathematik Arbeitsblätter
